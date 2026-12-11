@@ -90,7 +90,7 @@
   .brand-mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--ivory); letter-spacing: 0.01em; }
   .brand-emblem { width: 36px; height: 36px; flex: 0 0 36px; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.45)); }
   .brand-mark .accent { color: var(--gold-bright); }
-  .region-select { font: 600 16px var(--sans); color: var(--gold-bright); background: rgba(7, 25, 23, 0.92); border: 1px solid var(--gold-deep); border-radius: 999px; padding: 7px 14px; min-height: 44px; max-width: 240px; cursor: pointer; }
+  .region-select { font: 600 16px var(--sans); color: var(--gold-bright); background: rgba(7, 25, 23, 0.92); border: 1px solid var(--gold-deep); border-radius: 999px; padding: 7px 12px; min-height: 44px; max-width: 196px; cursor: pointer; }
   .region-select:disabled { opacity: 0.48; cursor: not-allowed; }
   .table-special-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: rgba(7, 25, 23, 0.85); border: 1px solid var(--line-strong); }
   .table-special-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gold-bright); }
@@ -116,7 +116,7 @@
   p { max-width: 72ch; }
   .muted { color: var(--ivory-dim); }
   .toggle { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px; gap: 2px; background: rgba(0, 0, 0, 0.24); flex-wrap: wrap; }
-  .toggle button { appearance: none; border: 0; background: transparent; color: var(--ivory-dim); font: 600 13.5px var(--sans); padding: 7px 13px; border-radius: 999px; cursor: pointer; min-height: 38px; transition: background 140ms ease, color 140ms ease; }
+  .toggle button { appearance: none; border: 0; background: transparent; color: var(--ivory-dim); font: 600 13.5px var(--sans); padding: 7px 10px; border-radius: 999px; cursor: pointer; min-height: 38px; transition: background 140ms ease, color 140ms ease; }
   .toggle button:hover:not([aria-pressed="true"]) { color: var(--ivory); background: rgba(255,255,255,0.06); }
   .toggle button[aria-pressed="true"] { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #241b03; box-shadow: 0 2px 8px rgba(224,190,104,0.28); }
   .sound-btn { appearance: none; border: 1px solid var(--line-strong); background: rgba(0,0,0,0.22); color: var(--ivory-dim); border-radius: 999px; padding: 7px 12px; min-height: 44px; font: 600 13px var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: border-color 140ms ease, color 140ms ease; }
@@ -5187,6 +5187,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   else if (restored === 'idle') { setTbMsg(() => t('tb.resumed')); }
 })();
 </script>
+<script src="assets/focus-skins.js"></script>
 <script>
 // Native builds already bundle all assets. Browser installs use the same offline shell.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor?.isNativePlatform?.()) {
