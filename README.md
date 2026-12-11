@@ -1,6 +1,6 @@
-# MahjongEdge · 雀算 (Mahjong Odds)
+# MahjongEdge · 雀算
 
-**Live site:** https://mjqsk.github.io/mahjong-odds/
+**Live site:** https://mjqsk.github.io/mahjongedge/
 
 A free, 100% offline-ready Mahjong training, probability, and regional rules web app in **English**, **简体中文**, and **繁體中文** — works on desktop, iPhone, Android, and inside WeChat in-app browsers.
 

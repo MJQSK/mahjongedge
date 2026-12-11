@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="MahjongEdge · 雀算 — Up Your Mahjong Game">
 <meta property="og:description" content="19 Chinese & Singapore mahjong rule sets with live win odds, discard efficiency drills, regional scoring lab and post-hand review. Free, offline-ready, EN · 简体 · 繁體.">
-<meta property="og:image" content="https://mjqsk.github.io/mahjong-odds/assets/og-preview.png">
+<meta property="og:image" content="https://mjqsk.github.io/mahjongedge/assets/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="color-scheme" content="dark">
@@ -90,13 +90,13 @@
   .brand-mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--ivory); letter-spacing: 0.01em; }
   .brand-emblem { width: 36px; height: 36px; flex: 0 0 36px; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.45)); }
   .brand-mark .accent { color: var(--gold-bright); }
-  .region-select { font: 600 14px var(--sans); color: var(--gold-bright); background: rgba(7, 25, 23, 0.92); border: 1px solid var(--gold-deep); border-radius: 999px; padding: 7px 14px; min-height: 44px; max-width: 240px; cursor: pointer; }
+  .region-select { font: 600 16px var(--sans); color: var(--gold-bright); background: rgba(7, 25, 23, 0.92); border: 1px solid var(--gold-deep); border-radius: 999px; padding: 7px 14px; min-height: 44px; max-width: 240px; cursor: pointer; }
   .region-select:disabled { opacity: 0.48; cursor: not-allowed; }
   .table-special-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: rgba(7, 25, 23, 0.85); border: 1px solid var(--line-strong); }
   .table-special-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gold-bright); }
   .table-special-item .tile { width: 26px; height: 37px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
   .seat.inactive { opacity: 0.36; }
-  .seat.inactive .money { display: none; }
+  .seat.inactive .who .money { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
   .seat-you .hand .tile.wild-tile svg .tile-face { stroke: var(--jade); stroke-width: 2.5; }
   .seat-you .hand .tile.wild-tile::before { content: "✦"; position: absolute; top: -11px; right: 2px; font-size: 10px; color: var(--jade); text-shadow: 0 1px 3px rgba(0,0,0,0.85); pointer-events: none; }
   .banner .b-postwin { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 12.5px; color: var(--gold-bright); }
@@ -1341,7 +1341,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "dev.touch": "Tap once to select a tile, then tap again to discard.",
     "dev.mouse": "Hover for the numbers, click tiles to discard.",
     "tb.h": "At the table",
-    "tb.sub": "Four seats and three computer opponents. Practice claims and decisions with virtual credits; no real money or prizes.",
+    "tb.sub": "Computer opponents at the table (4-player or 3-player by rule set). Practice claims and decisions with virtual credits; no real money or prizes.",
     "tb.bank": "Starting credits",
     "tb.stake": "Credit multiplier",
     "tb.minfan": "Minimum score",
@@ -1456,6 +1456,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "v.cn": "Mainland China",
     "v.hk": "Hong Kong",
     "v.sg": "Singapore · Half-Shooter",
+    "v.sg.short": "Singapore",
     "v.sc": "Sichuan",
     "hall.anonymous": "Anonymous",
     "a11y.language": "Language",
@@ -1802,7 +1803,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "app.pause": "应用在后台时暂停。",
     "eyebrow": "雀算 · 19 种地区规则与牌效训练",
     "h1": "让你的<em>麻将</em>更上一层楼。",
-    "lede": "无论刚入门还是久经牌局，都能在这里精进牌技。内置 19 种中国及新加坡地区玩法——涵盖国标、香港、三种新加坡规则、四种湖北玩法（武汉、荆州、松滋、卡五星）及九大省市规则，配实时概率、何切训练与逐局复盘。",
+    "lede": "无论刚入门还是久经牌局，都能在这里精进牌技。内置 19 种中国及新加坡地区玩法——涵盖中国大陆竞赛、香港、三种新加坡规则、四种湖北玩法（武汉、荆州、松滋、卡五星）及九大省市规则，配实时概率、何切训练与逐局复盘。",
     "feat.odds.h": "看懂概率",
     "feat.odds.d": "了解摸牌概率，参考基于牌型的出牌建议。",
     "feat.play.h": "上桌练习",
@@ -1927,7 +1928,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "dev.touch": "点按一次选牌，再次点按打出。",
     "dev.mouse": "移到牌上查看数字，点击牌打出。",
     "tb.h": "上桌打牌",
-    "tb.sub": "四个座位，三个电脑对手。使用虚拟积分练习碰、吃、胡与决策，不涉及真实金钱或奖品。",
+    "tb.sub": "与电脑对手同桌实战（按所选规则自动切换四人或三人局）。使用虚拟积分练习碰、吃、杠、胡与决策，不涉及真实金钱或奖品。",
     "tb.bank": "起始积分",
     "tb.stake": "积分倍率",
     "tb.minfan": "起胡分数",
@@ -2042,6 +2043,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "v.cn": "中国大陆",
     "v.hk": "香港",
     "v.sg": "新加坡·半冲",
+    "v.sg.short": "新加坡",
     "v.sc": "四川",
     "hall.anonymous": "匿名",
     "a11y.language": "语言",
@@ -2245,7 +2247,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "drill.yourpick": "你的选择",
     "drill.missing": "定缺：{s}",
     "sc.h": "地区规则番型实验室",
-    "sc.sub": "自由组合 14 张手牌或加载经典牌型，实时验证当前地区规则的番数、起胡条件与四家结算。",
+    "sc.sub": "自由组合 14 张手牌或加载经典牌型，实时验证当前地区规则的番数、起胡条件与各家结算。",
     "sc.presets": "经典牌型示例",
     "sc.winhow": "胡牌方式",
     "sc.selfdraw": "自摸",
@@ -2261,7 +2263,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.notwin": "在{v}规则下尚未胡牌（当前{s}）。",
     "sc.legal": "合法胡牌 · {total} {unit}",
     "sc.below": "牌型成立，但未达起胡门槛（{fan}/{min} {unit}）",
-    "sc.payout": "预计积分结算（底分 ×{stake}）：你 {you}，其余三家 {opp}。",
+    "sc.payout": "预计积分结算（底分 ×{stake}）：你 {you}，其余各家 {opp}。",
     "wind.e": "东",
     "wind.s": "南",
     "wind.w": "西",
@@ -2388,7 +2390,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "app.pause": "應用程式在背景時暫停。",
     "eyebrow": "雀算 · 19 種地區規則與牌效訓練",
     "h1": "讓你的<em>麻將</em>更上一層樓。",
-    "lede": "無論剛入門還是久經牌局，都能在此精進牌技。內建 19 種中國及新加坡地區玩法——涵蓋國標、香港、三種新加坡規則、四種湖北玩法（武漢、荊州、松滋、卡五星）及九大省市規則，配即時機率、何切訓練與逐局覆盤。",
+    "lede": "無論剛入門還是久經牌局，都能在此精進牌技。內建 19 種中國及新加坡地區玩法——涵蓋中國大陸競賽、香港、三種新加坡規則、四種湖北玩法（武漢、荊州、松滋、卡五星）及九大省市規則，配即時機率、何切訓練與逐局覆盤。",
     "feat.odds.h": "看懂機率",
     "feat.odds.d": "了解摸牌機率，參考基於牌型的出牌建議。",
     "feat.play.h": "上桌練習",
@@ -2513,7 +2515,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "dev.touch": "點按一次選牌，再次點按打出。",
     "dev.mouse": "移到牌上查看數字，點擊牌打出。",
     "tb.h": "上桌打牌",
-    "tb.sub": "四個座位，三個電腦對手。使用虛擬積分練習碰、吃、胡與決策，不涉及真實金錢或獎品。",
+    "tb.sub": "與電腦對手同桌實戰（按所選規則自動切換四人或三人局）。使用虛擬積分練習碰、吃、槓、胡與決策，不涉及真實金錢或獎品。",
     "tb.bank": "起始積分",
     "tb.stake": "積分倍率",
     "tb.minfan": "起胡分數",
@@ -2628,6 +2630,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "v.cn": "中國大陸",
     "v.hk": "香港",
     "v.sg": "新加坡·半沖",
+    "v.sg.short": "新加坡",
     "v.sc": "四川",
     "hall.anonymous": "匿名",
     "a11y.language": "語言",
@@ -2831,7 +2834,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "drill.yourpick": "你的決定",
     "drill.missing": "定缺：{s}",
     "sc.h": "地區規則番型實驗室",
-    "sc.sub": "自由配搭 14 張手牌或載入經典牌型，即時驗證目前地區規則的番數、起胡條件與四家結算。",
+    "sc.sub": "自由配搭 14 張手牌或載入經典牌型，即時驗證目前地區規則的番數、起胡條件與各家結算。",
     "sc.presets": "經典牌型範例",
     "sc.winhow": "胡牌方式",
     "sc.selfdraw": "自摸",
@@ -2847,7 +2850,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.notwin": "在{v}規則下尚未胡牌（目前{s}）。",
     "sc.legal": "合法胡牌 · {total} {unit}",
     "sc.below": "牌型成立，但未達起胡門檻（{fan}/{min} {unit}）",
-    "sc.payout": "預計積分結算（底分 ×{stake}）：你 {you}，其餘三家 {opp}。",
+    "sc.payout": "預計積分結算（底分 ×{stake}）：你 {you}，其餘各家 {opp}。",
     "wind.e": "東",
     "wind.s": "南",
     "wind.w": "西",
@@ -3918,7 +3921,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       host.appendChild(card);
     }
     const tg = $('variant-toggle'); tg.innerHTML = '';
-    for (const v of ['cn', 'hk', 'sg', 'sc']) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t('v.' + v); b.setAttribute('aria-pressed', String(v === variant)); b.addEventListener('click', () => setVariant(v)); tg.appendChild(b); }
+    for (const v of ['cn', 'hk', 'sg', 'sc']) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t(v === 'sg' ? 'v.sg.short' : 'v.' + v); b.setAttribute('aria-pressed', String(v === variant)); b.addEventListener('click', () => setVariant(v)); tg.appendChild(b); }
     const sel = $('region-select');
     if (sel) {
       sel.innerHTML = '';
@@ -4647,7 +4650,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     if (A.s === 0) { if (HIST.readyAt === null) HIST.readyAt = dashTurn; HIST.readyTurns++; HIST.lastWaitOuts = A.w; HIST.lastU = U; }
   }
   function tilesHTML(ids) { return `<span class="tiles">${ids.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('')}</span>`; }
-  const shantenText = (sv) => sv < 0 ? t('game.shanten.win') : sv === 0 ? t('game.shanten.ready') : t('game.shanten.n', { n: sv });
+  const shantenText = (sv) => sv < 0 ? t('game.shanten.win') : sv === 0 ? t('game.shanten.ready') : (lang === 'en' && sv === 1 ? '1 tile away from ready' : t('game.shanten.n', { n: sv }));
   function renderReview(winner, myDelta, dealInTile, dealInFrom) {
     lastReview = [winner, myDelta, dealInTile, dealInFrom];
     const box = $('review'); const items = [];
@@ -5127,8 +5130,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     if (pendingWin) $('cash-text').textContent = t('cash.text', { hand: handLabel(pendingWin.handTiles), d: pendingWin.draws, s: pendingWin.score });
     $('code').innerHTML = lang === 'en'
       ? '<span class="c"># The same experiment in NumPy: how far from ready is a random 13-tile hand?</span>\nimport numpy as np\nrng = np.random.default_rng(42)\ndeck = np.repeat(np.arange(34), 4)                <span class="c"># 34 tile types, four of each</span>\nhands = [rng.permutation(deck)[:13] for _ in range(3000)]\n<span class="c"># shanten(hand) is the recursive count of sets and pairs used on this page</span>'
-      : '<span class="c"># 用 NumPy 做同样的实验：随机 13 张起手离听牌有多远？</span>\nimport numpy as np\nrng = np.random.default_rng(42)\ndeck = np.repeat(np.arange(34), 4)                <span class="c"># 34 种牌，每种四张</span>\nhands = [rng.permutation(deck)[:13] for _ in range(3000)]\n<span class="c"># shanten(hand) 是本页使用的递归计算</span>';
-    if (lang === 'zh-Hant') $('code').innerHTML = $('code').innerHTML.replaceAll('同样', '同樣').replaceAll('实验', '實驗').replaceAll('随机', '隨機').replaceAll('张', '張').replaceAll('离', '離').replaceAll('听', '聽').replaceAll('远', '遠').replaceAll('种', '種').replaceAll('页', '頁').replaceAll('递归计算', '遞迴計算');
+      : lang === 'zh-Hans'
+      ? '<span class="c"># 用 NumPy 做同样的实验：随机 13 张起手离听牌有多远？</span>\nimport numpy as np\nrng = np.random.default_rng(42)\ndeck = np.repeat(np.arange(34), 4)                <span class="c"># 34 种牌，每种四张</span>\nhands = [rng.permutation(deck)[:13] for _ in range(3000)]\n<span class="c"># shanten(hand) 是本页使用的递归计算</span>'
+      : '<span class="c"># 用 NumPy 做同樣的實驗：隨機 13 張起手離聽牌有多遠？</span>\nimport numpy as np\nrng = np.random.default_rng(42)\ndeck = np.repeat(np.arange(34), 4)                <span class="c"># 34 種牌，每種四張</span>\nhands = [rng.permutation(deck)[:13] for _ in range(3000)]\n<span class="c"># shanten(hand) 是本頁使用的遞迴計算</span>';
     drawRules(); drawSet(); resetReadout(); drawWaits(); updateWaits(); renderGame(); hallRender(hallRows, hallSource);
     document.querySelectorAll('#tb-speed option, #tb-diff option, #sc-self option, #sc-seat option, #sc-round option, #sc-miss option, #sc-open option').forEach((o) => { if (o.dataset.i18n) o.textContent = t(o.dataset.i18n); });
     const bn = $('brand-name-text');

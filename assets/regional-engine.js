@@ -732,10 +732,31 @@
     let wildCount=0;
     for(const wt of wl){wildCount+=work[wt];work[wt]=0;}
     if((id==='hb'||id==='sz')&&work[31]>0)work[31]=0;
+    const n=sum(c);
+    if(wildCount>0&&n%3===2){
+      if(wildcardComplete(c,4-open,wl,false,false))return -1;
+      if(!open&&prof.pairs&&wildcardPairs(c,wl))return -1;
+    }
     let best=shantenStandard(work,open,prof.kinds,miss);
     if(!open&&prof.pairs)best=Math.min(best,shantenPairs(work,prof.kinds,miss,id==='sc'||id==='kw'||id==='gz'||id==='cs'||id==='sx'));
     if(!open&&prof.orphans)best=Math.min(best,shantenOrphans(work));
-    if(wildCount>0)best=Math.max(0,best-wildCount);
+    if(wildCount>0){
+      best=Math.max(0,best-wildCount);
+      if(best===0&&n%3===1){
+        let canComplete=false;
+        const testC=c.slice(0,34);
+        for(const t of prof.tileKinds){
+          if(miss!==null&&t<27&&Math.floor(t/9)===miss)continue;
+          if((id==='hb'||id==='sz')&&t===31)continue;
+          if(testC[t]>=4)continue;
+          testC[t]++;
+          const ok=wildcardComplete(testC,4-open,wl,false,false)||(!open&&prof.pairs&&wildcardPairs(testC,wl));
+          testC[t]--;
+          if(ok){canComplete=true;break;}
+        }
+        if(!canComplete)best=1;
+      }
+    }
     return best;
   }
   function acceptanceFor(id,c13,seen,open=0,missing=null,wildTile=null) {
