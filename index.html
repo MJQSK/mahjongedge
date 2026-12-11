@@ -1757,9 +1757,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.unit.js": "fan",
     "tb.profile.sgs": "Singapore Full Shooter-Pays (148 tiles, animals + flowers, 1–5 tai, discarder pays full 4× pot alone)",
     "tb.profile.sg3": "Singapore 3-Player Fei (112 tiles, no Characters, White Dragon Fei wildcard, animals + flowers, 1–5 tai)",
-    "tb.profile.hb": "Hubei Wuhan (136 tiles, Hongzhong & Laizi kongs, flipped Laizi wildcard, must open, 2-5-8 eyes on basic hands)",
-    "tb.profile.jz": "Hubei Jingzhou Huanghuang (112 tiles, Red Dragon + flipped Laizi dual wildcards, must open, 2-5-8 eyes on basic hands)",
-    "tb.profile.sz": "Hubei Songzi Pi-Lai-Hong (136 tiles, Pizi + Laizi + Red Dragon kongs, Koukou Fan +1 per open meld)",
+    "tb.profile.hb": "Hubei Wuhan (136 tiles, no seven pairs, any pair eyes, must open, Red Dragon & Laizi kongs, Laizi doubles fan)",
+    "tb.profile.jz": "Hubei Jingzhou Huanghuang (112 tiles, no seven pairs, any pair eyes, Red Dragon + flipped Laizi dual wildcards, Laizi doubles fan)",
+    "tb.profile.sz": "Hubei Songzi Pi-Lai-Hong (136 tiles, no seven pairs, any pair eyes, Pizi + Laizi + Red Dragon kongs, Koukou Fan & Laizi doubles fan)",
     "tb.profile.kw": "Hubei Ka Wu Xing (84 tiles, 3 players, Dots/Bamboo/Dragons only, no chows, closed wait on 5 awards +2 fan)",
     "tb.profile.gd": "Guangdong Tuidaohu (136 tiles, no chows, flips 2 Horse tiles on win for extra payouts)",
     "tb.profile.cs": "Hunan Changsha (108 suited tiles, 2-5-8 eyes on basic hands, opening pre-play bonuses, flips 2 Birds on win)",
@@ -1773,6 +1773,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "pattern.hardWin": "Hard win (no wildcard used)",
     "pattern.hongzhongKong": "Red Dragon kong",
     "pattern.laiziKong": "Laizi kong",
+    "pattern.laiziFan": "Laizi multiplier (doubles fan)",
     "pattern.piziKong": "Pizi kong",
     "pattern.kongBonus": "Kong bonus",
     "pattern.openFan": "Open meld bonus (Koukou Fan)",
@@ -2344,9 +2345,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.unit.js": "番",
     "tb.profile.sgs": "新加坡放炮全包（148 张，含花牌与动物牌，1–5 台，点炮由放炮者独付 4 倍）",
     "tb.profile.sg3": "新加坡三人飞（112 张，去万子，白板作飞牌百搭，含花牌与动物牌，1–5 台）",
-    "tb.profile.hb": "湖北武汉红中赖子杠（136 张，翻赖子百搭，红中/赖子单张杠，须开口，屁胡须 258 将）",
-    "tb.profile.jz": "湖北荆州晃晃（112 张，三门数牌加红中，红中与翻出赖子双百搭，须开口，258 将）",
-    "tb.profile.sz": "湖北松滋痞赖红（136 张，翻出痞子、顺位赖子与红中皆可杠，口口番每开口加一番）",
+    "tb.profile.hb": "湖北武汉红中赖子杠（136 张，无七对、不限 258 将，须开口，红中／赖子杠，癞子翻番）",
+    "tb.profile.jz": "湖北荆州晃晃（112 张，三门数牌加红中，无七对、不限 258 将，红中与赖子双百搭，癞子翻番）",
+    "tb.profile.sz": "湖北松滋痞赖红（136 张，无七对、不限 258 将，痞子／赖子／红中皆可杠，口口番且癞子翻番）",
     "tb.profile.kw": "湖北卡五星（84 张，三人局，仅筒条箭牌，不吃牌，嵌张胡五加两番）",
     "tb.profile.gd": "广东推倒胡（136 张，不可吃牌，胡牌后翻两张买马加分）",
     "tb.profile.cs": "湖南长沙（108 张纯数牌，小胡须 258 将，起手胡即奖，胡牌后扎两只鸟）",
@@ -2360,6 +2361,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "pattern.hardWin": "硬胡（无百搭）",
     "pattern.hongzhongKong": "红中杠",
     "pattern.laiziKong": "赖子杠",
+    "pattern.laiziFan": "癞子翻番",
     "pattern.piziKong": "痞子杠",
     "pattern.kongBonus": "杠牌加番",
     "pattern.openFan": "口口番（开口加番）",
@@ -2931,9 +2933,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.unit.js": "番",
     "tb.profile.sgs": "新加坡放炮全包（148 張，含花牌與動物牌，1–5 台，點炮由放炮者獨付 4 倍）",
     "tb.profile.sg3": "新加坡三人飛（112 張，去萬子，白板作飛牌百搭，含花牌與動物牌，1–5 台）",
-    "tb.profile.hb": "湖北武漢紅中賴子槓（136 張，翻賴子百搭，紅中／賴子單張槓，須開口，屁胡須 258 將）",
-    "tb.profile.jz": "湖北荊州晃晃（112 張，三門數牌加紅中，紅中與翻出賴子雙百搭，須開口，258 將）",
-    "tb.profile.sz": "湖北松滋痞賴紅（136 張，翻出痞子、順位賴子與紅中皆可槓，口口番每開口加一番）",
+    "tb.profile.hb": "湖北武漢紅中賴子槓（136 張，無七對、不限 258 將，須開口，紅中／賴子槓，賴子翻番）",
+    "tb.profile.jz": "湖北荊州晃晃（112 張，三門數牌加紅中，無七對、不限 258 將，紅中與賴子雙百搭，賴子翻番）",
+    "tb.profile.sz": "湖北松滋痞賴紅（136 張，無七對、不限 258 將，痞子／賴子／紅中皆可槓，口口番且賴子翻番）",
     "tb.profile.kw": "湖北卡五星（84 張，三人局，僅筒索箭牌，不吃牌，嵌張胡五加兩番）",
     "tb.profile.gd": "廣東推倒胡（136 張，不可吃牌，胡牌後翻兩張買馬加分）",
     "tb.profile.cs": "湖南長沙（108 張純數牌，小胡須 258 將，起手胡即獎，胡牌後扎兩隻鳥）",
@@ -2947,6 +2949,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "pattern.hardWin": "硬胡（無百搭）",
     "pattern.hongzhongKong": "紅中槓",
     "pattern.laiziKong": "賴子槓",
+    "pattern.laiziFan": "賴子翻番",
     "pattern.piziKong": "痞子槓",
     "pattern.kongBonus": "槓牌加番",
     "pattern.openFan": "口口番（開口加番）",
@@ -3225,29 +3228,29 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "hb": {
       "tiles": "136: all three suits plus winds and dragons, no flowers",
       "bonus": "Flipped indicator sets the next tile as the Laizi wildcard. Red Dragon and Laizi can be declared as single-tile kongs.",
-      "hand": "Four sets and a pair, or seven pairs. Basic hands must open at least one meld and use a 2, 5 or 8 eye; cannot hold Red Dragon when winning.",
+      "hand": "Four sets and any pair (no seven pairs, no 2-5-8 eye restriction). Must open at least one meld; cannot hold Red Dragon when winning.",
       "min": "Zero-fan legal once open; six-fan cap",
-      "score": "Red Dragon kong +1, Laizi kong +2, Hard win (no wildcard) +1, All Pungs +2, Full Flush +2, Seven Pairs +2, Global Demand +2.",
+      "score": "Laizi doubles fan (+1 per Laizi in hand, +2 per Laizi kong), Red Dragon kong +1, Hard win +1, All Pungs +2, Full Flush +2, Global Demand +2.",
       "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
-      "note": "Classic Wuhan Hongzhong Laizi Gang (开口翻): fast opening melds, Red Dragon/Laizi kongs and Hard vs Soft wins."
+      "note": "Classic Wuhan Hongzhong Laizi Gang (开口翻): fast opening melds, Red Dragon/Laizi kongs and Laizi fan multipliers."
     },
     "jz": {
       "tiles": "112: 108 suited tiles plus 4 Red Dragons (no winds, Green/White Dragons or flowers)",
       "bonus": "Dual wildcards: Red Dragon is a permanent wildcard AND the flipped indicator sets a second Laizi wildcard. Both can be konged.",
-      "hand": "Four sets and a pair, or seven pairs. Basic hands must open at least one meld and use a 2-5-8 eye.",
+      "hand": "Four sets and any pair (no seven pairs, no 2-5-8 eye restriction). Must open at least one meld.",
       "min": "Zero-fan legal once open; six-fan cap",
-      "score": "Red Dragon kong +1, Laizi kong +2, Hard win +1, All Pungs +2, Full Flush +2, Seven Pairs +2.",
+      "score": "Laizi doubles fan (+1 per wildcard in hand, +2 per Laizi kong), Red Dragon kong +1, Hard win +1, All Pungs +2, Full Flush +2.",
       "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
-      "note": "Jingzhou Huanghuang (荆州晃晃): leaner 112-tile deck with dual wildcards makes hands explosive and fast."
+      "note": "Jingzhou Huanghuang (荆州晃晃): leaner 112-tile deck with dual wildcards and Laizi fan doubling makes hands explosive and fast."
     },
     "sz": {
       "tiles": "136: all three suits plus winds and dragons, no flowers",
       "bonus": "Flipped indicator is the Pizi; the next tile is the Laizi wildcard. Red Dragon, Pizi and Laizi all allow single-tile kongs.",
-      "hand": "Four sets and a pair, or seven pairs. Must open at least one meld; basic hands use 2-5-8 eyes; cannot hold Red Dragon or Pizi on win.",
+      "hand": "Four sets and any pair (no seven pairs, no 2-5-8 eye restriction). Must open at least one meld; cannot hold Red Dragon or Pizi on win.",
       "min": "Zero-fan legal once open; six-fan cap",
-      "score": "Koukou Fan adds +1 fan for every exposed meld! Plus Red Dragon kong +1, Pizi kong +1, Laizi kong +2, Hard win +1, Big hands +2.",
+      "score": "Koukou Fan (+1 per open meld) plus Laizi doubles fan (+1 per Laizi in hand, +2 per Laizi kong), Red Dragon kong +1, Pizi kong +1, Hard win +1, Big hands +2.",
       "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
-      "note": "Songzi Pi-Lai-Hong / Koukou Fan (松滋痞赖红·口口番): rewards aggressive calling and special kongs with stacking multipliers."
+      "note": "Songzi Pi-Lai-Hong / Koukou Fan (松滋痞赖红·口口番): rewards aggressive calling, special kongs and Laizi fan doubling."
     },
     "kw": {
       "tiles": "84: Dots, Bamboo and Dragons only (Characters and Winds removed)",
@@ -3398,29 +3401,29 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "hb": {
       "tiles": "136 张：万筒条加风箭，无花牌",
       "bonus": "开局翻一张牌，其顺位下一张为赖子百搭；红中与赖子均可单张亮出杠牌补牌。",
-      "hand": "四组一对或七对。屁胡须至少开口一次且用 2、5、8 作将；胡牌时手中不能留红中。",
+      "hand": "四组一对（不可胡七对，任意对子皆可作将、无需 258 将）。须至少开口一次，胡牌时手中不能留红中。",
       "min": "开口后零番可胡，六番封顶",
-      "score": "红中杠 +1、赖子杠 +2、硬胡（不用百搭）+1、碰碰胡 +2、清一色 +2、七对 +2、全求人 +2。",
+      "score": "癞子翻番（手中每张赖子 +1 番、赖子杠 +2 番）、红中杠 +1、硬胡 +1、碰碰胡 +2、清一色 +2、全求人 +2。",
       "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
-      "note": "经典武汉红中赖子杠（开口翻）：高频吃碰开口、单张红中赖子杠与硬软胡博弈。"
+      "note": "武汉红中赖子杠（开口翻）：高频吃碰开口、单张红中赖子杠与癞子翻番倍增。"
     },
     "jz": {
       "tiles": "112 张：108 张万筒条加 4 张红中（无风牌、发白及花牌）",
       "bonus": "双百搭规则：红中固定为百搭，同时开局再翻出一张顺位赖子，两者均可单张杠。",
-      "hand": "四组一对或七对。基础小胡须开口且以 2、5、8 作将，大胡免 258 限制。",
+      "hand": "四组一对（不可胡七对，任意对子皆可作将、无需 258 将）。须至少开口一次。",
       "min": "开口后零番可胡，六番封顶",
-      "score": "红中杠 +1、赖子杠 +2、硬胡 +1、碰碰胡 +2、清一色 +2、七对 +2。",
+      "score": "癞子翻番（手中每张百搭 +1 番、赖子杠 +2 番）、红中杠 +1、硬胡 +1、碰碰胡 +2、清一色 +2。",
       "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
-      "note": "荆州晃晃：精简 112 张牌配红中＋赖子双百搭，听牌极快、番型灵活。"
+      "note": "荆州晃晃：精简 112 张牌配红中＋赖子双百搭与癞子翻番，听牌极快、番数翻倍。"
     },
     "sz": {
       "tiles": "136 张：万筒条加风箭，无花牌",
       "bonus": "开局翻出牌为痞子，顺位下一张为赖子百搭；红中、痞子与赖子皆可单张杠。",
-      "hand": "四组一对或七对。须开口，基础胡须 258 将；胡牌时手中不能留红中或痞子。",
+      "hand": "四组一对（不可胡七对，任意对子皆可作将、无需 258 将）。须开口，胡牌时手中不能留红中或痞子。",
       "min": "开口后零番可胡，六番封顶",
-      "score": "口口番：每开口一组明副露加 1 番！另加红中杠 +1、痞子杠 +1、赖子杠 +2、硬胡 +1、大胡 +2。",
+      "score": "口口番（每开口一组明副露 +1 番）＋癞子翻番（每张赖子 +1 番、赖子杠 +2 番）、红中杠 +1、痞子杠 +1、硬胡 +1、大胡 +2。",
       "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
-      "note": "松滋痞赖红（口口番）：鼓励果断开口与痞赖杠，番数叠加爽快刺激。"
+      "note": "松滋痞赖红（口口番）：鼓励果断开口、痞赖杠与癞子翻番叠加。"
     },
     "kw": {
       "tiles": "84 张：仅筒、条与中发白（去除万子与风牌）",
@@ -3571,29 +3574,29 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "hb": {
       "tiles": "136 張：萬筒索加風箭，無花牌",
       "bonus": "開局翻一張牌，其順位下一張為賴子百搭；紅中與賴子均可單張亮出槓牌補牌。",
-      "hand": "四組一對或七對。屁胡須至少開口一次且用 2、5、8 作將；胡牌手中不能留紅中。",
+      "hand": "四組一對（不可胡七對，任意對子皆可作將、無需 258 將）。須至少開口一次，胡牌手中不能留紅中。",
       "min": "開口後零番可胡，六番封頂",
-      "score": "紅中槓 +1、賴子槓 +2、硬胡（不用百搭）+1、碰碰胡 +2、清一色 +2、七對 +2、全求人 +2。",
+      "score": "賴子翻番（手中每張賴子 +1 番、賴子槓 +2 番）、紅中槓 +1、硬胡 +1、碰碰胡 +2、清一色 +2、全求人 +2。",
       "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
-      "note": "經典武漢紅中賴子槓（開口翻）：高頻吃碰開口、單張紅中賴子槓與硬軟胡博弈。"
+      "note": "武漢紅中賴子槓（開口翻）：高頻吃碰開口、單張紅中賴子槓與賴子翻番倍增。"
     },
     "jz": {
       "tiles": "112 張：108 張萬筒索加 4 張紅中（無風牌、發白及花牌）",
       "bonus": "雙百搭規則：紅中固定為百搭，同局開局再翻出一張順位賴子，兩者均可單張槓。",
-      "hand": "四組一對或七對。基礎小胡須開口且以 2、5、8 作將，大胡免 258 限制。",
+      "hand": "四組一對（不可胡七對，任意對子皆可作將、無需 258 將）。須至少開口一次。",
       "min": "開口後零番可胡，六番封頂",
-      "score": "紅中槓 +1、賴子槓 +2、硬胡 +1、碰碰胡 +2、清一色 +2、七對 +2。",
+      "score": "賴子翻番（手中每張百搭 +1 番、賴子槓 +2 番）、紅中槓 +1、硬胡 +1、碰碰胡 +2、清一色 +2。",
       "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
-      "note": "荊州晃晃：精簡 112 張牌配紅中＋賴子雙百搭，聽牌極快、番型靈活。"
+      "note": "荊州晃晃：精簡 112 張牌配紅中＋賴子雙百搭與賴子翻番，聽牌極快、番數翻倍。"
     },
     "sz": {
       "tiles": "136 張：萬筒索加風箭，無花牌",
       "bonus": "開局翻出牌為痞子，順位下一張為賴子百搭；紅中、痞子與賴子皆可單張槓。",
-      "hand": "四組一對或七對。須開口，基礎胡須 258 將；胡牌手中不能留紅中或痞子。",
+      "hand": "四組一對（不可胡七對，任意對子皆可作將、無需 258 將）。須開口，胡牌手中不能留紅中或痞子。",
       "min": "開口後零番可胡，六番封頂",
-      "score": "口口番：每開口一組明副露加 1 番！另加紅中槓 +1、痞子槓 +1、賴子槓 +2、硬胡 +1、大胡 +2。",
+      "score": "口口番（每開口一組明副露 +1 番）＋賴子翻番（每張賴子 +1 番、賴子槓 +2 番）、紅中槓 +1、痞子槓 +1、硬胡 +1、大胡 +2。",
       "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
-      "note": "松滋痞賴紅（口口番）：鼓勵果斷開口與痞賴槓，番數疊加爽快刺激。"
+      "note": "松滋痞賴紅（口口番）：鼓勵果斷開口、痞賴槓與賴子翻番疊加。"
     },
     "kw": {
       "tiles": "84 張：僅筒、索與中發白（去除萬子與風牌）",
@@ -5052,17 +5055,17 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       { key: 'sc.preset.plain', tiles: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 16, 16], self: false, bonus: 0, miss: 2 }
     ],
     hb: [
-      { key: 'sc.preset.wuhan', tiles: [0, 0, 0, 3, 4, 5, 9, 10, 11, 18, 19, 15, 4, 4], self: true, open: true, wildTile: 15, bonusTiles: [31] },
+      { key: 'sc.preset.wuhan', tiles: [0, 0, 0, 3, 4, 5, 9, 10, 11, 18, 19, 15, 2, 2], self: true, open: true, wildTile: 15, bonusTiles: [31] },
       { key: 'sc.preset.flush', tiles: [9, 9, 9, 10, 11, 12, 13, 14, 15, 15, 16, 17, 13, 13], self: true, open: true, wildTile: 20 },
-      { key: 'sc.preset.pairs', tiles: [0, 0, 2, 2, 4, 4, 9, 9, 11, 11, 18, 18, 22, 22], self: true, open: false, wildTile: 15 }
+      { key: 'sc.preset.pungs', tiles: [0, 0, 0, 4, 4, 4, 9, 9, 9, 18, 18, 15, 22, 22], self: true, open: true, wildTile: 15 }
     ],
     jz: [
-      { key: 'sc.preset.jingzhou', tiles: [0, 1, 2, 3, 4, 5, 9, 10, 31, 18, 19, 12, 4, 4], self: true, open: true, wildTile: 12 },
+      { key: 'sc.preset.jingzhou', tiles: [0, 1, 2, 3, 4, 5, 9, 10, 31, 18, 19, 12, 2, 2], self: true, open: true, wildTile: 12 },
       { key: 'sc.preset.flush', tiles: [9, 9, 9, 10, 11, 12, 13, 14, 15, 15, 16, 17, 13, 13], self: true, open: true, wildTile: 20 }
     ],
     sz: [
-      { key: 'sc.preset.songzi', tiles: [0, 0, 0, 9, 10, 11, 18, 19, 20, 4, 4, 4, 13, 13], self: true, open: true, piziTile: 6, wildTile: 7, bonusTiles: [31, 6] },
-      { key: 'sc.preset.pairs', tiles: [0, 0, 2, 2, 4, 4, 9, 9, 11, 11, 18, 18, 22, 22], self: true, open: false, piziTile: 6, wildTile: 7 }
+      { key: 'sc.preset.songzi', tiles: [0, 0, 0, 9, 10, 11, 18, 19, 20, 4, 4, 7, 2, 2], self: true, open: true, piziTile: 6, wildTile: 7, bonusTiles: [31, 6] },
+      { key: 'sc.preset.pungs', tiles: [0, 0, 0, 9, 9, 9, 18, 18, 18, 22, 22, 7, 11, 11], self: true, open: true, piziTile: 6, wildTile: 7 }
     ],
     kw: [
       { key: 'sc.preset.kawuxing', tiles: [9, 10, 11, 12, 14, 18, 19, 20, 24, 25, 26, 31, 31, 13], self: true },

@@ -1,4 +1,4 @@
-const CACHE = 'mahjong-offline-f526d54694ae0b0c';
+const CACHE = 'mahjong-offline-ce8aa00e35b21e6b';
 const FILES = ["index.html", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png", "assets/og-preview.png", "assets/tile-font.woff2", "assets/mcr-scorer.js", "assets/regional-engine.js", "assets/focus-skins.js", "assets/jan-js-lib-LICENSE.txt"];
 const root = new URL('./', self.location);
 const urls = FILES.map(p => new URL(p, root).href);

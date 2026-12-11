@@ -20,9 +20,9 @@
     sgs: {tiles:148, kinds:34, tileKinds:STD_ALL, bonus:12, seats:4, min:1, cap:5, reserve:15, chow:true, pairs:false, orphans:true, unit:'tai', fullShooter:true},
     sg3: {tiles:112, kinds:34, tileKinds:SG3_KINDS, bonus:12, seats:3, min:1, cap:5, reserve:15, chow:false, pairs:false, orphans:false, unit:'tai', fixedWild:33},
     sc: {tiles:108, kinds:27, tileKinds:SUIT_ALL, bonus:0, seats:4, min:0, cap:4, reserve:0, chow:false, pairs:true, orphans:false, unit:'fan'},
-    hb: {tiles:136, kinds:34, tileKinds:STD_ALL, bonus:0, seats:4, min:0, cap:6, reserve:0, chow:true, pairs:true, orphans:false, unit:'fan', wildcard:true, openRequired:true, eyes258:true},
-    jz: {tiles:112, kinds:34, tileKinds:JZ_KINDS, bonus:0, seats:4, min:0, cap:6, reserve:0, chow:true, pairs:true, orphans:false, unit:'fan', wildcard:true, fixedWild:31, openRequired:true, eyes258:true},
-    sz: {tiles:136, kinds:34, tileKinds:STD_ALL, bonus:0, seats:4, min:0, cap:6, reserve:0, chow:true, pairs:true, orphans:false, unit:'fan', wildcard:true, pizi:true, openRequired:true, eyes258:true},
+    hb: {tiles:136, kinds:34, tileKinds:STD_ALL, bonus:0, seats:4, min:0, cap:6, reserve:0, chow:true, pairs:false, orphans:false, unit:'fan', wildcard:true, openRequired:true},
+    jz: {tiles:112, kinds:34, tileKinds:JZ_KINDS, bonus:0, seats:4, min:0, cap:6, reserve:0, chow:true, pairs:false, orphans:false, unit:'fan', wildcard:true, fixedWild:31, openRequired:true},
+    sz: {tiles:136, kinds:34, tileKinds:STD_ALL, bonus:0, seats:4, min:0, cap:6, reserve:0, chow:true, pairs:false, orphans:false, unit:'fan', wildcard:true, pizi:true, openRequired:true},
     kw: {tiles:84, kinds:34, tileKinds:KW_KINDS, bonus:0, seats:3, min:0, cap:6, reserve:0, chow:false, pairs:true, orphans:false, unit:'fan'},
     gd: {tiles:136, kinds:34, tileKinds:STD_ALL, bonus:0, seats:4, min:0, cap:6, reserve:0, chow:false, pairs:true, orphans:true, unit:'fan', horses:2},
     cs: {tiles:108, kinds:27, tileKinds:SUIT_ALL, bonus:0, seats:4, min:0, cap:6, reserve:0, chow:true, pairs:true, orphans:false, unit:'fan', eyes258:true, birds:2},
@@ -202,19 +202,15 @@
         if([42,43,44,45].every(t=>p.bonus.includes(t)))add('animals',1);
         if(e.replacement||e.bonusReplacement)add('replacement',1);if(e.last)add('last',1);if(e.robbing)add('robbing',1);
       } else if(id==='hb'||id==='jz'||id==='sz') {
-        // Hubei Wuhan (hb), Jingzhou Huanghuang (jz), Songzi Pi-Lai-Hong (sz)
-        const isBig=full||(s.kind==='pairs')||pungs.length===4||allPungsWild||p.melds.length===4;
+        // Hubei Wuhan (hb), Jingzhou Huanghuang (jz), Songzi Pi-Lai-Hong (sz):
+        // No seven pairs, any pair allowed as eyes (no 2-5-8 restriction), must open, Laizi doubles fan (癞子翻翻).
         const openedCount=p.melds.filter(m=>!m.concealed).length;
-        if(!openedCount&&s.kind!=='pairs')extraLegal=false;
-        if(!isBig){
-          const ok258=s.kind==='wild'?wildcardComplete(s.c,4-p.melds.length,wl,true,false):is258(form.pair);
-          if(!ok258)extraLegal=false;
-          if(id==='hb'&&(s.wilds||0)>=2&&!s.hard)extraLegal=false;
-        }
-        if(s.kind==='pairs')add('pairs',2);else if(pungs.length===4||allPungsWild)add('pungs',2);
+        if(!openedCount)extraLegal=false;
+        if(pungs.length===4||allPungsWild)add('pungs',2);
         if(full)add('flush',2);
         if(p.melds.length===4)add('golden',2);
         if(s.hard)add('hardWin',1);
+        else if(s.wilds>0)add('laiziFan',s.wilds); // 癞子翻翻: each Laizi in hand doubles fan (+1 fan per Laizi)
         if(e.selfDraw)add('selfDraw',1);
         if(id==='sz'&&openedCount)add('openFan',openedCount); // Songzi Koukou Fan (口口番)
         const hzCount=p.bonus.filter(t=>t===31).length,lzCount=p.bonus.filter(t=>t===e.wildTile).length;
