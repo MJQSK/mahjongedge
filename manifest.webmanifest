@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Mahjong Odds",
-  "short_name": "Mahjong Odds",
-  "description": "Free offline mahjong training and probability practice",
+  "name": "MahjongEdge — Mahjong Odds",
+  "short_name": "MahjongEdge",
+  "description": "Free offline mahjong training, odds, discard drills and 19 regional rule sets",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

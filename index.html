@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no, email=no, address=no">
-<meta name="description" content="Mahjong Odds — free offline mahjong training with Mainland China MCR, Hong Kong, Singapore and Sichuan rules, discard efficiency drills, regional scoring lab and probability charts. English, Simplified Chinese, Traditional Chinese.">
+<meta name="description" content="MahjongEdge (雀算) — free offline mahjong training with 19 regional rule sets including Mainland China MCR, Hong Kong, Singapore (Half-Shooter, Full Shooter & 3-Player Fei), Hubei (Wuhan, Jingzhou, Songzi, Ka Wu Xing) and 10 provincial styles. English, Simplified Chinese, Traditional Chinese.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mahjong Odds — Up Your Mahjong Game">
-<meta property="og:description" content="Practice Mainland China, Hong Kong, Singapore & Sichuan mahjong with live odds, discard drills, regional scoring lab and post-hand review. Works offline in English, 简体中文 & 繁體中文.">
-<meta property="og:image" content="assets/icon-512.png">
+<meta property="og:title" content="MahjongEdge · 雀算 — Up Your Mahjong Game">
+<meta property="og:description" content="19 Chinese & Singapore mahjong rule sets with live win odds, discard efficiency drills, regional scoring lab and post-hand review. Free, offline-ready, EN · 简体 · 繁體.">
+<meta property="og:image" content="https://mjqsk.github.io/mahjong-odds/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#10302c">
+<meta name="theme-color" content="#0b2826">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mahjong Odds">
+<meta name="apple-mobile-web-app-title" content="MahjongEdge">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -22,7 +24,7 @@
 <style>[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>Mahjong Odds</title>
+<title>MahjongEdge · 雀算</title>
 <!-- Fonts are local so the app works without Google services or a network connection. -->
 <style>
   @font-face { font-family: "LXGW WenKai TC"; src: url("assets/tile-font.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
@@ -85,8 +87,21 @@
     -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
   .topbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .brand-mark { display: inline-flex; align-items: center; gap: 9px; font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--ivory); letter-spacing: 0.02em; }
-  .brand-tile { width: 24px; height: 32px; flex: 0 0 24px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
+  .brand-mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--ivory); letter-spacing: 0.01em; }
+  .brand-emblem { width: 36px; height: 36px; flex: 0 0 36px; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.45)); }
+  .brand-mark .accent { color: var(--gold-bright); }
+  .region-select { font: 600 14px var(--sans); color: var(--gold-bright); background: rgba(7, 25, 23, 0.92); border: 1px solid var(--gold-deep); border-radius: 999px; padding: 7px 14px; min-height: 44px; max-width: 240px; cursor: pointer; }
+  .region-select:disabled { opacity: 0.48; cursor: not-allowed; }
+  .table-special-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; padding: 8px 12px; border-radius: 10px; background: rgba(7, 25, 23, 0.85); border: 1px solid var(--line-strong); }
+  .table-special-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gold-bright); }
+  .table-special-item .tile { width: 26px; height: 37px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
+  .seat.inactive { opacity: 0.36; }
+  .seat.inactive .money { display: none; }
+  .seat-you .hand .tile.wild-tile svg .tile-face { stroke: var(--jade); stroke-width: 2.5; }
+  .seat-you .hand .tile.wild-tile::before { content: "✦"; position: absolute; top: -11px; right: 2px; font-size: 10px; color: var(--jade); text-shadow: 0 1px 3px rgba(0,0,0,0.85); pointer-events: none; }
+  .banner .b-postwin { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 12.5px; color: var(--gold-bright); }
+  .banner .b-postwin .tile { width: 24px; height: 34px; }
+  .rules-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px 28px; align-items: end; }
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
   .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 11.5px; color: var(--gold); font-weight: 700; margin: 0 0 4px; }
@@ -539,8 +554,8 @@
   <header>
     <div class="topbar">
       <div class="brand-mark">
-        <span class="brand-tile" aria-hidden="true"><svg viewBox="0 0 40 56"><rect x="1" y="4" width="38" height="51" rx="5" fill="#1d6950"/><rect x="1" y="1" width="38" height="50" rx="5" fill="#faf4e6" stroke="#cbbd93"/><text x="20" y="27" font-size="25" font-family="var(--tile-font)" font-weight="700" text-anchor="middle" dominant-baseline="central" fill="#186a44">發</text></svg></span>
-        <span data-i18n="brand.name"></span>
+        <span class="brand-emblem" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bmBg" cx="72%" cy="22%" r="82%"><stop offset="0%" stop-color="#154745"/><stop offset="55%" stop-color="#0b2829"/><stop offset="100%" stop-color="#051317"/></radialGradient><linearGradient id="bmRim" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#b7f5df"/><stop offset="50%" stop-color="#f2d586"/><stop offset="100%" stop-color="#48d6a8"/></linearGradient><linearGradient id="bmCurve" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3ce2ad"/><stop offset="60%" stop-color="#e8c86e"/><stop offset="100%" stop-color="#fff4cc"/></linearGradient></defs><rect x="3" y="3" width="94" height="94" rx="22" fill="url(#bmBg)" stroke="url(#bmRim)" stroke-width="2.5"/><g transform="translate(16 44) rotate(-7)"><rect x="0" y="2" width="20" height="27" rx="3.5" fill="#1b7a59"/><rect x="0" y="0" width="20" height="25" rx="3" fill="#faf4e6"/><circle cx="10" cy="12.5" r="5.5" fill="#186a44"/><circle cx="10" cy="12.5" r="3" fill="#c43228"/></g><g transform="translate(38 33) rotate(-1)"><rect x="0" y="2" width="22" height="30" rx="3.5" fill="#1b7a59"/><rect x="0" y="0" width="22" height="28" rx="3.2" fill="#faf4e6"/><text x="11" y="15" font-family="var(--tile-font)" font-weight="700" font-size="16" text-anchor="middle" dominant-baseline="central" fill="#c43228">中</text></g><g transform="translate(61 23) rotate(5)"><rect x="0" y="2.5" width="23" height="31" rx="3.8" fill="#1b7a59"/><rect x="0" y="0" width="23" height="29" rx="3.5" fill="#faf4e6" stroke="#e0be68" stroke-width="1"/><text x="11.5" y="15.5" font-family="var(--tile-font)" font-weight="700" font-size="16.5" text-anchor="middle" dominant-baseline="central" fill="#166942">發</text></g><path d="M16 80 C 36 80, 56 72, 71 57 C 81 47, 85 33, 87 20" fill="none" stroke="url(#bmCurve)" stroke-width="3.2" stroke-linecap="round"/><circle cx="87" cy="20" r="5.5" fill="#e8c86e" opacity="0.32"/><circle cx="87" cy="20" r="2.8" fill="#fffaf0"/></svg></span>
+        <span id="brand-name-text" data-i18n="brand.name"></span>
       </div>
       <div class="topbar-right">
         <div class="toggle" role="group" aria-label="Language">
@@ -549,6 +564,7 @@
           <button type="button" data-lang="zh-Hant" aria-pressed="false">繁體中文</button>
         </div>
         <div class="toggle" role="group" id="variant-toggle" aria-label="Rules"></div>
+        <select id="region-select" class="region-select" aria-label="All 19 regions"></select>
         <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true"><span id="sound-icon" aria-hidden="true">♪</span><span data-i18n="ui.sound"></span></button>
       </div>
     </div>
@@ -599,6 +615,7 @@
     <p id="tb-selected-notice" class="caption" data-i18n="tb.choose.notice" hidden></p>
     <div class="table-grid">
     <div class="table-wrap-outer">
+      <div class="table-special-bar" id="table-special-bar" hidden></div>
       <div class="mtable" id="mtable">
         <div class="seat seat-top" id="seat-2"></div>
         <div class="seat seat-left" id="seat-3"></div>
@@ -692,6 +709,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <span class="pill" id="dr-missing-pill" hidden></span>
+          <span class="pill" id="dr-wild-pill" hidden></span>
           <button type="button" class="btn sm" id="dr-next" data-i18n="drill.next"></button>
         </div>
       </div>
@@ -715,8 +733,10 @@
         <label><span data-i18n="sc.roundwind"></span><select id="sc-round"><option value="0" data-i18n="wind.e"></option><option value="1" data-i18n="wind.s"></option><option value="2" data-i18n="wind.w"></option><option value="3" data-i18n="wind.n"></option></select></label>
         <label id="sc-bonus-wrap"><span data-i18n="sc.bonus"></span><select id="sc-bonus"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
         <label id="sc-miss-wrap" hidden><span data-i18n="sc.missing"></span><select id="sc-miss"><option value="0" data-i18n="suit.wan"></option><option value="1" data-i18n="suit.tong"></option><option value="2" selected data-i18n="suit.tiao"></option></select></label>
+        <label id="sc-open-wrap" hidden><span data-i18n="sc.openmeld"></span><select id="sc-open"><option value="1" data-i18n="sc.openmeld.yes"></option><option value="0" data-i18n="sc.openmeld.no"></option></select></label>
         <button type="button" class="btn quiet sm" id="sc-clear" data-i18n="sc.clear"></button>
       </div>
+      <p class="hand-help" id="sc-special-info" hidden></p>
       <div class="lbl" style="text-transform:uppercase;letter-spacing:0.12em;font-size:11px;color:var(--ivory-mute);font-weight:700;margin-bottom:6px" id="sc-hand-lbl"></div>
       <div class="scorer-hand-box" id="sc-hand"></div>
       <div class="scorer-out" id="sc-out"></div>
@@ -762,6 +782,7 @@
 
   <section>
     <h2><span data-i18n="rules.h"></span><small data-i18n="rules.sub"></small></h2>
+    <div class="rules-filter" id="rules-filter" role="group"></div>
     <div class="rules-grid" id="rules"></div>
     <p class="caption" data-i18n="rules.caption"></p>
   </section>
@@ -838,7 +859,7 @@
   <details><summary data-i18n="privacy.title"></summary><p data-i18n="privacy.body"></p>
   <button type="button" class="btn quiet" id="clear-local" data-i18n="privacy.clear"></button>
   <p id="privacy-status" role="status"></p>
-  <details><summary data-i18n="privacy.licenses"></summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;font-size:12px">Mahjong Odds — bundled components
+  <details><summary data-i18n="privacy.licenses"></summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;font-size:12px">MahjongEdge (Mahjong Odds) — bundled components
 
 @masaue/jan-js-lib 2.0.0 by masaue (Apache 2.0)
 https://github.com/masaue/jan-js-lib
@@ -1193,13 +1214,13 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "privacy.done": "Saved scores and name cleared.",
     "sim.note.idle": "Run a simulation when you want to explore the numbers.",
     "app.pause": "Paused while this app is in the background.",
-    "eyebrow": "Mahjong Odds, a training app",
+    "eyebrow": "MahjongEdge · 19 regional rules & probability",
     "h1": "Up your <em>mahjong</em> game.",
-    "lede": "For people learning mahjong, and for players who have played all their lives and want an edge. Explore tile and wait probabilities, practice against computer opponents at a simulated table, and get a review of your mistakes after every hand.",
+    "lede": "Built for players learning mahjong and seasoned tables looking for an edge. Train across 19 Chinese and Singapore rule sets — including Mainland MCR, Hong Kong, three Singapore styles, four Hubei styles (Wuhan, Jingzhou, Songzi, Ka Wu Xing) and nine provincial favorites — with live odds, discard drills and post-hand review.",
     "feat.odds.h": "Know the odds",
     "feat.odds.d": "Explore draw probabilities and shape-based discard suggestions as you play.",
     "feat.play.h": "Practice at the table",
-    "feat.play.d": "Practice the selected regional rules against three computer opponents, using virtual training credits.",
+    "feat.play.d": "Play 19 regional rule sets against smart computer opponents using virtual training credits.",
     "feat.review.h": "Review every hand",
     "feat.review.d": "Review your decisions using hand-efficiency calculations and all-hands teaching information.",
     "tiles.h": "The tiles",
@@ -1434,7 +1455,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.x": "x stake",
     "v.cn": "Mainland China",
     "v.hk": "Hong Kong",
-    "v.sg": "Singapore",
+    "v.sg": "Singapore · Half-Shooter",
     "v.sc": "Sichuan",
     "hall.anonymous": "Anonymous",
     "a11y.language": "Language",
@@ -1451,7 +1472,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.profile": "Rules in play: {name}",
     "tb.profile.cn": "Mainland China · MCR competition scoring",
     "tb.profile.hk": "Hong Kong · classical, no flowers, 3–10 faan",
-    "tb.profile.sg": "Singapore · 148 tiles, 1–5 tai",
+    "tb.profile.sg": "Singapore Half-Shooter (148 tiles, animals + flowers, 1–5 tai, discarder pays 2× and others 1×)",
     "tb.profile.sc": "Sichuan · missing suit, blood battle, 4-fan cap",
     "tb.unit.cn": "points",
     "tb.unit.hk": "faan",
@@ -1599,7 +1620,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.choose.prompt": "Choose the tile to draw from the remaining wall.",
     "tb.choose.random": "Draw a random tile",
     "tb.choose.tile": "Draw {tile}",
-    "brand.name": "Mahjong Odds",
+    "brand.name": "MahjongEdge",
     "ui.sound": "Sound",
     "nav.drill": "Drill",
     "nav.scorer": "Scorer",
@@ -1670,7 +1691,101 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.half": "Half Flush + Winds",
     "sc.preset.pinghu": "No-Bonus Pinghu",
     "sc.preset.quadpairs": "Dragon Seven Pairs",
-    "sc.preset.plain": "Plain Hand"
+    "sc.preset.plain": "Plain Hand",
+    "region.select": "All 19 regions",
+    "region.grp.core": "Core Rules (4)",
+    "region.grp.sg": "Singapore Styles",
+    "region.grp.hb": "Hubei Styles (4)",
+    "region.grp.prov": "China Provincial (9)",
+    "rules.filter.all": "All 19",
+    "rules.filter.core": "Core & Singapore",
+    "rules.filter.hb": "Hubei (4)",
+    "rules.filter.prov": "Provincial (9)",
+    "tb.seat.unused": "Unused (3-player)",
+    "tb.special.wild": "Wildcard",
+    "tb.special.wilds": "Wildcards",
+    "tb.special.pizi": "Pizi",
+    "tb.special.treasure": "Treasure",
+    "tb.special.fei": "Fei Wildcard",
+    "tb.postwin.horses": "Flipped Horses",
+    "tb.postwin.birds": "Flipped Birds",
+    "tb.postwin.chicken": "Catch Chicken",
+    "tb.kong.special": "Special kong: {tile}",
+    "drill.wild": "Wildcard: {t}",
+    "sc.openmeld": "Include open meld",
+    "sc.openmeld.yes": "Yes (1 exposed set)",
+    "sc.openmeld.no": "No (fully concealed)",
+    "sc.special.info": "Active special rule: {info}",
+    "v.sgs": "Singapore · Full Shooter",
+    "v.sg3": "Singapore · 3P Fei",
+    "v.hb": "Hubei · Wuhan",
+    "v.jz": "Hubei · Jingzhou",
+    "v.sz": "Hubei · Songzi",
+    "v.kw": "Hubei · Ka Wu Xing (3P)",
+    "v.gd": "Guangdong · Tuidaohu",
+    "v.cs": "Hunan · Changsha",
+    "v.sh": "Shanghai · Qiaoma",
+    "v.zj": "Zhejiang · Hangzhou",
+    "v.db": "Northeast · Harbin",
+    "v.bj": "Beijing · Hun’er",
+    "v.sx": "Shaanxi · Xi’an",
+    "v.gz": "Guizhou · Guiyang",
+    "v.js": "Jiangsu · Nanjing",
+    "tb.unit.sgs": "tai",
+    "tb.unit.sg3": "tai",
+    "tb.unit.hb": "fan",
+    "tb.unit.jz": "fan",
+    "tb.unit.sz": "fan",
+    "tb.unit.kw": "fan",
+    "tb.unit.gd": "fan",
+    "tb.unit.cs": "fan",
+    "tb.unit.sh": "fan",
+    "tb.unit.zj": "fan",
+    "tb.unit.db": "fan",
+    "tb.unit.bj": "fan",
+    "tb.unit.sx": "fan",
+    "tb.unit.gz": "fan",
+    "tb.unit.js": "fan",
+    "tb.profile.sgs": "Singapore Full Shooter-Pays (148 tiles, animals + flowers, 1–5 tai, discarder pays full 4× pot alone)",
+    "tb.profile.sg3": "Singapore 3-Player Fei (112 tiles, no Characters, White Dragon Fei wildcard, animals + flowers, 1–5 tai)",
+    "tb.profile.hb": "Hubei Wuhan (136 tiles, Hongzhong & Laizi kongs, flipped Laizi wildcard, must open, 2-5-8 eyes on basic hands)",
+    "tb.profile.jz": "Hubei Jingzhou Huanghuang (112 tiles, Red Dragon + flipped Laizi dual wildcards, must open, 2-5-8 eyes on basic hands)",
+    "tb.profile.sz": "Hubei Songzi Pi-Lai-Hong (136 tiles, Pizi + Laizi + Red Dragon kongs, Koukou Fan +1 per open meld)",
+    "tb.profile.kw": "Hubei Ka Wu Xing (84 tiles, 3 players, Dots/Bamboo/Dragons only, no chows, closed wait on 5 awards +2 fan)",
+    "tb.profile.gd": "Guangdong Tuidaohu (136 tiles, no chows, flips 2 Horse tiles on win for extra payouts)",
+    "tb.profile.cs": "Hunan Changsha (108 suited tiles, 2-5-8 eyes on basic hands, opening pre-play bonuses, flips 2 Birds on win)",
+    "tb.profile.sh": "Shanghai Qiaoma (144 tiles with 8 flowers, 1-fan minimum, 5-fan Lezi cap)",
+    "tb.profile.zj": "Zhejiang Hangzhou (136 tiles, flipped Caishen wildcard, Baotou +2 fan, Hard win +1)",
+    "tb.profile.db": "Northeast Harbin (136 tiles, must open, all 3 suits + terminal/honour required, flipped Treasure tile +3)",
+    "tb.profile.bj": "Beijing Hun’er (144 tiles with 8 flowers, flipped Hun’er wildcard, Pure Straight +2, Hard win +1, Dealer +1)",
+    "tb.profile.sx": "Shaanxi Xi’an (108 suited tiles, no chows, pre-hand Xia Paozi side-bet bonus included in payouts)",
+    "tb.profile.gz": "Guizhou Guiyang (108 suited tiles, no chows, Catch Chicken — 1-Bamboo + flipped Golden Chicken bonus on win)",
+    "tb.profile.js": "Jiangsu Nanjing (144 tiles with 8 flowers, flower & kong multipliers, concealed hand bonus)",
+    "pattern.hardWin": "Hard win (no wildcard used)",
+    "pattern.hongzhongKong": "Red Dragon kong",
+    "pattern.laiziKong": "Laizi kong",
+    "pattern.piziKong": "Pizi kong",
+    "pattern.kongBonus": "Kong bonus",
+    "pattern.openFan": "Open meld bonus (Koukou Fan)",
+    "pattern.kawuxing": "Ka Wu Xing (closed 5 wait)",
+    "pattern.baotou": "Baotou (wildcard self-draw)",
+    "pattern.treasureWin": "Treasure tile self-draw",
+    "pattern.pureStraight": "Pure straight (1–9)",
+    "pattern.dealerBonus": "Dealer bonus",
+    "event.special-kong": "Special kong",
+    "event.opening-bonus": "Opening hand bonus",
+    "event.horse-bonus": "Buy Horses bonus",
+    "event.bird-bonus": "Catch Birds bonus",
+    "event.chicken-bonus": "Catch Chicken bonus",
+    "sc.preset.fei": "Fei Wildcard All Pungs",
+    "sc.preset.wuhan": "Wuhan Laizi + Red Dragon Kong",
+    "sc.preset.jingzhou": "Jingzhou Dual Wildcards",
+    "sc.preset.songzi": "Songzi Koukou Fan + Pizi Kong",
+    "sc.preset.kawuxing": "Ka Wu Xing Closed 5",
+    "sc.preset.straight": "Pure Straight + Hard Win",
+    "sc.preset.treasure": "Harbin 3-Suit Treasure Win",
+    "sc.preset.caishen": "Hangzhou Caishen Flush",
+    "sc.preset.changsha": "Changsha 2-5-8 Flush"
   },
   "zh-Hans": {
     "nav.table": "牌桌",
@@ -1685,13 +1800,13 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "privacy.done": "已清除保存的分数和姓名。",
     "sim.note.idle": "需要探索数据时，可运行模拟。",
     "app.pause": "应用在后台时暂停。",
-    "eyebrow": "麻将胜算，一款训练应用",
+    "eyebrow": "雀算 · 19 种地区规则与牌效训练",
     "h1": "让你的<em>麻将</em>更上一层楼。",
-    "lede": "无论你刚开始学麻将，还是打了一辈子想再进一步，这里都有用：了解摸牌和听牌的概率，在模拟牌桌上与电脑对手练习，每局结束后复盘你的失误。",
+    "lede": "无论刚入门还是久经牌局，都能在这里精进牌技。内置 19 种中国及新加坡地区玩法——涵盖国标、香港、三种新加坡规则、四种湖北玩法（武汉、荆州、松滋、卡五星）及九大省市规则，配实时概率、何切训练与逐局复盘。",
     "feat.odds.h": "看懂概率",
     "feat.odds.d": "了解摸牌概率，参考基于牌型的出牌建议。",
     "feat.play.h": "上桌练习",
-    "feat.play.d": "按所选地区的规则与三位电脑对手练习，使用虚拟训练积分。",
+    "feat.play.d": "按 19 种地区规则与电脑对手实战练习，仅使用虚拟训练积分。",
     "feat.review.h": "逐局复盘",
     "feat.review.d": "结合牌效计算和所有手牌信息，回顾你的决策。",
     "tiles.h": "牌",
@@ -1704,8 +1819,8 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "ro.hover.sub": "数牌和字牌各四张，花牌及动物牌各一张。",
     "ro.copies.sub": "共 {n} 张牌",
     "ro.deal.sub": "补花前，最初 13 张实体牌中至少一张",
-    "ro.next.sub": "假设 {k} 张都在 {u} 张未見牌中",
-    "idea.p1": "<strong>两个实用的摸牌概率公式。</strong>假设 U 张未見牌被摸到的机会相同，其中 k 张可以让你胡牌，则下一次摸牌胡出的概率为 k / U。从中不放回地抽取 n 张，至少摸到一张胡牌张的概率为：",
+    "ro.next.sub": "假设 {k} 张都在 {u} 张未见牌中",
+    "idea.p1": "<strong>两个实用的摸牌概率公式。</strong>假设 U 张未见牌被摸到的机会相同，其中 k 张可以让你胡牌，则下一次摸牌胡出的概率为 k / U。从中不放回地抽取 n 张，至少摸到一张胡牌张的概率为：",
     "idea.p2": "单吊是等一张牌与手中的孤张成对，最多有 3 张可胡；两面听最多有 8 张。还要扣除手中及桌面上已经可见的同种牌。进张更多有助于摸到胡牌张，但起胡条件和对手抢先胡牌也会影响结果。",
     "waits.h": "每一种听牌",
     "waits.sub": "选一种听牌，看看有多少张牌能胡，以及胡出的概率。",
@@ -1719,7 +1834,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "waits.within18.sub": "固定的 18 次摸牌示例",
     "waits.expected": "平均需要几次摸牌",
     "waits.expected.sub": "此有限抽样模型的期望值",
-    "waits.caption": "示例张数是所示搭子的上限，须扣除手中其他同种牌和桌面可見牌。未見牌也包括对手的暗牌，实际还在牌墙中的张数未知。此抽样模型不考虑吃碰杠、改听或提前结束对局。",
+    "waits.caption": "示例张数是所示搭子的上限，须扣除手中其他同种牌和桌面可见牌。未见牌也包括对手的暗牌，实际还在牌墙中的张数未知。此抽样模型不考虑吃碰杠、改听或提前结束对局。",
     "w.single": "单吊",
     "w.single.d": "等一张牌与手中的孤张成对",
     "w.closed": "嵌张",
@@ -1926,7 +2041,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.x": "倍底注",
     "v.cn": "中国大陆",
     "v.hk": "香港",
-    "v.sg": "新加坡",
+    "v.sg": "新加坡·半冲",
     "v.sc": "四川",
     "hall.anonymous": "匿名",
     "a11y.language": "语言",
@@ -1943,7 +2058,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.profile": "本局规则：{name}",
     "tb.profile.cn": "中国大陆 · 竞赛计分规则",
     "tb.profile.hk": "香港 · 清章无花，3 番起胡、10 番封顶",
-    "tb.profile.sg": "新加坡 · 148 张，1 台起胡、5 台封顶",
+    "tb.profile.sg": "新加坡半冲（148 张，含花牌与动物牌，1–5 台，点炮放炮付 2 倍、其余各 1 倍）",
     "tb.profile.sc": "四川 · 定缺、血战到底，4 番封顶",
     "tb.unit.cn": "分",
     "tb.unit.hk": "番",
@@ -2091,7 +2206,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.choose.prompt": "从牌墙剩余的可选牌中，选择要摸入的牌。",
     "tb.choose.random": "随机摸一张",
     "tb.choose.tile": "摸入{tile}",
-    "brand.name": "麻将胜算",
+    "brand.name": "雀算 · MahjongEdge",
     "ui.sound": "音效",
     "nav.drill": "舍牌",
     "nav.scorer": "番型",
@@ -2162,7 +2277,101 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.half": "混一色带风刻",
     "sc.preset.pinghu": "无花平胡",
     "sc.preset.quadpairs": "龙七对",
-    "sc.preset.plain": "平胡"
+    "sc.preset.plain": "平胡",
+    "region.select": "全部 19 种地区玩法",
+    "region.grp.core": "经典四种",
+    "region.grp.sg": "新加坡玩法",
+    "region.grp.hb": "湖北四大玩法",
+    "region.grp.prov": "全国省市玩法（9 种）",
+    "rules.filter.all": "全部 19 种",
+    "rules.filter.core": "经典与新加坡",
+    "rules.filter.hb": "湖北（4 种）",
+    "rules.filter.prov": "省市（9 种）",
+    "tb.seat.unused": "空座（三人局）",
+    "tb.special.wild": "赖子",
+    "tb.special.wilds": "双赖子",
+    "tb.special.pizi": "痞子",
+    "tb.special.treasure": "宝牌",
+    "tb.special.fei": "飞牌（百搭）",
+    "tb.postwin.horses": "买马翻牌",
+    "tb.postwin.birds": "扎鸟翻牌",
+    "tb.postwin.chicken": "捉鸡翻牌",
+    "tb.kong.special": "红中／痞赖杠：{tile}",
+    "drill.wild": "当前百搭：{t}",
+    "sc.openmeld": "开口亮牌（明副露）",
+    "sc.openmeld.yes": "是（带一组开口明牌）",
+    "sc.openmeld.no": "否（全门清手牌）",
+    "sc.special.info": "当前特殊牌规则：{info}",
+    "v.sgs": "新加坡·放炮全包",
+    "v.sg3": "新加坡·三人飞",
+    "v.hb": "湖北·武汉",
+    "v.jz": "湖北·荆州晃晃",
+    "v.sz": "湖北·松滋痞赖红",
+    "v.kw": "湖北·卡五星（三人）",
+    "v.gd": "广东·推倒胡",
+    "v.cs": "湖南·长沙",
+    "v.sh": "上海·敲麻",
+    "v.zj": "浙江·杭州",
+    "v.db": "东北·哈尔滨",
+    "v.bj": "北京·混儿牌",
+    "v.sx": "陕西·西安",
+    "v.gz": "贵州·贵阳捉鸡",
+    "v.js": "江苏·南京",
+    "tb.unit.sgs": "台",
+    "tb.unit.sg3": "台",
+    "tb.unit.hb": "番",
+    "tb.unit.jz": "番",
+    "tb.unit.sz": "番",
+    "tb.unit.kw": "番",
+    "tb.unit.gd": "番",
+    "tb.unit.cs": "番",
+    "tb.unit.sh": "番",
+    "tb.unit.zj": "番",
+    "tb.unit.db": "番",
+    "tb.unit.bj": "番",
+    "tb.unit.sx": "番",
+    "tb.unit.gz": "番",
+    "tb.unit.js": "番",
+    "tb.profile.sgs": "新加坡放炮全包（148 张，含花牌与动物牌，1–5 台，点炮由放炮者独付 4 倍）",
+    "tb.profile.sg3": "新加坡三人飞（112 张，去万子，白板作飞牌百搭，含花牌与动物牌，1–5 台）",
+    "tb.profile.hb": "湖北武汉红中赖子杠（136 张，翻赖子百搭，红中/赖子单张杠，须开口，屁胡须 258 将）",
+    "tb.profile.jz": "湖北荆州晃晃（112 张，三门数牌加红中，红中与翻出赖子双百搭，须开口，258 将）",
+    "tb.profile.sz": "湖北松滋痞赖红（136 张，翻出痞子、顺位赖子与红中皆可杠，口口番每开口加一番）",
+    "tb.profile.kw": "湖北卡五星（84 张，三人局，仅筒条箭牌，不吃牌，嵌张胡五加两番）",
+    "tb.profile.gd": "广东推倒胡（136 张，不可吃牌，胡牌后翻两张买马加分）",
+    "tb.profile.cs": "湖南长沙（108 张纯数牌，小胡须 258 将，起手胡即奖，胡牌后扎两只鸟）",
+    "tb.profile.sh": "上海敲麻（144 张含八花，一番起胡，五番勒子封顶）",
+    "tb.profile.zj": "浙江杭州（136 张，翻财神百搭，财神单吊爆头加两番，无财硬胡加一番）",
+    "tb.profile.db": "东北哈尔滨（136 张，须开口、三门齐、带幺九，自摸宝牌加三番）",
+    "tb.profile.bj": "北京混儿牌（144 张含八花，翻混儿百搭，一条龙加两番，素胡与庄家加番）",
+    "tb.profile.sx": "陕西西安（108 张纯数牌，不可吃牌，结算含下炮子底注加分）",
+    "tb.profile.gz": "贵州贵阳捉鸡（108 张纯数牌，不可吃牌，胡牌翻鸡计算幺鸡与金鸡加分）",
+    "tb.profile.js": "江苏南京（144 张含八花，花牌与杠牌加番，支持门清加番）",
+    "pattern.hardWin": "硬胡（无百搭）",
+    "pattern.hongzhongKong": "红中杠",
+    "pattern.laiziKong": "赖子杠",
+    "pattern.piziKong": "痞子杠",
+    "pattern.kongBonus": "杠牌加番",
+    "pattern.openFan": "口口番（开口加番）",
+    "pattern.kawuxing": "卡五星（嵌五）",
+    "pattern.baotou": "爆头（财神自摸）",
+    "pattern.treasureWin": "摸宝胡",
+    "pattern.pureStraight": "一条龙",
+    "pattern.dealerBonus": "庄家加番",
+    "event.special-kong": "红中／痞赖杠",
+    "event.opening-bonus": "起手胡奖分",
+    "event.horse-bonus": "买马中奖",
+    "event.bird-bonus": "扎鸟中奖",
+    "event.chicken-bonus": "捉鸡加分",
+    "sc.preset.fei": "飞牌碰碰胡",
+    "sc.preset.wuhan": "武汉赖子＋红中杠",
+    "sc.preset.jingzhou": "荆州双赖子胡",
+    "sc.preset.songzi": "松滋口口番＋痞子杠",
+    "sc.preset.kawuxing": "卡五星嵌五",
+    "sc.preset.straight": "一条龙素胡",
+    "sc.preset.treasure": "哈尔滨三门齐摸宝",
+    "sc.preset.caishen": "杭州财神清一色",
+    "sc.preset.changsha": "长沙 258 清一色"
   },
   "zh-Hant": {
     "nav.table": "牌桌",
@@ -2177,13 +2386,13 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "privacy.done": "已清除儲存的分數和姓名。",
     "sim.note.idle": "需要探索資料時，可執行模擬。",
     "app.pause": "應用程式在背景時暫停。",
-    "eyebrow": "麻將勝算，一款訓練應用",
+    "eyebrow": "雀算 · 19 種地區規則與牌效訓練",
     "h1": "讓你的<em>麻將</em>更上一層樓。",
-    "lede": "無論你剛開始學麻將，還是打了一輩子想再進一步，這裡都有用：了解摸牌和聽牌的機率，在模擬牌桌上與電腦對手練習，每局結束後復盤你的失誤。",
+    "lede": "無論剛入門還是久經牌局，都能在此精進牌技。內建 19 種中國及新加坡地區玩法——涵蓋國標、香港、三種新加坡規則、四種湖北玩法（武漢、荊州、松滋、卡五星）及九大省市規則，配即時機率、何切訓練與逐局覆盤。",
     "feat.odds.h": "看懂機率",
     "feat.odds.d": "了解摸牌機率，參考基於牌型的出牌建議。",
     "feat.play.h": "上桌練習",
-    "feat.play.d": "按所選地區的規則與三位電腦對手練習，使用虛擬訓練積分。",
+    "feat.play.d": "按 19 種地區規則與電腦對手實戰訓練，僅使用虛擬訓練積分。",
     "feat.review.h": "逐局復盤",
     "feat.review.d": "結合牌效計算和所有手牌資訊，回顧你的決策。",
     "tiles.h": "牌",
@@ -2418,7 +2627,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.x": "倍底注",
     "v.cn": "中國大陸",
     "v.hk": "香港",
-    "v.sg": "新加坡",
+    "v.sg": "新加坡·半沖",
     "v.sc": "四川",
     "hall.anonymous": "匿名",
     "a11y.language": "語言",
@@ -2435,7 +2644,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.profile": "本局規則：{name}",
     "tb.profile.cn": "中國大陸 · 競賽計分規則",
     "tb.profile.hk": "香港 · 清章無花，3 番起胡、10 番封頂",
-    "tb.profile.sg": "新加坡 · 148 張，1 台起胡、5 台封頂",
+    "tb.profile.sg": "新加坡半沖（148 張，含花牌與動物牌，1–5 台，點炮放炮付 2 倍、其餘各 1 倍）",
     "tb.profile.sc": "四川 · 定缺、血戰到底，4 番封頂",
     "tb.unit.cn": "分",
     "tb.unit.hk": "番",
@@ -2583,7 +2792,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.choose.prompt": "從牌牆剩餘的可選牌中，選擇要摸入的牌。",
     "tb.choose.random": "隨機摸一張",
     "tb.choose.tile": "摸入{tile}",
-    "brand.name": "麻將勝算",
+    "brand.name": "雀算 · MahjongEdge",
     "ui.sound": "音效",
     "nav.drill": "捨牌",
     "nav.scorer": "番型",
@@ -2654,7 +2863,101 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.half": "混一色帶風刻",
     "sc.preset.pinghu": "無花平胡",
     "sc.preset.quadpairs": "龍七對",
-    "sc.preset.plain": "平胡"
+    "sc.preset.plain": "平胡",
+    "region.select": "全部 19 種地區玩法",
+    "region.grp.core": "經典四種",
+    "region.grp.sg": "新加坡玩法",
+    "region.grp.hb": "湖北四大玩法",
+    "region.grp.prov": "全國省市玩法（9 種）",
+    "rules.filter.all": "全部 19 種",
+    "rules.filter.core": "經典與新加坡",
+    "rules.filter.hb": "湖北（4 種）",
+    "rules.filter.prov": "省市（9 種）",
+    "tb.seat.unused": "空座（三人局）",
+    "tb.special.wild": "賴子",
+    "tb.special.wilds": "雙賴子",
+    "tb.special.pizi": "痞子",
+    "tb.special.treasure": "寶牌",
+    "tb.special.fei": "飛牌（百搭）",
+    "tb.postwin.horses": "買馬翻牌",
+    "tb.postwin.birds": "扎鳥翻牌",
+    "tb.postwin.chicken": "捉雞翻牌",
+    "tb.kong.special": "紅中／痞賴槓：{tile}",
+    "drill.wild": "目前百搭：{t}",
+    "sc.openmeld": "開口亮牌（明副露）",
+    "sc.openmeld.yes": "是（帶一組開口明牌）",
+    "sc.openmeld.no": "否（全門清手牌）",
+    "sc.special.info": "目前特殊牌規則：{info}",
+    "v.sgs": "新加坡·放炮全包",
+    "v.sg3": "新加坡·三人飛",
+    "v.hb": "湖北·武漢",
+    "v.jz": "湖北·荊州晃晃",
+    "v.sz": "湖北·松滋痞賴紅",
+    "v.kw": "湖北·卡五星（三人）",
+    "v.gd": "廣東·推倒胡",
+    "v.cs": "湖南·長沙",
+    "v.sh": "上海·敲麻",
+    "v.zj": "浙江·杭州",
+    "v.db": "東北·哈爾濱",
+    "v.bj": "北京·混兒牌",
+    "v.sx": "陝西·西安",
+    "v.gz": "貴州·貴陽捉雞",
+    "v.js": "江蘇·南京",
+    "tb.unit.sgs": "台",
+    "tb.unit.sg3": "台",
+    "tb.unit.hb": "番",
+    "tb.unit.jz": "番",
+    "tb.unit.sz": "番",
+    "tb.unit.kw": "番",
+    "tb.unit.gd": "番",
+    "tb.unit.cs": "番",
+    "tb.unit.sh": "番",
+    "tb.unit.zj": "番",
+    "tb.unit.db": "番",
+    "tb.unit.bj": "番",
+    "tb.unit.sx": "番",
+    "tb.unit.gz": "番",
+    "tb.unit.js": "番",
+    "tb.profile.sgs": "新加坡放炮全包（148 張，含花牌與動物牌，1–5 台，點炮由放炮者獨付 4 倍）",
+    "tb.profile.sg3": "新加坡三人飛（112 張，去萬子，白板作飛牌百搭，含花牌與動物牌，1–5 台）",
+    "tb.profile.hb": "湖北武漢紅中賴子槓（136 張，翻賴子百搭，紅中／賴子單張槓，須開口，屁胡須 258 將）",
+    "tb.profile.jz": "湖北荊州晃晃（112 張，三門數牌加紅中，紅中與翻出賴子雙百搭，須開口，258 將）",
+    "tb.profile.sz": "湖北松滋痞賴紅（136 張，翻出痞子、順位賴子與紅中皆可槓，口口番每開口加一番）",
+    "tb.profile.kw": "湖北卡五星（84 張，三人局，僅筒索箭牌，不吃牌，嵌張胡五加兩番）",
+    "tb.profile.gd": "廣東推倒胡（136 張，不可吃牌，胡牌後翻兩張買馬加分）",
+    "tb.profile.cs": "湖南長沙（108 張純數牌，小胡須 258 將，起手胡即獎，胡牌後扎兩隻鳥）",
+    "tb.profile.sh": "上海敲麻（144 張含八花，一番起胡，五番勒子封頂）",
+    "tb.profile.zj": "浙江杭州（136 張，翻財神百搭，財神單吊爆頭加兩番，無財硬胡加一番）",
+    "tb.profile.db": "東北哈爾濱（136 張，須開口、三門齊、帶幺九，自摸寶牌加三番）",
+    "tb.profile.bj": "北京混兒牌（144 張含八花，翻混兒百搭，一條龍加兩番，素胡與莊家加番）",
+    "tb.profile.sx": "陝西西安（108 張純數牌，不可吃牌，結算含下炮子底注加分）",
+    "tb.profile.gz": "貴州貴陽捉雞（108 張純數牌，不可吃牌，胡牌翻雞計算幺雞與金雞加分）",
+    "tb.profile.js": "江蘇南京（144 張含八花，花牌與槓牌加番，支援門清加番）",
+    "pattern.hardWin": "硬胡（無百搭）",
+    "pattern.hongzhongKong": "紅中槓",
+    "pattern.laiziKong": "賴子槓",
+    "pattern.piziKong": "痞子槓",
+    "pattern.kongBonus": "槓牌加番",
+    "pattern.openFan": "口口番（開口加番）",
+    "pattern.kawuxing": "卡五星（嵌五）",
+    "pattern.baotou": "爆頭（財神自摸）",
+    "pattern.treasureWin": "摸寶胡",
+    "pattern.pureStraight": "一條龍",
+    "pattern.dealerBonus": "莊家加番",
+    "event.special-kong": "紅中／痞賴槓",
+    "event.opening-bonus": "起手胡獎分",
+    "event.horse-bonus": "買馬中獎",
+    "event.bird-bonus": "扎鳥中獎",
+    "event.chicken-bonus": "捉雞加分",
+    "sc.preset.fei": "飛牌碰碰胡",
+    "sc.preset.wuhan": "武漢賴子＋紅中槓",
+    "sc.preset.jingzhou": "荊州雙賴子胡",
+    "sc.preset.songzi": "松滋口口番＋痞子槓",
+    "sc.preset.kawuxing": "卡五星嵌五",
+    "sc.preset.straight": "一條龍素胡",
+    "sc.preset.treasure": "哈爾濱三門齊摸寶",
+    "sc.preset.caishen": "杭州財神清一色",
+    "sc.preset.changsha": "長沙 258 清一色"
   }
 };
   let lang = 'en';
@@ -2840,13 +3143,18 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
   function tileEl(id, cls) { const d = document.createElement('div'); d.className = 'tile' + (cls ? ' ' + cls : ''); d.dataset.id = id; d.innerHTML = tileSVG(id); d.title = tileName(id); return d; }
 
-  // ---------- rule variants ----------
-  const VARIANTS = {
-    cn: { tiles: 144, bonus: 8, hand: 13, min: 8, key: 'v.cn' },
-    hk: { tiles: 136, bonus: 0, hand: 13, min: 3, key: 'v.hk' },
-    sg: { tiles: 148, bonus: 12, hand: 13, min: 1, key: 'v.sg' },
-    sc: { tiles: 108, bonus: 0, hand: 13, min: 0, key: 'v.sc' },
-  };
+  // ---------- rule variants (19 regional profiles) ----------
+  const ALL_VARIANTS = ['cn','hk','sg','sgs','sg3','sc','hb','jz','sz','kw','gd','cs','sh','zj','db','bj','sx','gz','js'];
+  const REGION_GROUPS = [
+    { key: 'region.grp.core', ids: ['cn', 'hk', 'sg', 'sc'] },
+    { key: 'region.grp.sg', ids: ['sgs', 'sg3'] },
+    { key: 'region.grp.hb', ids: ['hb', 'jz', 'sz', 'kw'] },
+    { key: 'region.grp.prov', ids: ['gd', 'cs', 'sh', 'zj', 'db', 'bj', 'sx', 'gz', 'js'] }
+  ];
+  const VARIANTS = Object.fromEntries(ALL_VARIANTS.map((id) => {
+    const p = RegionalMahjong.PROFILES[id];
+    return [id, { tiles: p.tiles, bonus: p.bonus, hand: 13, min: p.min, key: 'v.' + id }];
+  }));
   const RULES = {
   "en": {
     "cn": {
@@ -2884,6 +3192,141 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       "score": "Four-fan cap; full flush 2, seven pairs 2, all pungs 1, roots 1 each. No three-tile exchange in this profile.",
       "pay": "Discarder pays each winner. Self-draw: each active opponent pays the hand value plus one. Kong payments and end-of-wall refunds/ready-hand payments apply.",
       "note": "Choose a missing suit and discard it first. No chows. Multiple discard winners are allowed; winners retire and play continues until three have won or the wall ends."
+    },
+    "sgs": {
+      "tiles": "148, including eight flowers/seasons and four animals",
+      "bonus": "Bonus tiles are exposed and replaced. Matching pairs and completed bonus sets pay immediately.",
+      "hand": "Four sets and a pair, thirteen orphans, or instant eight-flower/exposed-dragon wins; no seven pairs.",
+      "min": "One tai; five-tai cap",
+      "score": "Same scoring as Singapore Half-Shooter: all pungs 2, half flush 2, full flush 4, animals & seat flowers +1 each.",
+      "pay": "Full Shooter-Pays: on a discard win the discarder pays the entire 4× base pot alone and innocent players pay 0. Self-draw splits 2× base across all three opponents.",
+      "note": "The most popular Singapore house alternative to Half-Shooter. Tighter discard defense because dealing in covers the whole table."
+    },
+    "sg3": {
+      "tiles": "112: Dots, Bamboo, Winds, Dragons (100) plus 8 flowers and 4 animals; Characters removed",
+      "bonus": "Animals and matching seat flowers pay the two active opponents immediately; 15 tiles reserved.",
+      "hand": "3 players (Across seat unused). Four sets and a pair using White Dragon as the 4-copy Fei wildcard; no chows or seven pairs.",
+      "min": "One tai; five-tai cap",
+      "score": "All pungs 2, half flush 2, full flush 4, animals/seat flowers +1 each; Red/Green Dragon pungs score +1.",
+      "pay": "Self-draw: both active opponents pay 2× base. Discard: discarder pays 2× base, other active opponent pays 1× base.",
+      "note": "Fast Singapore/Malaysian 3-player style. White Dragon acts as the Fei joker to accelerate high-tai hands."
+    },
+    "hb": {
+      "tiles": "136: all three suits plus winds and dragons, no flowers",
+      "bonus": "Flipped indicator sets the next tile as the Laizi wildcard. Red Dragon and Laizi can be declared as single-tile kongs.",
+      "hand": "Four sets and a pair, or seven pairs. Basic hands must open at least one meld and use a 2, 5 or 8 eye; cannot hold Red Dragon when winning.",
+      "min": "Zero-fan legal once open; six-fan cap",
+      "score": "Red Dragon kong +1, Laizi kong +2, Hard win (no wildcard) +1, All Pungs +2, Full Flush +2, Seven Pairs +2, Global Demand +2.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Classic Wuhan Hongzhong Laizi Gang (开口翻): fast opening melds, Red Dragon/Laizi kongs and Hard vs Soft wins."
+    },
+    "jz": {
+      "tiles": "112: 108 suited tiles plus 4 Red Dragons (no winds, Green/White Dragons or flowers)",
+      "bonus": "Dual wildcards: Red Dragon is a permanent wildcard AND the flipped indicator sets a second Laizi wildcard. Both can be konged.",
+      "hand": "Four sets and a pair, or seven pairs. Basic hands must open at least one meld and use a 2-5-8 eye.",
+      "min": "Zero-fan legal once open; six-fan cap",
+      "score": "Red Dragon kong +1, Laizi kong +2, Hard win +1, All Pungs +2, Full Flush +2, Seven Pairs +2.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Jingzhou Huanghuang (荆州晃晃): leaner 112-tile deck with dual wildcards makes hands explosive and fast."
+    },
+    "sz": {
+      "tiles": "136: all three suits plus winds and dragons, no flowers",
+      "bonus": "Flipped indicator is the Pizi; the next tile is the Laizi wildcard. Red Dragon, Pizi and Laizi all allow single-tile kongs.",
+      "hand": "Four sets and a pair, or seven pairs. Must open at least one meld; basic hands use 2-5-8 eyes; cannot hold Red Dragon or Pizi on win.",
+      "min": "Zero-fan legal once open; six-fan cap",
+      "score": "Koukou Fan adds +1 fan for every exposed meld! Plus Red Dragon kong +1, Pizi kong +1, Laizi kong +2, Hard win +1, Big hands +2.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Songzi Pi-Lai-Hong / Koukou Fan (松滋痞赖红·口口番): rewards aggressive calling and special kongs with stacking multipliers."
+    },
+    "kw": {
+      "tiles": "84: Dots, Bamboo and Dragons only (Characters and Winds removed)",
+      "bonus": "No flowers or wildcards",
+      "hand": "3 players (Across seat unused). Four sets and a pair, or seven pairs. No chows — pungs, kongs and drawn sequences only.",
+      "min": "Zero-fan legal; six-fan cap",
+      "score": "Ka Wu Xing (closed wait on 5-Dot or 5-Bamboo) +2, Full Flush +2, All Pungs +2, Seven Pairs +2, Big Dragons +4, Roots +1 each.",
+      "pay": "Base is 2 to the fan power. Self-draw: both active opponents pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Xiangyang / Shiyan / Hubei 3-player classic: compact 84-tile deck creates rapid tenpai and high-fan showdowns."
+    },
+    "gd": {
+      "tiles": "136: all three suits plus winds and dragons, no flowers",
+      "bonus": "After a win, 2 Horse tiles (买马) are flipped from the wall; each 1/5/9, East or Red Dragon pays +2× stake extra.",
+      "hand": "Four sets and a pair, seven pairs or thirteen orphans. No chows.",
+      "min": "Zero-fan Tuidaohu; six-fan cap",
+      "score": "Full Flush +3, All Pungs +2, Seven Pairs +2, All Honours +4, Thirteen Orphans +6, Kong replacement +2.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base; Horse hits add to payers.",
+      "note": "Fast Cantonese push-down style focused on quick wins, pung calls and exciting post-win Horse flips."
+    },
+    "cs": {
+      "tiles": "108: characters, dots and bamboo only",
+      "bonus": "Opening bonuses (缺一色 / 四喜 / 板板胡) pay immediately after the deal. Winning flips 2 Birds (扎鸟): 1/5/9 hits pay extra.",
+      "hand": "Four sets and a pair, or seven pairs. Basic hands need a 2-5-8 eye; big hands (Flush, Pungs, Seven Pairs) bypass.",
+      "min": "Zero-fan legal; six-fan cap",
+      "score": "Full Flush +2, All Pungs +2, Seven Pairs +2, Global Demand +2, Kong replacement +2, Roots +1 each.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base; Bird hits add on top.",
+      "note": "Classic Changsha rhythm: opening deal bonuses, 2-5-8 eyes and suspenseful post-win Bird flips."
+    },
+    "sh": {
+      "tiles": "144: 136 standard tiles plus eight flowers/seasons",
+      "bonus": "Each flower adds +1 fan toward the 5-fan Lezi cap.",
+      "hand": "Four sets and a pair, or seven pairs. Chows allowed.",
+      "min": "One fan minimum; five-fan Lezi cap",
+      "score": "Full Flush +4, Half Flush +2, All Pungs +2, Seven Pairs +2, Concealed +1, Dragon/Seat wind pungs +1, Flowers +1 each.",
+      "pay": "Base is 2 to the fan power (capped at Lezi 5 fan). Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Shanghai Qiaoma blends flower accumulation with crisp 1-fan entry and the signature 5-fan Lezi ceiling."
+    },
+    "zj": {
+      "tiles": "136: all three suits plus winds and dragons, no flowers",
+      "bonus": "Flipped indicator sets the next tile as the Caishen (God of Wealth) wildcard.",
+      "hand": "Four sets and a pair, or seven pairs. Chows allowed.",
+      "min": "Zero-fan legal; six-fan cap",
+      "score": "Baotou (self-draw completing wildcard pair) +2, Full Flush +3, All Pungs +2, Seven Pairs +2, Hard win +1, Kong replacement +2.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Hangzhou style built around Caishen wildcard tactics and explosive Baotou self-draws."
+    },
+    "db": {
+      "tiles": "136: all three suits plus winds and dragons, no flowers",
+      "bonus": "Flipped wall tile is the Treasure Tile (宝牌): self-drawing it awards +3 fan.",
+      "hand": "Four sets and a pair (no seven pairs). Must open at least one meld, contain all 3 suits (三门齐) and at least one terminal or honour (带幺九).",
+      "min": "Zero-fan once structural rules are met; six-fan cap",
+      "score": "Treasure self-draw +3, All Pungs +2, Dragon pungs +1, Self-draw +1.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Harbin / Northeast classic: strict structural entry requirements balanced by huge Treasure Tile self-draw payouts."
+    },
+    "bj": {
+      "tiles": "144: 136 standard tiles plus eight flowers/seasons",
+      "bonus": "Flipped indicator sets the next tile as the Hun’er wildcard; flowers add up to +2 fan.",
+      "hand": "Four sets and a pair, seven pairs or thirteen orphans. Chows allowed.",
+      "min": "Zero-fan legal; six-fan cap",
+      "score": "Pure Straight (1–9) +2, Full Flush +3, All Pungs +2, Seven Pairs +2, Hard win (素胡) +1, Concealed +1, Dealer +1.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Beijing Hun’er rewards Pure Straights, Hard wins without wildcards and Dealer momentum."
+    },
+    "sx": {
+      "tiles": "108: characters, dots and bamboo only",
+      "bonus": "Pre-hand Xia Paozi (下炮子) side-bet adds +2 base units to every winning settlement.",
+      "hand": "Four sets and a pair, or seven pairs. No chows.",
+      "min": "Zero-fan legal; five-fan cap",
+      "score": "Full Flush +2, All Pungs +2, Seven Pairs +2, Roots +1 each, Self-draw +1.",
+      "pay": "Base is (2 to the fan power) + 2 Paozi bonus. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Xi’an / Guanzhong style: clean suited deck without chows, amplified by pre-hand Paozi side bets."
+    },
+    "gz": {
+      "tiles": "108: characters, dots and bamboo only",
+      "bonus": "On win, flips a wall tile to set the Golden Chicken (金鸡 = next tile). Each 1-Bamboo (幺鸡) and Golden Chicken in hand pays +2× stake.",
+      "hand": "Four sets and a pair, or seven pairs. No chows.",
+      "min": "Zero-fan legal; six-fan cap",
+      "score": "Full Flush +2, All Pungs +2, Seven Pairs +2, Global Demand +2, Roots +1 each, Kong replacement +2.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base; Chicken bonus adds on top.",
+      "note": "Guiyang Catch-Chicken (捉鸡): keeping 1-Bamboo and hitting flipped Golden Chickens creates dramatic swings."
+    },
+    "js": {
+      "tiles": "144: 136 standard tiles plus eight flowers/seasons",
+      "bonus": "Flowers add up to +4 fan and every kong adds +1 fan.",
+      "hand": "Four sets and a pair, or seven pairs. Chows allowed.",
+      "min": "Zero-fan legal; six-fan cap",
+      "score": "Full Flush +3, Half Flush +1, All Pungs +2, Seven Pairs +2, Concealed (门清) +1, Flowers +1 each, Kongs +1 each.",
+      "pay": "Base is 2 to the fan power. Self-draw: all three pay 2× base. Discard: discarder pays 2× base.",
+      "note": "Nanjing style centered on flower collection, kong bonuses and concealed Menqing discipline."
     }
   },
   "zh-Hans": {
@@ -2922,6 +3365,141 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       "score": "四番封顶；清一色两番、七对两番、碰碰胡一番，每根加一番。本配置不使用换三张。",
       "pay": "点炮者向每位胡牌者结算；自摸时其余未胡玩家各付牌值加一。另计杠分、流局退杠分及查大叫。",
       "note": "开局定缺并优先打缺。不能吃牌，允许一炮多响；胡牌者退出本局，其余继续，直至三家胡牌或牌墙摸完。"
+    },
+    "sgs": {
+      "tiles": "148 张，含八张花牌、季牌及四张动物牌",
+      "bonus": "花牌和动物牌亮出补牌；配对及成组即时结算积分。",
+      "hand": "四组一对、十三幺，或八花齐／明碰齐三元四喜；不启用七对。",
+      "min": "一台起胡，五台封顶",
+      "score": "与新加坡半冲相同：碰碰胡 2 台、混一色 2 台、清一色 4 台，动物与正花各加 1 台。",
+      "pay": "放炮全包：点炮时由放炮者独付 4 倍基础值，其余两家不付；自摸时三家各付 2 倍基础值。",
+      "note": "新加坡最常见的家常变体之一，放炮独自承担全场，防守与扣牌策略更关键。"
+    },
+    "sg3": {
+      "tiles": "112 张：筒、条、风、箭共 100 张加 8 花 4 动物（去除万子）",
+      "bonus": "动物牌与正花即时向其余两位在座对手收分；保留最后 15 张牌墙。",
+      "hand": "三人局（对家空座）。四组一对，白板作 4 张飞牌百搭；不吃牌、不启用七对。",
+      "min": "一台起胡，五台封顶",
+      "score": "碰碰胡 2 台、混一色 2 台、清一色 4 台，动物与正花各 1 台，红中／发财刻子各 1 台。",
+      "pay": "自摸：其余两家各付 2 倍基础值。点炮：放炮者付 2 倍，另一位在座对手付 1 倍。",
+      "note": "新加坡及周边热门三人麻将：去万加飞牌，节奏极快、高台大牌频出。"
+    },
+    "hb": {
+      "tiles": "136 张：万筒条加风箭，无花牌",
+      "bonus": "开局翻一张牌，其顺位下一张为赖子百搭；红中与赖子均可单张亮出杠牌补牌。",
+      "hand": "四组一对或七对。屁胡须至少开口一次且用 2、5、8 作将；胡牌时手中不能留红中。",
+      "min": "开口后零番可胡，六番封顶",
+      "score": "红中杠 +1、赖子杠 +2、硬胡（不用百搭）+1、碰碰胡 +2、清一色 +2、七对 +2、全求人 +2。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "经典武汉红中赖子杠（开口翻）：高频吃碰开口、单张红中赖子杠与硬软胡博弈。"
+    },
+    "jz": {
+      "tiles": "112 张：108 张万筒条加 4 张红中（无风牌、发白及花牌）",
+      "bonus": "双百搭规则：红中固定为百搭，同时开局再翻出一张顺位赖子，两者均可单张杠。",
+      "hand": "四组一对或七对。基础小胡须开口且以 2、5、8 作将，大胡免 258 限制。",
+      "min": "开口后零番可胡，六番封顶",
+      "score": "红中杠 +1、赖子杠 +2、硬胡 +1、碰碰胡 +2、清一色 +2、七对 +2。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "荆州晃晃：精简 112 张牌配红中＋赖子双百搭，听牌极快、番型灵活。"
+    },
+    "sz": {
+      "tiles": "136 张：万筒条加风箭，无花牌",
+      "bonus": "开局翻出牌为痞子，顺位下一张为赖子百搭；红中、痞子与赖子皆可单张杠。",
+      "hand": "四组一对或七对。须开口，基础胡须 258 将；胡牌时手中不能留红中或痞子。",
+      "min": "开口后零番可胡，六番封顶",
+      "score": "口口番：每开口一组明副露加 1 番！另加红中杠 +1、痞子杠 +1、赖子杠 +2、硬胡 +1、大胡 +2。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "松滋痞赖红（口口番）：鼓励果断开口与痞赖杠，番数叠加爽快刺激。"
+    },
+    "kw": {
+      "tiles": "84 张：仅筒、条与中发白（去除万子与风牌）",
+      "bonus": "无花牌、无百搭",
+      "hand": "三人局（对家空座）。四组一对或七对；不可吃牌，仅可碰、杠与摸顺子。",
+      "min": "零番可胡，六番封顶",
+      "score": "卡五星（嵌张胡五筒或五条）+2、清一色 +2、碰碰胡 +2、七对 +2、大三元 +4、每根 +1。",
+      "pay": "基础值为 2 的番数次方。自摸两位对手各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "湖北襄阳／十堰一带风靡的三人玩法：84 张紧凑牌池，极速听牌与嵌五翻倍。"
+    },
+    "gd": {
+      "tiles": "136 张：万筒条加风箭，无花牌",
+      "bonus": "胡牌后从牌墙翻两张买马：中一五九、东风或红中每马另加 2 倍底分。",
+      "hand": "四组一对、七对或十三幺；不可吃牌。",
+      "min": "推倒胡零番可胡，六番封顶",
+      "score": "清一色 +3、碰碰胡 +2、七对 +2、字一色 +4、十三幺 +6、杠上开花 +2。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍，买马另算。",
+      "note": "广东主流推倒胡，节奏明快，重碰杠与胡后翻马惊喜。"
+    },
+    "cs": {
+      "tiles": "108 张：仅万、筒、条三门数牌",
+      "bonus": "起手胡（缺一色／四喜／板板胡）发牌即奖；胡牌后翻两张扎鸟，中一五九加分。",
+      "hand": "四组一对或七对。平胡须 2、5、8 作将，大胡（清一色、碰碰胡、七对）不限将牌。",
+      "min": "零番可胡，六番封顶",
+      "score": "清一色 +2、碰碰胡 +2、七对 +2、全求人 +2、杠上开花 +2、每根 +1。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍，扎鸟另算。",
+      "note": "湖南长沙经典节奏：开局起手胡即时奖分、258 将约束与胡后扎鸟翻倍。"
+    },
+    "sh": {
+      "tiles": "144 张：136 张常规牌加八张花牌",
+      "bonus": "每花加 1 番，计入五番勒子封顶。",
+      "hand": "四组一对或七对，可吃牌。",
+      "min": "一番起胡，五番勒子封顶",
+      "score": "清一色 +4、混一色 +2、碰碰胡 +2、七对 +2、门清 +1、箭刻／门风刻 +1、每花 +1。",
+      "pay": "基础值为 2 的番数次方（勒子 5 番封顶）。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "上海敲麻融合补花叠番与一番起胡门槛，五番勒子封顶稳健耐玩。"
+    },
+    "zj": {
+      "tiles": "136 张：万筒条加风箭，无花牌",
+      "bonus": "开局翻牌顺位下一张为财神百搭。",
+      "hand": "四组一对或七对，可吃牌。",
+      "min": "零番可胡，六番封顶",
+      "score": "爆头（财神单吊自摸）+2、清一色 +3、碰碰胡 +2、七对 +2、无财硬胡 +1、杠开 +2。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "杭州麻将围绕财神百搭与爆头自摸展开，攻守转换极快。"
+    },
+    "db": {
+      "tiles": "136 张：万筒条加风箭，无花牌",
+      "bonus": "开局翻出一张宝牌：自摸宝牌直接加 3 番。",
+      "hand": "四组一对（无七对）。须开口至少一组、万筒条三门齐，且至少带一张幺九或字牌。",
+      "min": "满足结构条件即可零番胡，六番封顶",
+      "score": "摸宝胡 +3、碰碰胡 +2、箭刻 +1、自摸 +1。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "哈尔滨经典规则：开门、三门齐、带幺九三大约束配摸宝大牌。"
+    },
+    "bj": {
+      "tiles": "144 张：136 张常规牌加八张花牌",
+      "bonus": "开局翻牌顺位下一张为混儿百搭；花牌最多加 2 番。",
+      "hand": "四组一对、七对或十三幺，可吃牌。",
+      "min": "零番可胡，六番封顶",
+      "score": "一条龙 +2、清一色 +3、碰碰胡 +2、七对 +2、素胡（无混儿）+1、门清 +1、庄家 +1。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "北京混儿牌看重一条龙、无混儿素胡与连庄加番。"
+    },
+    "sx": {
+      "tiles": "108 张：仅万、筒、条三门数牌",
+      "bonus": "开局下炮子底注已计入每局胡牌结算（基础值另加 2）。",
+      "hand": "四组一对或七对，不可吃牌。",
+      "min": "零番可胡，五番封顶",
+      "score": "清一色 +2、碰碰胡 +2、七对 +2、每根 +1、自摸 +1。",
+      "pay": "基础值为 2 的番数次方加 2（下炮子）。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "西安／关中麻将：纯数牌不可吃，配下炮子底注放大每局胜负。"
+    },
+    "gz": {
+      "tiles": "108 张：仅万、筒、条三门数牌",
+      "bonus": "胡牌后翻牌顺位定金鸡：手牌与副露中每张幺鸡（一条）和金鸡各加 2 倍底分。",
+      "hand": "四组一对或七对，不可吃牌。",
+      "min": "零番可胡，六番封顶",
+      "score": "清一色 +2、碰碰胡 +2、七对 +2、全求人 +2、每根 +1、杠上开花 +2。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍，捉鸡另算。",
+      "note": "贵阳捉鸡麻将：留幺鸡、翻金鸡的胡后博弈极具地方特色。"
+    },
+    "js": {
+      "tiles": "144 张：136 张常规牌加八张花牌",
+      "bonus": "花牌最多加 4 番，每次杠牌另加 1 番。",
+      "hand": "四组一对或七对，可吃牌。",
+      "min": "零番可胡，六番封顶",
+      "score": "清一色 +3、混一色 +1、碰碰胡 +2、七对 +2、门清 +1、每花 +1、每杠 +1。",
+      "pay": "基础值为 2 的番数次方。自摸三家各付 2 倍，点炮由放炮者付 2 倍。",
+      "note": "江苏南京规则重补花、杠牌叠番与门清防守。"
     }
   },
   "zh-Hant": {
@@ -2960,6 +3538,141 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       "score": "四番封頂；清一色兩番、七對兩番、碰碰胡一番，每根加一番。本配置不使用換三張。",
       "pay": "點炮者向每位胡牌者結算；自摸時其餘未胡玩家各付牌值加一。另計槓分、流局退槓分及查大叫。",
       "note": "開局定缺並優先打缺。不能吃牌，允許一炮多響；胡牌者退出本局，其餘繼續，直至三家胡牌或牌牆摸完。"
+    },
+    "sgs": {
+      "tiles": "148 張，含八張花牌、季牌及四張動物牌",
+      "bonus": "花牌和動物牌亮出補牌；配對及成組即時結算積分。",
+      "hand": "四組一對、十三幺，或八花齊／明碰齊三元四喜；不啟用七對。",
+      "min": "一台起胡，五台封頂",
+      "score": "與新加坡半沖相同：碰碰胡 2 台、混一色 2 台、清一色 4 台，動物與正花各加 1 台。",
+      "pay": "放炮全包：點炮由放炮者獨付 4 倍基礎值，其餘兩家不付；自摸三家各付 2 倍基礎值。",
+      "note": "新加坡最常見的家常變體之一，放炮獨自承擔全場，防守與扣牌策略更關鍵。"
+    },
+    "sg3": {
+      "tiles": "112 張：筒、索、風、箭共 100 張加 8 花 4 動物（去除萬子）",
+      "bonus": "動物牌與正花即時向其餘兩位在座對手收分；保留最後 15 張牌牆。",
+      "hand": "三人局（對家空座）。四組一對，白板作 4 張飛牌百搭；不吃牌、不啟用七對。",
+      "min": "一台起胡，五台封頂",
+      "score": "碰碰胡 2 台、混一色 2 台、清一色 4 台，動物與正花各 1 台，紅中／發財刻子各 1 台。",
+      "pay": "自摸：其餘兩家各付 2 倍基礎值。點炮：放炮者付 2 倍，另一位在座對手付 1 倍。",
+      "note": "新加坡及周邊熱門三人麻將：去萬加飛牌，節奏極快、高台大牌頻出。"
+    },
+    "hb": {
+      "tiles": "136 張：萬筒索加風箭，無花牌",
+      "bonus": "開局翻一張牌，其順位下一張為賴子百搭；紅中與賴子均可單張亮出槓牌補牌。",
+      "hand": "四組一對或七對。屁胡須至少開口一次且用 2、5、8 作將；胡牌手中不能留紅中。",
+      "min": "開口後零番可胡，六番封頂",
+      "score": "紅中槓 +1、賴子槓 +2、硬胡（不用百搭）+1、碰碰胡 +2、清一色 +2、七對 +2、全求人 +2。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "經典武漢紅中賴子槓（開口翻）：高頻吃碰開口、單張紅中賴子槓與硬軟胡博弈。"
+    },
+    "jz": {
+      "tiles": "112 張：108 張萬筒索加 4 張紅中（無風牌、發白及花牌）",
+      "bonus": "雙百搭規則：紅中固定為百搭，同局開局再翻出一張順位賴子，兩者均可單張槓。",
+      "hand": "四組一對或七對。基礎小胡須開口且以 2、5、8 作將，大胡免 258 限制。",
+      "min": "開口後零番可胡，六番封頂",
+      "score": "紅中槓 +1、賴子槓 +2、硬胡 +1、碰碰胡 +2、清一色 +2、七對 +2。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "荊州晃晃：精簡 112 張牌配紅中＋賴子雙百搭，聽牌極快、番型靈活。"
+    },
+    "sz": {
+      "tiles": "136 張：萬筒索加風箭，無花牌",
+      "bonus": "開局翻出牌為痞子，順位下一張為賴子百搭；紅中、痞子與賴子皆可單張槓。",
+      "hand": "四組一對或七對。須開口，基礎胡須 258 將；胡牌手中不能留紅中或痞子。",
+      "min": "開口後零番可胡，六番封頂",
+      "score": "口口番：每開口一組明副露加 1 番！另加紅中槓 +1、痞子槓 +1、賴子槓 +2、硬胡 +1、大胡 +2。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "松滋痞賴紅（口口番）：鼓勵果斷開口與痞賴槓，番數疊加爽快刺激。"
+    },
+    "kw": {
+      "tiles": "84 張：僅筒、索與中發白（去除萬子與風牌）",
+      "bonus": "無花牌、無百搭",
+      "hand": "三人局（對家空座）。四組一對或七對；不可吃牌，僅可碰、槓與摸順子。",
+      "min": "零番可胡，六番封頂",
+      "score": "卡五星（嵌張胡五筒或五索）+2、清一色 +2、碰碰胡 +2、七對 +2、大三元 +4、每根 +1。",
+      "pay": "基礎值為 2 的番數次方。自摸兩位對手各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "湖北襄陽／十堰一帶風靡的三人玩法：84 張緊湊牌池，極速聽牌與嵌五翻倍。"
+    },
+    "gd": {
+      "tiles": "136 張：萬筒索加風箭，無花牌",
+      "bonus": "胡牌後從牌牆翻兩張買馬：中一五九、東風或紅中每馬另加 2 倍底分。",
+      "hand": "四組一對、七對或十三幺；不可吃牌。",
+      "min": "推倒胡零番可胡，六番封頂",
+      "score": "清一色 +3、碰碰胡 +2、七對 +2、字一色 +4、十三幺 +6、槓上開花 +2。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍，買馬另算。",
+      "note": "廣東主流推倒胡，節奏明快，重碰槓與胡後翻馬驚喜。"
+    },
+    "cs": {
+      "tiles": "108 張：僅萬、筒、索三門數牌",
+      "bonus": "起手胡（缺一色／四喜／板板胡）發牌即獎；胡牌後翻兩張扎鳥，中一五九加分。",
+      "hand": "四組一對或七對。平胡須 2、5、8 作將，大胡（清一色、碰碰胡、七對）不限將牌。",
+      "min": "零番可胡，六番封頂",
+      "score": "清一色 +2、碰碰胡 +2、七對 +2、全求人 +2、槓上開花 +2、每根 +1。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍，扎鳥另算。",
+      "note": "湖南長沙經典節奏：開局起手胡即時獎分、258 將約束與胡後扎鳥翻倍。"
+    },
+    "sh": {
+      "tiles": "144 張：136 張常規牌加八張花牌",
+      "bonus": "每花加 1 番，計入五番勒子封頂。",
+      "hand": "四組一對或七對，可吃牌。",
+      "min": "一番起胡，五番勒子封頂",
+      "score": "清一色 +4、混一色 +2、碰碰胡 +2、七對 +2、門清 +1、箭刻／門風刻 +1、每花 +1。",
+      "pay": "基礎值為 2 的番數次方（勒子 5 番封頂）。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "上海敲麻融合補花疊番與一番起胡門檻，五番勒子封頂穩健耐玩。"
+    },
+    "zj": {
+      "tiles": "136 張：萬筒索加風箭，無花牌",
+      "bonus": "開局翻牌順位下一張為財神百搭。",
+      "hand": "四組一對或七對，可吃牌。",
+      "min": "零番可胡，六番封頂",
+      "score": "爆頭（財神單吊自摸）+2、清一色 +3、碰碰胡 +2、七對 +2、無財硬胡 +1、槓開 +2。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "杭州麻將圍繞財神百搭與爆頭自摸展開，攻守轉換極快。"
+    },
+    "db": {
+      "tiles": "136 張：萬筒索加風箭，無花牌",
+      "bonus": "開局翻出一張寶牌：自摸寶牌直接加 3 番。",
+      "hand": "四組一對（無七對）。須開口至少一組、萬筒索三門齊，且至少帶一張幺九或字牌。",
+      "min": "滿足結構條件即可零番胡，六番封頂",
+      "score": "摸寶胡 +3、碰碰胡 +2、箭刻 +1、自摸 +1。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "哈爾濱經典規則：開門、三門齊、帶幺九三大約束配摸寶大牌。"
+    },
+    "bj": {
+      "tiles": "144 張：136 張常規牌加八張花牌",
+      "bonus": "開局翻牌順位下一張為混兒百搭；花牌最多加 2 番。",
+      "hand": "四組一對、七對或十三幺，可吃牌。",
+      "min": "零番可胡，六番封頂",
+      "score": "一條龍 +2、清一色 +3、碰碰胡 +2、七對 +2、素胡（無混兒）+1、門清 +1、莊家 +1。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "北京混兒牌看重一條龍、無混兒素胡與連莊加番。"
+    },
+    "sx": {
+      "tiles": "108 張：僅萬、筒、索三門數牌",
+      "bonus": "開局下炮子底注已計入每局胡牌結算（基礎值另加 2）。",
+      "hand": "四組一對或七對，不可吃牌。",
+      "min": "零番可胡，五番封頂",
+      "score": "清一色 +2、碰碰胡 +2、七對 +2、每根 +1、自摸 +1。",
+      "pay": "基礎值為 2 的番數次方加 2（下炮子）。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "西安／關中麻將：純數牌不可吃，配下炮子底注放大每局勝負。"
+    },
+    "gz": {
+      "tiles": "108 張：僅萬、筒、索三門數牌",
+      "bonus": "胡牌後翻牌順位定金雞：手牌與副露中每張幺雞（一索）和金雞各加 2 倍底分。",
+      "hand": "四組一對或七對，不可吃牌。",
+      "min": "零番可胡，六番封頂",
+      "score": "清一色 +2、碰碰胡 +2、七對 +2、全求人 +2、每根 +1、槓上開花 +2。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍，捉雞另算。",
+      "note": "貴陽捉雞麻將：留幺雞、翻金雞的胡後博弈極具地方特色。"
+    },
+    "js": {
+      "tiles": "144 張：136 張常規牌加八張花牌",
+      "bonus": "花牌最多加 4 番，每次槓牌另加 1 番。",
+      "hand": "四組一對或七對，可吃牌。",
+      "min": "零番可胡，六番封頂",
+      "score": "清一色 +3、混一色 +1、碰碰胡 +2、七對 +2、門清 +1、每花 +1、每槓 +1。",
+      "pay": "基礎值為 2 的番數次方。自摸三家各付 2 倍，點炮由放炮者付 2 倍。",
+      "note": "江蘇南京規則重補花、槓牌疊番與門清防守。"
     }
   }
 };
@@ -3086,11 +3799,17 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   function drawSet() {
     const host = $('set'); host.innerHTML = '';
     const n = NAMES[lang] || NAMES.en;
-    const groups = [['wan', [...Array(9).keys()]], ['tong', [...Array(9).keys()].map((i) => i + 9)], ['tiao', [...Array(9).keys()].map((i) => i + 18)], ['honors', [27, 28, 29, 30, 31, 32, 33]]];
-    if (VARIANTS[variant].bonus > 0) groups.push(['bonus', [34, 35, 36, 37, 38, 39, 40, 41]]);
-    if(variant==='sg')groups.push(['animals',[42,43,44,45]]);
+    const prof = RegionalMahjong.PROFILES[variant];
+    const kindSet = new Set(prof.tileKinds);
+    const groups = [
+      ['wan', [...Array(9).keys()].filter((id) => kindSet.has(id))],
+      ['tong', [...Array(9).keys()].map((i) => i + 9).filter((id) => kindSet.has(id))],
+      ['tiao', [...Array(9).keys()].map((i) => i + 18).filter((id) => kindSet.has(id))],
+      ['honors', [27, 28, 29, 30, 31, 32, 33].filter((id) => kindSet.has(id))]
+    ].filter(([, ids]) => ids.length > 0);
+    if (prof.bonus >= 8) groups.push(['bonus', [34, 35, 36, 37, 38, 39, 40, 41]]);
+    if (prof.bonus >= 12) groups.push(['animals', [42, 43, 44, 45]]);
     for (const [g, ids] of groups) {
-      if (variant === 'sc' && g === 'honors') continue;
       const row = document.createElement('div'); row.className = 'suit-row';
       const name = document.createElement('div'); name.className = 'name'; name.innerHTML = (g==='animals'?(lang==='en'?'Animals':lang==='zh-Hans'?'动物牌':'動物牌'):n.suitLabel[g]) + `<small>${t(g === 'bonus'||g === 'animals'?'tiles.one':'tiles.four')}</small>`;
       const tiles = document.createElement('div'); tiles.className = 'tiles';
@@ -3173,19 +3892,55 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
 
   // ---------- section 3: rules ----------
+  let rulesFilter = 'all';
   function drawRules() {
+    const filterHost = $('rules-filter');
+    if (filterHost) {
+      filterHost.innerHTML = '';
+      for (const [fk, lk] of [['all','rules.filter.all'],['core','rules.filter.core'],['hb','rules.filter.hb'],['prov','rules.filter.prov']]) {
+        const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'btn sm' + (rulesFilter === fk ? '' : ' quiet');
+        fb.textContent = t(lk); fb.setAttribute('aria-pressed', String(rulesFilter === fk));
+        fb.addEventListener('click', () => { rulesFilter = fk; drawRules(); });
+        filterHost.appendChild(fb);
+      }
+    }
+    const visibleIds = rulesFilter === 'all' ? ALL_VARIANTS
+      : rulesFilter === 'core' ? ['cn','hk','sg','sgs','sg3','sc']
+      : rulesFilter === 'hb' ? ['hb','jz','sz','kw']
+      : ['gd','cs','sh','zj','db','bj','sx','gz','js'];
     const host = $('rules'); host.innerHTML = '';
     const R = RULES[lang] || RULES.en;
-    for (const v of ['cn', 'hk', 'sg', 'sc']) {
-      const r = R[v]; const card = document.createElement('div'); card.className = 'rule-card'; card.dataset.active = String(v === variant);
+    for (const v of visibleIds) {
+      const r = R[v]; if (!r) continue;
+      const card = document.createElement('div'); card.className = 'rule-card'; card.dataset.active = String(v === variant);
       card.innerHTML = `<h3>${t('v.' + v)}</h3>` + [['rk.tiles', r.tiles], ['rk.bonus', r.bonus], ['rk.hand', r.hand], ['rk.min', r.min], ['rk.score', r.score], ['rk.pay', r.pay], ['rk.note', r.note]].map(([k, val]) => `<div class="k">${t(k)}</div><div class="v">${val}</div>`).join('');
       card.addEventListener('click', () => setVariant(v));
       host.appendChild(card);
     }
     const tg = $('variant-toggle'); tg.innerHTML = '';
     for (const v of ['cn', 'hk', 'sg', 'sc']) { const b = document.createElement('button'); b.type = 'button'; b.textContent = t('v.' + v); b.setAttribute('aria-pressed', String(v === variant)); b.addEventListener('click', () => setVariant(v)); tg.appendChild(b); }
+    const sel = $('region-select');
+    if (sel) {
+      sel.innerHTML = '';
+      sel.setAttribute('aria-label', t('region.select'));
+      for (const grp of REGION_GROUPS) {
+        const og = document.createElement('optgroup'); og.label = t(grp.key);
+        for (const v of grp.ids) {
+          const opt = document.createElement('option'); opt.value = v; opt.textContent = t('v.' + v);
+          if (v === variant) opt.selected = true;
+          og.appendChild(opt);
+        }
+        sel.appendChild(og);
+      }
+      sel.value = variant;
+      sel.disabled = T.running;
+    }
   }
-  function setVariant(v) { if(T.running){setTbMsg(()=>t('tb.rules.locked'));return;} variant=v;resetTable();drawRules();drawSet();resetReadout();drillNew(true);scorerSyncVariant(); }
+  $('region-select')?.addEventListener('change', (ev) => {
+    const v = ev.target.value;
+    if (v && RegionalMahjong.PROFILES[v]) setVariant(v);
+  });
+  function setVariant(v) { if(T.running){setTbMsg(()=>t('tb.rules.locked'));if($('region-select'))$('region-select').value=variant;return;} variant=v;resetTable();drawRules();drawSet();resetReadout();drillNew(true);scorerSyncVariant(); }
 
   // ---------- section 4: the practice game ----------
   const WALL_TILES = 136;
@@ -3400,7 +4155,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   const TABLE_SAVE_KEY = 'mahjong-table-v1';
   const DRILL_SAVE_KEY = 'mahjong-drill-v1';
   const SEAT_KEYS = ['you', 'right', 'top', 'left'];       // play order: you, then the seat to your right, then across, then left
-  const CAPS = { cn: 88, hk: 10, sg: 5, sc: 4 };
+  const CAPS = Object.fromEntries(ALL_VARIANTS.map((id) => [id, RegionalMahjong.PROFILES[id].cap ?? 88]));
   const MULT = [1, 2, 4, 8, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384];
   const emptyStats = () => ({ wins: 0, selfDraws: 0, dealIns: 0, optDiscards: 0, totalDiscards: 0 });
   const T = { players: [], wall: [], turn: 0, dealer: 0, round: 0, dealerMoves: 0, river: [[], [], [], []], running: false, bank: [1000, 1000, 1000, 1000], start: 1000, hands: 0, log: [], auto: false, lastDiscard: null, lastFrom: -1, stats: emptyStats() };
@@ -3416,19 +4171,25 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   const money = (x) => (x < 0 ? '−' : '') + fmtInt(Math.abs(Math.round(x)));
   const seatName = (i) => t('tb.' + SEAT_KEYS[i]);
   const seatWindIndex = (i) => (i - T.dealer + 4) % 4;
+  function activeWildList() {
+    const out = [], prof = RegionalMahjong.PROFILES[variant];
+    if (prof.fixedWild !== undefined) out.push(prof.fixedWild);
+    if (prof.wildcard && regionalTable?.wildcard !== null && regionalTable?.wildcard !== undefined && !out.includes(regionalTable.wildcard)) out.push(regionalTable.wildcard);
+    return out;
+  }
   function newPlayerState() { return RegionalMahjong.player(); }
   function visibleSeen(forSeat = 0) { return regionalTable ? regionalTable.visibleCounts(forSeat) : Array(34).fill(0); }
   function handCounts(p) { const c = p.c.slice(); if (p.drawn !== null) c[p.drawn]++; return c; }
-  function shantenV(c, open = 0, missing = null) { return RegionalMahjong.shantenFor(variant, c, open, missing); }
-  function acceptanceV(c, seen, open = 0, missing = null) { return RegionalMahjong.acceptanceFor(variant, c, seen, open, missing); }
+  function shantenV(c, open = 0, missing = null, wild = null) { return RegionalMahjong.shantenFor(variant, c, open, missing, wild ?? regionalTable?.wildcard ?? null); }
+  function acceptanceV(c, seen, open = 0, missing = null, wild = null) { return RegionalMahjong.acceptanceFor(variant, c, seen, open, missing, wild ?? regionalTable?.wildcard ?? null); }
   function regionalScore(p, tile, selfDraw) {
     const i = T.players.indexOf(p), event = regionalTable && i >= 0 ? regionalTable.event(i, selfDraw) : { selfDraw, seat: 0, round: 0 };
     if (regionalTable && tile !== null) { const seen = regionalTable.visibleCounts(i); event.lastCopy = seen[tile] - (regionalTable.phase === 'claim' && regionalTable.last?.tile === tile ? 1 : 0) >= 3; }
     return RegionalMahjong.score(variant, p, tile, event);
   }
   function fanFor(p, tile, selfDraw) { const f = regionalScore(p, tile, selfDraw); return f ? { ...f, names: f.entries.map((e) => t(e.key)) } : { fan: -1, total: 0, names: [], legal: false }; }
-  const canWin = (p, tile) => !!RegionalMahjong.shape(variant, p, tile);
-  const winningTiles = (p) => Array.from({ length: RegionalMahjong.PROFILES[variant].kinds }, (_, i) => i).filter((i) => regionalScore(p, i, true)?.legal);
+  const canWin = (p, tile) => !!RegionalMahjong.shape(variant, p, tile, regionalTable?.wildcard ?? null, RegionalMahjong.PROFILES[variant].pizi ? regionalTable?.indicator ?? null : null);
+  const winningTiles = (p) => RegionalMahjong.PROFILES[variant].tileKinds.filter((i) => regionalScore(p, i, true)?.legal);
 
   function saveTableState() {
     try {
@@ -3444,12 +4205,41 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   function clearTableState() { try { localStorage.removeItem(TABLE_SAVE_KEY); } catch (_) {} }
 
   // -- rendering --------------------------------------------------------------------------------
+  function renderSpecialBar() {
+    const bar = $('table-special-bar'); if (!bar) return;
+    const prof = RegionalMahjong.PROFILES[variant];
+    const items = [];
+    if (variant === 'sg3') {
+      items.push(`<span class="table-special-item"><span>${t('tb.special.fei')}:</span><span class="tile">${tileSVG(33)}</span><span>${tileName(33)}</span></span>`);
+    } else if (regionalTable) {
+      if (prof.pizi && regionalTable.indicator !== null) {
+        items.push(`<span class="table-special-item"><span>${t('tb.special.pizi')}:</span><span class="tile">${tileSVG(regionalTable.indicator)}</span><span>${tileName(regionalTable.indicator)}</span></span>`);
+      }
+      const wl = activeWildList();
+      if (wl.length) {
+        const lbl = wl.length > 1 ? t('tb.special.wilds') : t('tb.special.wild');
+        items.push(`<span class="table-special-item"><span>${lbl}:</span>${wl.map((w) => `<span class="tile">${tileSVG(w)}</span><span>${tileName(w)}</span>`).join(' · ')}</span>`);
+      }
+      if (prof.treasure && regionalTable.treasure !== null) {
+        items.push(`<span class="table-special-item"><span>${t('tb.special.treasure')}:</span><span class="tile">${tileSVG(regionalTable.treasure)}</span><span>${tileName(regionalTable.treasure)}</span></span>`);
+      }
+    }
+    bar.innerHTML = items.join('');
+    bar.hidden = items.length === 0;
+  }
   function renderSeat(i, reveal) {
     const p = T.players[i], host = $('seat-' + i); if (!host || !p) return;
     host.innerHTML = '';
-    host.classList.toggle('turn', T.running && T.turn === i);
+    const isInactive = !!p.inactive || (RegionalMahjong.PROFILES[variant].seats === 3 && i === 2);
+    host.classList.toggle('inactive', isInactive);
+    host.classList.toggle('turn', !isInactive && T.running && T.turn === i);
     const windChar = WIND_CH[seatWindIndex(i)];
     const who = document.createElement('div'); who.className = 'who';
+    if (isInactive) {
+      who.innerHTML = `<b>${seatName(i)}</b> <span class="seat-tag">${t('tb.seat.unused')}</span> <span class="money">${money(T.bank[i])}</span>`;
+      host.appendChild(who);
+      return;
+    }
     who.innerHTML = `<span class="w-badge" aria-hidden="true">${windChar}</span><b>${seatName(i)}</b>${T.dealer === i ? ' · ' + t('tb.dealer') : ''} <span class="money">${money(T.bank[i])}</span>`;
     host.appendChild(who);
     if (p.missing !== null) { const info = document.createElement('span'); info.className = 'seat-tag'; info.textContent = t('tb.missing.status', { s: NAMES[lang].suitLabel[['wan', 'tong', 'tiao'][p.missing]] }); host.appendChild(info); }
@@ -3460,14 +4250,15 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     if (i === 0) {
       const hand = document.createElement('div'); hand.className = 'hand';
       const ids = []; for (let k = 0; k < 34; k++) for (let n = 0; n < p.c[k]; n++) ids.push(k);
+      const wilds = activeWildList();
       let coachBest = -1;
       if (coachOn && T.running && regionalTable?.phase === 'discard' && regionalTable.turn === 0 && !p.won) {
         const legal = regionalTable.legalDiscards(0);
-        const ranked = RegionalMahjong.rankDiscards(variant, handCounts(p), visibleSeen(0), p.melds.length, p.missing, legal);
+        const ranked = RegionalMahjong.rankDiscards(variant, handCounts(p), visibleSeen(0), p.melds.length, p.missing, legal, regionalTable.wildcard);
         if (ranked.length) coachBest = ranked[0].tile;
       }
-      ids.forEach((id, idx) => { const e = tileEl(id); e.style.animationDelay = (idx * 24) + 'ms'; if (id === coachBest) e.classList.add('best'); wireHandTile(e, id, false); hand.appendChild(e); });
-      if (p.drawn !== null) { const e = tileEl(p.drawn, 'drawn'); if (p.drawn === coachBest) e.classList.add('best'); wireHandTile(e, p.drawn, true); hand.appendChild(e); }
+      ids.forEach((id, idx) => { const e = tileEl(id); e.style.animationDelay = (idx * 24) + 'ms'; if (id === coachBest) e.classList.add('best'); if (wilds.includes(id)) e.classList.add('wild-tile'); wireHandTile(e, id, false); hand.appendChild(e); });
+      if (p.drawn !== null) { const e = tileEl(p.drawn, 'drawn'); if (p.drawn === coachBest) e.classList.add('best'); if (wilds.includes(p.drawn)) e.classList.add('wild-tile'); wireHandTile(e, p.drawn, true); hand.appendChild(e); }
       if (p.won && p.winTile !== null && p.c.reduce((a, b) => a + b, 0) % 3 === 1) hand.appendChild(tileEl(p.winTile, 'drawn'));
       host.appendChild(melds); host.appendChild(hand);
       const preview = document.createElement('p'); preview.id = 'touch-preview'; preview.className = 'touch-preview'; preview.setAttribute('role', 'status'); host.appendChild(preview);
@@ -3481,12 +4272,13 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
   function renderRiver() {
     for (let i = 0; i < 4; i++) { const z = $('rz-' + i); if (!z) continue; z.innerHTML = ''; T.river[i].forEach((id, k) => { const e = tileEl(id); if (i === T.lastFrom && k === T.river[i].length - 1) e.classList.add('last'); z.appendChild(e); }); }
-    const maxWall = RegionalMahjong.PROFILES[variant].tiles - 52;
+    const prof = RegionalMahjong.PROFILES[variant];
+    const maxWall = prof.tiles - prof.seats * 13;
     const pct = Math.max(0, Math.min(100, Math.round((T.wall.length / Math.max(1, maxWall)) * 100)));
-    const windsHTML = [0, 1, 2, 3].map((s) => `<span class="cw cw-${s}${T.running && T.turn === s ? ' active' : ''}" aria-hidden="true">${WIND_CH[seatWindIndex(s)]}</span>`).join('');
+    const windsHTML = [0, 1, 2, 3].map((s) => `<span class="cw cw-${s}${T.running && T.turn === s ? ' active' : ''}" aria-hidden="true">${prof.seats === 3 && s === 2 ? '·' : WIND_CH[seatWindIndex(s)]}</span>`).join('');
     $('river-center').innerHTML = `<div class="compass">${windsHTML}<span class="c-round">${NAMES[lang].winds[T.round || 0]}</span><b class="c-wall">${T.wall.length}</b><span class="c-lbl">${t('tb.wall')}${T.hands ? ' · ' + T.hands : ''}</span><div class="c-bar"><i style="width:${pct}%"></i></div></div>`;
   }
-  function renderTable(reveal) { for (let i = 0; i < 4; i++) renderSeat(i, reveal); renderRiver(); renderOdds(); renderMoney(); renderTracker(); refreshHover(); }
+  function renderTable(reveal) { renderSpecialBar(); for (let i = 0; i < 4; i++) renderSeat(i, reveal); renderRiver(); renderOdds(); renderMoney(); renderTracker(); refreshHover(); }
   function renderMoney() {
     const net = T.bank[0] - T.start;
     $('tb-net').textContent = (net > 0 ? '+' : '') + money(net); $('tb-net').style.color = net < 0 ? '#f0a6a6' : net > 0 ? 'var(--jade)' : '';
@@ -3502,7 +4294,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     const c13 = p.drawn === null ? p.c : null;
     if (!T.running || !c13) { if (!T.running) { $('o-away').textContent = '–'; $('o-help').textContent = '–'; $('o-pnext').textContent = '–'; $('o-pwin').textContent = '–'; $('o-winning').innerHTML = ''; $('o-hover-tiles').innerHTML = ''; } return; }
     const s = shantenV(c13, open, p.missing); const a = acceptanceV(c13, seen, open, p.missing);
-    const U = RegionalMahjong.PROFILES[variant].kinds * 4 - c13.reduce((x, y) => x + y, 0) - seen.reduce((x, y) => x + y, 0);
+    const U = RegionalMahjong.PROFILES[variant].tileKinds.length * 4 - c13.reduce((x, y) => x + y, 0) - seen.reduce((x, y) => x + y, 0);
     $('o-away').textContent = s < 0 ? t('game.shanten.win') : s === 0 ? t('game.shanten.ready') : s;
     $('o-help').textContent = a.outs;
     $('o-pnext').textContent = fmtPct(a.outs / Math.max(1, U));
@@ -3600,7 +4392,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
   function renderWinBannerHTML(wins, mine, last, handDeltas) {
     const title = mine ? t('tb.you') + ' · ' + t('tb.win') : last ? seatName(last.winner) + ' · ' + t('tb.win') : t('dash.draw');
-    let handHTML = '', chipsHTML = '';
+    let handHTML = '', chipsHTML = '', postWinHTML = '';
     if (last) {
       const wp = T.players[last.winner];
       const concealed = RegionalMahjong.tilesOf(wp.c);
@@ -3610,9 +4402,14 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       const bonusPart = wp.bonus.length ? `<span class="b-sep"></span>` + wp.bonus.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('') : '';
       handHTML = `<div class="b-hand">${concealed.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('')}${winPart}${meldTiles}${bonusPart}</div>`;
       chipsHTML = `<div class="b-chips">${last.result.entries.map((e) => `<span class="b-chip">${t(e.key)}<b>+${e.points}</b></span>`).join('')}<span class="b-chip"><b>${last.result.total} ${t('tb.unit.' + variant)}</b></span></div>`;
+      if (regionalTable?.postWinTiles?.length) {
+        const pwKey = RegionalMahjong.PROFILES[variant].horses ? 'tb.postwin.horses' : RegionalMahjong.PROFILES[variant].birds ? 'tb.postwin.birds' : 'tb.postwin.chicken';
+        postWinHTML = `<div class="b-postwin"><span>${t(pwKey)}:</span>${regionalTable.postWinTiles.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('')}</div>`;
+      }
     }
-    const deltasHTML = `<div class="b-deltas">${[0, 1, 2, 3].map((i) => { const d = handDeltas[i] || 0; return `<div class="b-delta">${seatName(i)}<b class="${d > 0 ? 'pos' : d < 0 ? 'neg' : ''}">${d > 0 ? '+' : ''}${money(d)}</b></div>`; }).join('')}</div>`;
-    return `<h3>${title}</h3><p class="b-sub">${last ? regionalLogText(last) : t('tb.msg.drawn')}</p>${handHTML}${chipsHTML}${deltasHTML}<div class="b-actions"><button type="button" class="btn sm" data-banner="next">${t('tb.banner.next')}</button><button type="button" class="btn quiet sm" data-banner="inspect">${t('tb.banner.inspect')}</button></div>`;
+    const seats = RegionalMahjong.PROFILES[variant].seats === 3 ? [0, 1, 3] : [0, 1, 2, 3];
+    const deltasHTML = `<div class="b-deltas" style="grid-template-columns:repeat(${seats.length},1fr)">${seats.map((i) => { const d = handDeltas[i] || 0; return `<div class="b-delta">${seatName(i)}<b class="${d > 0 ? 'pos' : d < 0 ? 'neg' : ''}">${d > 0 ? '+' : ''}${money(d)}</b></div>`; }).join('')}</div>`;
+    return `<h3>${title}</h3><p class="b-sub">${last ? regionalLogText(last) : t('tb.msg.drawn')}</p>${handHTML}${chipsHTML}${postWinHTML}${deltasHTML}<div class="b-actions"><button type="button" class="btn sm" data-banner="next">${t('tb.banner.next')}</button><button type="button" class="btn quiet sm" data-banner="inspect">${t('tb.banner.inspect')}</button></div>`;
   }
   function extraChoices(items) {
     const host = $('regional-choices'); host.innerHTML = '';
@@ -3657,6 +4454,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     $('tb-minfan').innerHTML = `<option>${RegionalMahjong.PROFILES[variant].min}</option>`; $('tb-minfan').disabled = true;
     $('regional-profile').textContent = t('tb.profile', { name: t('tb.profile.' + variant) });
     $('variant-toggle').querySelectorAll('button').forEach((b) => b.disabled = T.running);
+    if ($('region-select')) { $('region-select').disabled = T.running; $('region-select').value = variant; }
   }
   function chooseDiscard(i) {
     return RegionalMahjong.chooseSmartDiscard(regionalTable, i, i === 0 ? 'medium' : difficulty());
@@ -3666,8 +4464,8 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     if (difficulty() === 'easy' && Math.random() < 0.7) return { action: 'pass' };
     if (opts.kong) return { action: 'kong' };
     const p = T.players[i], tile = regionalTable.last.tile, base = shantenV(p.c, p.melds.length, p.missing), seen = visibleSeen(i);
-    if (opts.pung) { const c = p.c.slice(); c[tile] -= 2; const r = RegionalMahjong.rankDiscards(variant, c, seen, p.melds.length + 1, p.missing); if (r.length && r[0].shanten < base) return { action: 'pung' }; }
-    for (let k = 0; k < opts.chows.length; k++) { const c = p.c.slice(); for (const x of opts.chows[k]) c[x]--; const r = RegionalMahjong.rankDiscards(variant, c, seen, p.melds.length + 1, p.missing); if (r.length && r[0].shanten < base) return { action: 'chow', choice: k }; }
+    if (opts.pung) { const c = p.c.slice(); c[tile] -= 2; const r = RegionalMahjong.rankDiscards(variant, c, seen, p.melds.length + 1, p.missing, null, regionalTable.wildcard); if (r.length && (r[0].shanten < base || (RegionalMahjong.PROFILES[variant].openRequired && !p.melds.length && r[0].shanten <= base))) return { action: 'pung' }; }
+    for (let k = 0; k < opts.chows.length; k++) { const c = p.c.slice(); for (const x of opts.chows[k]) c[x]--; const r = RegionalMahjong.rankDiscards(variant, c, seen, p.melds.length + 1, p.missing, null, regionalTable.wildcard); if (r.length && (r[0].shanten < base || (RegionalMahjong.PROFILES[variant].openRequired && !p.melds.length && r[0].shanten <= base))) return { action: 'chow', choice: k }; }
     return { action: 'pass' };
   }
   async function playHand(resuming = false) {
@@ -3721,7 +4519,10 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
               const est = RegionalMahjong.winPayments(variant, 0, 0, true, win, regionalTable.active(), stake(), p.pao)[0];
               HIST.missedWins.push({ turn: dashTurn, fan: win.total, amount: est });
             }
-          } else action = win?.legal ? 'win' : kongs.length ? { kong: kongs[0] } : chooseDiscard(i);
+          } else {
+            const smartKong = kongs.find((k) => k.type !== 'special' || k.tile !== regionalTable.wildcard || handCounts(p)[k.tile] >= 2);
+            action = win?.legal ? 'win' : smartKong ? { kong: smartKong } : chooseDiscard(i);
+          }
           if (action === 'win') { regionalTable.winSelf(); continue; }
           if (action?.kong) { callout(t('tb.callout.kong')); SFX.meld(); regionalTable.declareKong(action.kong.tile, action.kong.type); continue; }
           if (!regionalTable.legalDiscards().includes(action)) continue;
@@ -3778,8 +4579,10 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       if (variant === 'sc') {
         const first = wins[0], same = first && wins.filter((e) => !e.selfDraw && e.from === first.from && e.tile === first.tile);
         if (first) T.dealer = same.length > 1 ? first.from : first.winner;
-      } else if (variant === 'cn' || variant === 'sg' && (wins.length || regionalTable.kongCount) || variant === 'hk' && !wins.some((e) => e.winner === T.dealer)) {
-        T.dealer = (T.dealer + 1) % 4; T.dealerMoves = (T.dealerMoves || 0) + 1; T.round = Math.floor(T.dealerMoves / 4) % 4;
+      } else if (variant === 'cn' || (variant === 'sg' || variant === 'sgs' || variant === 'sg3') && (wins.length || regionalTable.kongCount) || !wins.some((e) => e.winner === T.dealer)) {
+        T.dealer = (T.dealer + 1) % 4;
+        if (RegionalMahjong.PROFILES[variant].seats === 3 && T.dealer === 2) T.dealer = 3;
+        T.dealerMoves = (T.dealerMoves || 0) + 1; T.round = Math.floor(T.dealerMoves / RegionalMahjong.PROFILES[variant].seats) % 4;
       }
       regionalControls(); renderTable(true); renderDash(); saveTableState();
       setTbMsg(() => last ? regionalLogText(last) : t('tb.msg.drawn'), mine ? 'win' : '');
@@ -3905,12 +4708,17 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     const seen = visibleSeen(0);
     const mine = T.players[0] ? handCounts(T.players[0]) : Array(34).fill(0);
     const n = NAMES[lang] || NAMES.en;
-    const suits = [['wan', 0, 9], ['tong', 9, 18], ['tiao', 18, 27]];
-    if (variant !== 'sc') suits.push(['honors', 27, 34]);
+    const kindSet = new Set(RegionalMahjong.PROFILES[variant].tileKinds);
+    const suits = [
+      ['wan', [0,1,2,3,4,5,6,7,8].filter((id) => kindSet.has(id))],
+      ['tong', [9,10,11,12,13,14,15,16,17].filter((id) => kindSet.has(id))],
+      ['tiao', [18,19,20,21,22,23,24,25,26].filter((id) => kindSet.has(id))],
+      ['honors', [27,28,29,30,31,32,33].filter((id) => kindSet.has(id))]
+    ].filter(([, ids]) => ids.length > 0);
     let html = '';
-    for (const [key, start, end] of suits) {
+    for (const [key, ids] of suits) {
       html += `<div class="tracker-suit-lbl">${n.suitLabel[key]}</div><div class="tracker-grid">`;
-      for (let id = start; id < end; id++) {
+      for (const id of ids) {
         const left = Math.max(0, 4 - (seen[id] || 0) - (mine[id] || 0));
         const cls = left === 0 ? ' zero' : left === 1 ? ' low' : '';
         html += `<div class="tracker-cell${cls}" title="${tileName(id)}: ${left}"><span class="tile">${tileSVG(id)}</span><span class="cnt">${left}</span></div>`;
@@ -3925,9 +4733,15 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     const host = $('dash-seats'); host.innerHTML = '';
     for (let i = 0; i < T.players.length; i++) {
       const p = T.players[i], row = document.createElement('div');
-      row.className = 'dash-seat' + (i === 0 ? ' you' : '') + (T.running && T.turn === i ? ' turn-now' : '');
-      const s = shantenV(p.c, p.melds.length, p.missing);
-      row.innerHTML = `<span class="wind-pip" aria-hidden="true">${WIND_CH[seatWindIndex(i)]}</span><div class="nm">${seatName(i)}<small>${p.won ? t('tb.wonseat') : s <= 0 ? t('dash.ready') : s + ' ' + t('dash.away')}</small></div><div class="pc">${money(T.bank[i])}</div>`;
+      const isInactive = !!p.inactive || (RegionalMahjong.PROFILES[variant].seats === 3 && i === 2);
+      row.className = 'dash-seat' + (i === 0 ? ' you' : '') + (!isInactive && T.running && T.turn === i ? ' turn-now' : '');
+      if (isInactive) {
+        row.style.opacity = '0.42';
+        row.innerHTML = `<span class="wind-pip" aria-hidden="true">·</span><div class="nm">${seatName(i)}<small>${t('tb.seat.unused')}</small></div><div class="pc">—</div>`;
+      } else {
+        const s = shantenV(p.c, p.melds.length, p.missing);
+        row.innerHTML = `<span class="wind-pip" aria-hidden="true">${WIND_CH[seatWindIndex(i)]}</span><div class="nm">${seatName(i)}<small>${p.won ? t('tb.wonseat') : s <= 0 ? t('dash.ready') : s + ' ' + t('dash.away')}</small></div><div class="pc">${money(T.bank[i])}</div>`;
+      }
       host.appendChild(row);
     }
     const kpiHost = $('dash-kpis');
@@ -3970,8 +4784,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
   function generateDrillHand() {
     const prof = RegionalMahjong.PROFILES[variant];
-    const deck = []; for (let id = 0; id < prof.kinds; id++) for (let k = 0; k < 4; k++) deck.push(id);
+    const deck = []; for (const id of prof.tileKinds) for (let k = 0; k < 4; k++) deck.push(id);
     for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const wildTile = prof.wildcard ? prof.tileKinds.find((x) => x < 27 && x !== 0) ?? null : (prof.fixedWild ?? null);
     const c = Array(34).fill(0);
     for (let i = 0; i < 13; i++) c[deck[i]]++;
     const missing = variant === 'sc' ? [0, 1, 2].sort((a, b) => c.slice(a * 9, a * 9 + 9).reduce((x, y) => x + y, 0) - c.slice(b * 9, b * 9 + 9).reduce((x, y) => x + y, 0))[0] : null;
@@ -3981,19 +4796,19 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     for (let step = 0; step < 16 && idx < deck.length; step++) {
       const drawTile = deck[idx++];
       c[drawTile]++;
-      const sNow = shantenV(c, 0, missing);
+      const sNow = RegionalMahjong.shantenFor(variant, c, 0, missing, wildTile);
       if (sNow === -1) { c[drawTile]--; continue; }
-      const ranked = RegionalMahjong.rankDiscards(variant, c, seenLocal, 0, missing);
+      const ranked = RegionalMahjong.rankDiscards(variant, c, seenLocal, 0, missing, null, wildTile);
       if (ranked.length >= 3 && (ranked[0].shanten <= 1 || (ranked[0].shanten === 2 && step >= 6)) && ranked[0].outs > ranked[ranked.length - 1].outs) {
         const legalTiles = variant === 'sc' && RegionalMahjong.tilesOf(c).some((x) => Math.floor(x / 9) === missing) ? null : RegionalMahjong.tilesOf(c);
-        if (legalTiles) return { tiles: legalTiles, missing, ranked };
+        if (legalTiles) return { tiles: legalTiles, missing, wildTile, ranked };
       }
       const drop = ranked[0].tile;
       c[drop]--; seenLocal[drop]++;
     }
-    const drawTile = deck[idx] ?? 0; c[drawTile]++;
-    const ranked = RegionalMahjong.rankDiscards(variant, c, Array(34).fill(0), 0, missing);
-    return { tiles: RegionalMahjong.tilesOf(c), missing, ranked };
+    const drawTile = deck[idx] ?? prof.tileKinds[0]; c[drawTile]++;
+    const ranked = RegionalMahjong.rankDiscards(variant, c, Array(34).fill(0), 0, missing, null, wildTile);
+    return { tiles: RegionalMahjong.tilesOf(c), missing, wildTile, ranked };
   }
   function drillNew(silent = false) {
     drillState = { ...generateDrillHand(), picked: null };
@@ -4018,6 +4833,15 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     if (variant === 'sc' && drillState.missing !== null) {
       mp.hidden = false; mp.textContent = t('drill.missing', { s: NAMES[lang].suitLabel[['wan', 'tong', 'tiao'][drillState.missing]] });
     } else mp.hidden = true;
+    const wp = $('dr-wild-pill');
+    if (wp) {
+      const prof = RegionalMahjong.PROFILES[variant];
+      if (prof.fixedWild !== undefined && prof.wildcard && drillState.wildTile !== null) {
+        wp.hidden = false; wp.textContent = t('drill.wild', { t: tileName(prof.fixedWild) + ' + ' + tileName(drillState.wildTile) });
+      } else if (drillState.wildTile !== null) {
+        wp.hidden = false; wp.textContent = t('drill.wild', { t: tileName(drillState.wildTile) });
+      } else wp.hidden = true;
+    }
     const host = $('dr-hand'); host.innerHTML = '';
     const bestTile = drillState.ranked[0]?.tile;
     drillState.tiles.forEach((id) => {
@@ -4036,7 +4860,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     resBox.hidden = false;
     const best = drillState.ranked[0];
     const chosen = drillState.ranked.find((r) => r.tile === drillState.picked) || best;
-    const U = RegionalMahjong.PROFILES[variant].kinds * 4 - 14;
+    const U = RegionalMahjong.PROFILES[variant].tileKinds.length * 4 - 14;
     const vd = $('dr-verdict');
     if (chosen.shanten === best.shanten && chosen.outs === best.outs) {
       vd.className = 'drill-verdict opt';
@@ -4063,7 +4887,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
   $('dr-next').addEventListener('click', () => drillNew(false));
 
-  // ---------- interactive lab 2: regional scoring lab & hand builder ----------
+  // ---------- interactive lab 2: regional scoring lab & hand builder (all 19 profiles) ----------
   const SCORER_PRESETS = {
     cn: [
       { key: 'sc.preset.orphans', tiles: [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33, 0], self: true, bonus: 2 },
@@ -4083,36 +4907,118 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       { key: 'sc.preset.pungs', tiles: [2, 2, 2, 11, 11, 11, 20, 20, 20, 31, 31, 31, 4, 4], self: false, bonus: 1 },
       { key: 'sc.preset.orphans', tiles: [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33, 8], self: false, bonus: 0 }
     ],
+    sgs: [
+      { key: 'sc.preset.pungs', tiles: [2, 2, 2, 11, 11, 11, 20, 20, 20, 31, 31, 31, 4, 4], self: false, bonus: 1 },
+      { key: 'sc.preset.pinghu', tiles: [0, 1, 2, 3, 4, 5, 10, 11, 12, 14, 14, 20, 21, 22], self: false, bonus: 0 },
+      { key: 'sc.preset.flush', tiles: [18, 19, 20, 20, 21, 22, 23, 24, 25, 26, 26, 26, 22, 22], self: true, bonus: 2 }
+    ],
+    sg3: [
+      { key: 'sc.preset.fei', tiles: [9, 9, 9, 10, 10, 33, 18, 18, 18, 27, 27, 27, 31, 31], self: true, bonus: 1 },
+      { key: 'sc.preset.flush', tiles: [9, 9, 9, 11, 11, 11, 13, 13, 13, 15, 15, 33, 17, 17], self: true, bonus: 1 },
+      { key: 'sc.preset.half', tiles: [18, 18, 18, 20, 20, 20, 22, 22, 22, 31, 31, 31, 27, 27], self: false, bonus: 0 }
+    ],
     sc: [
       { key: 'sc.preset.flush', tiles: [0, 1, 2, 2, 3, 4, 5, 6, 7, 8, 8, 8, 4, 4], self: true, bonus: 0, miss: 2 },
       { key: 'sc.preset.quadpairs', tiles: [0, 0, 0, 0, 2, 2, 4, 4, 9, 9, 11, 11, 13, 13], self: true, bonus: 0, miss: 2 },
       { key: 'sc.preset.pungs', tiles: [0, 0, 0, 4, 4, 4, 9, 9, 9, 14, 14, 14, 17, 17], self: false, bonus: 0, miss: 2 },
       { key: 'sc.preset.plain', tiles: [0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 16, 16], self: false, bonus: 0, miss: 2 }
+    ],
+    hb: [
+      { key: 'sc.preset.wuhan', tiles: [0, 0, 0, 3, 4, 5, 9, 10, 11, 18, 19, 15, 4, 4], self: true, open: true, wildTile: 15, bonusTiles: [31] },
+      { key: 'sc.preset.flush', tiles: [9, 9, 9, 10, 11, 12, 13, 14, 15, 15, 16, 17, 13, 13], self: true, open: true, wildTile: 20 },
+      { key: 'sc.preset.pairs', tiles: [0, 0, 2, 2, 4, 4, 9, 9, 11, 11, 18, 18, 22, 22], self: true, open: false, wildTile: 15 }
+    ],
+    jz: [
+      { key: 'sc.preset.jingzhou', tiles: [0, 1, 2, 3, 4, 5, 9, 10, 31, 18, 19, 12, 4, 4], self: true, open: true, wildTile: 12 },
+      { key: 'sc.preset.flush', tiles: [9, 9, 9, 10, 11, 12, 13, 14, 15, 15, 16, 17, 13, 13], self: true, open: true, wildTile: 20 }
+    ],
+    sz: [
+      { key: 'sc.preset.songzi', tiles: [0, 0, 0, 9, 10, 11, 18, 19, 20, 4, 4, 4, 13, 13], self: true, open: true, piziTile: 6, wildTile: 7, bonusTiles: [31, 6] },
+      { key: 'sc.preset.pairs', tiles: [0, 0, 2, 2, 4, 4, 9, 9, 11, 11, 18, 18, 22, 22], self: true, open: false, piziTile: 6, wildTile: 7 }
+    ],
+    kw: [
+      { key: 'sc.preset.kawuxing', tiles: [9, 10, 11, 12, 14, 18, 19, 20, 24, 25, 26, 31, 31, 13], self: true },
+      { key: 'sc.preset.flush', tiles: [9, 9, 9, 10, 11, 12, 13, 14, 15, 15, 16, 17, 13, 13], self: true },
+      { key: 'sc.preset.pungs', tiles: [9, 9, 9, 13, 13, 13, 18, 18, 18, 31, 31, 31, 32, 32], self: false }
+    ],
+    gd: [
+      { key: 'sc.preset.pungs', tiles: [0, 0, 0, 9, 9, 9, 18, 18, 18, 31, 31, 31, 4, 4], self: true },
+      { key: 'sc.preset.flush', tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8, 2, 2, 2, 4, 4], self: true },
+      { key: 'sc.preset.orphans', tiles: [0, 8, 9, 17, 18, 26, 27, 28, 29, 30, 31, 32, 33, 31], self: false }
+    ],
+    cs: [
+      { key: 'sc.preset.changsha', tiles: [9, 10, 11, 12, 13, 14, 15, 16, 17, 13, 13, 13, 10, 10], self: true },
+      { key: 'sc.preset.plain', tiles: [0, 1, 2, 3, 4, 5, 9, 10, 11, 18, 19, 20, 4, 4], self: false },
+      { key: 'sc.preset.pairs', tiles: [0, 0, 2, 2, 4, 4, 9, 9, 11, 11, 18, 18, 22, 22], self: true }
+    ],
+    sh: [
+      { key: 'sc.preset.flush', tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8, 2, 2, 2, 4, 4], self: true, bonus: 1 },
+      { key: 'sc.preset.pungs', tiles: [0, 0, 0, 9, 9, 9, 18, 18, 18, 31, 31, 31, 4, 4], self: false, bonus: 1 }
+    ],
+    zj: [
+      { key: 'sc.preset.caishen', tiles: [9, 10, 11, 12, 14, 13, 15, 16, 17, 9, 9, 9, 11, 11], self: true, wildTile: 13 },
+      { key: 'sc.preset.pungs', tiles: [0, 0, 0, 9, 9, 9, 18, 18, 18, 31, 31, 31, 4, 4], self: true, wildTile: 26 }
+    ],
+    db: [
+      { key: 'sc.preset.treasure', tiles: [0, 0, 0, 9, 10, 11, 18, 19, 20, 21, 22, 23, 13, 13], self: true, open: true, treasureTile: 13 },
+      { key: 'sc.preset.pungs', tiles: [0, 0, 0, 9, 9, 9, 18, 18, 18, 31, 31, 31, 4, 4], self: true, open: true, treasureTile: 26 }
+    ],
+    bj: [
+      { key: 'sc.preset.straight', tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 13], self: true, bonus: 1, wildTile: 26 },
+      { key: 'sc.preset.flush', tiles: [9, 10, 11, 12, 13, 14, 15, 16, 17, 10, 10, 10, 14, 14], self: true, bonus: 0, wildTile: 26 }
+    ],
+    sx: [
+      { key: 'sc.preset.flush', tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8, 2, 2, 2, 4, 4], self: true },
+      { key: 'sc.preset.pairs', tiles: [0, 0, 2, 2, 4, 4, 9, 9, 11, 11, 18, 18, 22, 22], self: true }
+    ],
+    gz: [
+      { key: 'sc.preset.quadpairs', tiles: [18, 18, 18, 18, 2, 2, 4, 4, 9, 9, 11, 11, 13, 13], self: true },
+      { key: 'sc.preset.flush', tiles: [18, 19, 20, 21, 22, 23, 24, 25, 26, 18, 18, 18, 22, 22], self: true }
+    ],
+    js: [
+      { key: 'sc.preset.flush', tiles: [0, 1, 2, 3, 4, 5, 6, 7, 8, 2, 2, 2, 4, 4], self: true, bonus: 2 },
+      { key: 'sc.preset.pairs', tiles: [0, 0, 2, 2, 4, 4, 9, 9, 11, 11, 18, 18, 31, 31], self: true, bonus: 3 }
     ]
   };
-  let scTiles = [];
+  let scTiles = [], scPresetMeta = {};
   function scorerSyncVariant() {
-    $('sc-bonus-wrap').hidden = RegionalMahjong.PROFILES[variant].bonus === 0;
+    const prof = RegionalMahjong.PROFILES[variant];
+    $('sc-bonus-wrap').hidden = prof.bonus === 0;
     $('sc-miss-wrap').hidden = variant !== 'sc';
-    const first = SCORER_PRESETS[variant][0];
+    $('sc-open-wrap').hidden = !prof.openRequired;
+    const first = (SCORER_PRESETS[variant] || SCORER_PRESETS.cn)[0];
     scorerLoadPreset(first);
   }
   function scorerLoadPreset(pr) {
     scTiles = pr.tiles.slice();
+    scPresetMeta = { wildTile: pr.wildTile ?? null, piziTile: pr.piziTile ?? null, treasureTile: pr.treasureTile ?? null, bonusTiles: pr.bonusTiles ? pr.bonusTiles.slice() : [] };
     $('sc-self').value = pr.self ? '1' : '0';
     $('sc-bonus').value = String(pr.bonus || 0);
     if (pr.miss !== undefined) $('sc-miss').value = String(pr.miss);
+    if ($('sc-open')) $('sc-open').value = pr.open ? '1' : '0';
     renderScorer();
   }
   function renderScorer() {
     const preHost = $('sc-presets'); preHost.innerHTML = '';
-    for (const pr of SCORER_PRESETS[variant]) {
+    for (const pr of (SCORER_PRESETS[variant] || SCORER_PRESETS.cn)) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'btn quiet sm'; b.textContent = t(pr.key);
       b.addEventListener('click', () => { SFX.click(); scorerLoadPreset(pr); });
       preHost.appendChild(b);
     }
     const prof = RegionalMahjong.PROFILES[variant];
-    scTiles = scTiles.filter((id) => id < prof.kinds).slice(0, 14);
+    const kindSet = new Set(prof.tileKinds);
+    scTiles = scTiles.filter((id) => kindSet.has(id)).slice(0, 14);
+    const spInfo = $('sc-special-info');
+    if (spInfo) {
+      const parts = [];
+      if (variant === 'sg3') parts.push(t('tb.special.fei') + ': ' + tileName(33));
+      if (prof.fixedWild !== undefined && variant !== 'sg3') parts.push(t('tb.special.wild') + ': ' + tileName(prof.fixedWild));
+      if (scPresetMeta.piziTile !== null && scPresetMeta.piziTile !== undefined) parts.push(t('tb.special.pizi') + ': ' + tileName(scPresetMeta.piziTile));
+      if (scPresetMeta.wildTile !== null && scPresetMeta.wildTile !== undefined) parts.push(t('tb.special.wild') + ': ' + tileName(scPresetMeta.wildTile));
+      if (scPresetMeta.treasureTile !== null && scPresetMeta.treasureTile !== undefined) parts.push(t('tb.special.treasure') + ': ' + tileName(scPresetMeta.treasureTile));
+      if (parts.length) { spInfo.hidden = false; spInfo.textContent = t('sc.special.info', { info: parts.join(' · ') }); }
+      else spInfo.hidden = true;
+    }
     $('sc-hand-lbl').textContent = t('sc.hand.lbl', { n: scTiles.length });
     const handHost = $('sc-hand'); handHost.innerHTML = '';
     scTiles.forEach((id, idx) => {
@@ -4125,10 +5031,15 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     });
     const palHost = $('sc-palette'); palHost.innerHTML = '';
     const countsNow = RegionalMahjong.counts(scTiles);
-    const groups = [[0, 9], [9, 18], [18, 27]]; if (variant !== 'sc') groups.push([27, 34]);
-    for (const [start, end] of groups) {
+    const groups = [
+      [0,1,2,3,4,5,6,7,8].filter((id) => kindSet.has(id)),
+      [9,10,11,12,13,14,15,16,17].filter((id) => kindSet.has(id)),
+      [18,19,20,21,22,23,24,25,26].filter((id) => kindSet.has(id)),
+      [27,28,29,30,31,32,33].filter((id) => kindSet.has(id))
+    ].filter((g) => g.length > 0);
+    for (const ids of groups) {
       const row = document.createElement('div'); row.className = 'scorer-palette-row';
-      for (let id = start; id < end; id++) {
+      for (const id of ids) {
         const e = tileEl(id);
         if (countsNow[id] >= 4 || scTiles.length >= 14) e.classList.add('disabled');
         else {
@@ -4148,16 +5059,36 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       return;
     }
     const p = RegionalMahjong.player();
-    p.c = RegionalMahjong.counts(scTiles.slice(0, 13));
+    const useOpen = prof.openRequired && $('sc-open')?.value === '1';
+    if (useOpen) {
+      const first3 = scTiles.slice(0, 3).sort((a, b) => a - b);
+      const isPung = first3[0] === first3[1] && first3[1] === first3[2];
+      const isChow = first3[0] < 27 && Math.floor(first3[0] / 9) === Math.floor(first3[2] / 9) && first3[1] === first3[0] + 1 && first3[2] === first3[0] + 2;
+      if (isPung || isChow) {
+        p.melds.push({ type: isPung ? 'pung' : 'chow', tiles: first3, from: 1, concealed: false });
+        p.c = RegionalMahjong.counts(scTiles.slice(3, 13));
+      } else {
+        p.c = RegionalMahjong.counts(scTiles.slice(0, 13));
+      }
+    } else {
+      p.c = RegionalMahjong.counts(scTiles.slice(0, 13));
+    }
     const winTile = scTiles[13];
-    const bonusN = RegionalMahjong.PROFILES[variant].bonus ? Number($('sc-bonus').value) : 0;
-    for (let k = 0; k < bonusN; k++) p.bonus.push(variant === 'sg' && k < 4 ? 42 + k : 34 + (k % 8));
+    const bonusN = prof.bonus ? Number($('sc-bonus').value) : 0;
+    for (let k = 0; k < bonusN; k++) p.bonus.push((variant === 'sg' || variant === 'sgs' || variant === 'sg3') && k < 4 ? 42 + k : 34 + (k % 8));
+    if (scPresetMeta.bonusTiles?.length) for (const bt of scPresetMeta.bonusTiles) p.bonus.push(bt);
     if (variant === 'sc') p.missing = Number($('sc-miss').value);
     const selfDraw = $('sc-self').value === '1';
     const seatW = Number($('sc-seat').value), roundW = Number($('sc-round').value);
-    const res = RegionalMahjong.score(variant, p, winTile, { selfDraw, seat: seatW, round: roundW });
+    const res = RegionalMahjong.score(variant, p, winTile, {
+      selfDraw, seat: seatW, round: roundW,
+      wildTile: scPresetMeta.wildTile ?? null,
+      piziTile: scPresetMeta.piziTile ?? null,
+      treasureTile: scPresetMeta.treasureTile ?? null,
+      dealer: seatW === 0
+    });
     if (!res) {
-      const s = shantenV(RegionalMahjong.counts(scTiles), 0, p.missing);
+      const s = RegionalMahjong.shantenFor(variant, RegionalMahjong.counts(scTiles), 0, p.missing, scPresetMeta.wildTile ?? null);
       out.className = 'scorer-out illegal';
       out.innerHTML = `<p style="margin:0;color:#f6b0a8">${t('sc.notwin', { v: t('v.' + variant), s: shantenText(s) })}</p>`;
       return;
@@ -4168,13 +5099,14 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       out.innerHTML = `<b style="color:#f6b0a8">${t('sc.below', { fan: res.fan, min: prof.min, unit: t('tb.unit.' + variant) })}</b><div class="scorer-chips">${chips}</div>`;
       return;
     }
-    const deltas = RegionalMahjong.winPayments(variant, 0, selfDraw ? 0 : 1, selfDraw, res, [0, 1, 2, 3], stake(), null);
-    const oppSummary = deltas.slice(1).map((d) => (d > 0 ? '+' : '') + money(d)).join(' / ');
+    const activeSeats = prof.seats === 3 ? [0, 1, 3] : [0, 1, 2, 3];
+    const deltas = RegionalMahjong.winPayments(variant, 0, selfDraw ? 0 : 1, selfDraw, res, activeSeats, stake(), null);
+    const oppSummary = activeSeats.filter((i) => i !== 0).map((i) => (deltas[i] > 0 ? '+' : '') + money(deltas[i])).join(' / ');
     out.className = 'scorer-out legal';
     out.innerHTML = `<b style="color:var(--jade);font-size:17px">${t('sc.legal', { total: res.total, unit: t('tb.unit.' + variant) })}</b><div class="scorer-chips">${chips}</div><p class="caption" style="margin-top:10px;color:var(--ivory-dim)">${t('sc.payout', { stake: stake(), you: '+' + money(deltas[0]), opp: oppSummary })}</p>`;
   }
-  ['sc-self', 'sc-seat', 'sc-round', 'sc-bonus', 'sc-miss'].forEach((id) => $(id).addEventListener('change', renderScorer));
-  $('sc-clear').addEventListener('click', () => { scTiles = []; SFX.click(); renderScorer(); });
+  ['sc-self', 'sc-seat', 'sc-round', 'sc-bonus', 'sc-miss', 'sc-open'].forEach((id) => $(id)?.addEventListener('change', renderScorer));
+  $('sc-clear').addEventListener('click', () => { scTiles = []; scPresetMeta = {}; SFX.click(); renderScorer(); });
 
   // ---------- language application ----------
   function applyLang(l) {
@@ -4198,7 +5130,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       : '<span class="c"># 用 NumPy 做同样的实验：随机 13 张起手离听牌有多远？</span>\nimport numpy as np\nrng = np.random.default_rng(42)\ndeck = np.repeat(np.arange(34), 4)                <span class="c"># 34 种牌，每种四张</span>\nhands = [rng.permutation(deck)[:13] for _ in range(3000)]\n<span class="c"># shanten(hand) 是本页使用的递归计算</span>';
     if (lang === 'zh-Hant') $('code').innerHTML = $('code').innerHTML.replaceAll('同样', '同樣').replaceAll('实验', '實驗').replaceAll('随机', '隨機').replaceAll('张', '張').replaceAll('离', '離').replaceAll('听', '聽').replaceAll('远', '遠').replaceAll('种', '種').replaceAll('页', '頁').replaceAll('递归计算', '遞迴計算');
     drawRules(); drawSet(); resetReadout(); drawWaits(); updateWaits(); renderGame(); hallRender(hallRows, hallSource);
-    document.querySelectorAll('#tb-speed option, #tb-diff option, #sc-self option, #sc-seat option, #sc-round option, #sc-miss option').forEach((o) => { if (o.dataset.i18n) o.textContent = t(o.dataset.i18n); });
+    document.querySelectorAll('#tb-speed option, #tb-diff option, #sc-self option, #sc-seat option, #sc-round option, #sc-miss option, #sc-open option').forEach((o) => { if (o.dataset.i18n) o.textContent = t(o.dataset.i18n); });
+    const bn = $('brand-name-text');
+    if (bn) bn.innerHTML = l === 'en' ? 'Mahjong<span class="accent">Edge</span>' : '雀算 <span class="accent">· MahjongEdge</span>';
     $('tb-diff').title = t('tb.diff.' + difficulty());
     if (!T.players.length) { T.players = [newPlayerState(), newPlayerState(), newPlayerState(), newPlayerState()]; }
     renderTable(!T.running && T.hands > 0);
