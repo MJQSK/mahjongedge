@@ -295,7 +295,14 @@
   .dash svg { width: 100%; height: auto; display: block; margin-top: 6px; }
   .dash .grid line { stroke: var(--line); stroke-width: 1; }
   .dash .axis text { font-family: var(--sans); font-size: 10px; fill: var(--ivory-mute); }
-  .dash .series { fill: none; stroke-width: 2; stroke-linejoin: round; }
+  .dash .series { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .dash .series.you { stroke-width: 2.6; }
+  .dash .series.draw { stroke-dasharray: 4 3; stroke-width: 1.6; opacity: 0.78; }
+  .dash .youarea { fill: rgba(224, 190, 104, 0.14); }
+  .dash-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0 2px; font-size: 11.5px; color: var(--ivory-dim); font-variant-numeric: tabular-nums; }
+  .dash-leg-item { display: inline-flex; align-items: center; gap: 4px; }
+  .dash-leg-item i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 8px; }
+  .dash-leg-item b { color: var(--ivory); font-weight: 700; }
   .dash .bankline { fill: none; stroke: var(--gold); stroke-width: 2.2; }
   .dash .bankarea { fill: rgba(224, 190, 104, 0.16); }
 
@@ -660,8 +667,9 @@
         <div class="dash-turn" id="dash-turn"></div>
         <div class="dash-seats" id="dash-seats"></div>
         <div class="dash-kpis" id="dash-kpis"></div>
-        <div hidden class="lbl" style="margin-top:14px" data-i18n="dash.chart"></div>
-        <svg hidden id="dash-chart" viewBox="0 0 320 170" role="img"></svg>
+        <div class="lbl" style="margin-top:14px" data-i18n="dash.chart"></div>
+        <div class="dash-legend" id="dash-legend"></div>
+        <svg id="dash-chart" viewBox="0 0 320 156" role="img"></svg>
         <div class="lbl" style="margin-top:14px" data-i18n="dash.bank"></div>
         <svg id="dash-bank" viewBox="0 0 320 90" role="img"></svg>
       </div>
@@ -4624,52 +4632,63 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   function recordPassedClaim(p, tile, opts) {
     const open = p.melds.length, seen = visibleSeen(0), s1 = shantenV(p.c, open, p.missing);
     let bestS2 = s1, bestKind = null;
-    if (opts.pung) { const c = p.c.slice(); c[tile] -= 2; const r = RegionalMahjong.rankDiscards(variant, c, seen, open + 1, p.missing); if (r.length && r[0].shanten < bestS2) { bestS2 = r[0].shanten; bestKind = 'pung'; } }
-    for (const ch of opts.chows) { const c = p.c.slice(); for (const x of ch) c[x]--; const r = RegionalMahjong.rankDiscards(variant, c, seen, open + 1, p.missing); if (r.length && r[0].shanten < bestS2) { bestS2 = r[0].shanten; bestKind = 'chow'; } }
+    if (opts.pung) { const c = p.c.slice(); c[tile] -= 2; const r = RegionalMahjong.rankDiscards(variant, c, seen, open + 1, p.missing, null, regionalTable?.wildcard ?? null); if (r.length && r[0].shanten < bestS2) { bestS2 = r[0].shanten; bestKind = 'pung'; } }
+    for (const ch of opts.chows) { const c = p.c.slice(); for (const x of ch) c[x]--; const r = RegionalMahjong.rankDiscards(variant, c, seen, open + 1, p.missing, null, regionalTable?.wildcard ?? null); if (r.length && r[0].shanten < bestS2) { bestS2 = r[0].shanten; bestKind = 'chow'; } }
     if (bestKind && bestS2 < s1) HIST.decisions.push({ kind: 'claim', claim: bestKind, tile, turn: dashTurn, s1, s2: bestS2, gain: true });
   }
   function recordDiscard(p, cAll, tile) {
+    const prof = RegionalMahjong.PROFILES[variant];
     const open = p.melds.length, seen = visibleSeen(0);
-    const U = RegionalMahjong.PROFILES[variant].kinds * 4 - cAll.reduce((a, b) => a + b, 0) - seen.reduce((a, b) => a + b, 0);
+    const U = prof.tileKinds.length * 4 - cAll.reduce((a, b) => a + b, 0) - seen.reduce((a, b) => a + b, 0);
     const legal = regionalTable.legalDiscards();
-    const ranked = RegionalMahjong.rankDiscards(variant, cAll.slice(), seen, open, p.missing, legal);
+    const ranked = RegionalMahjong.rankDiscards(variant, cAll.slice(), seen, open, p.missing, legal, regionalTable.wildcard);
     const best = ranked[0] || { tile, shanten: 0, outs: 0 };
     const evalDiscard = (id) => {
       const c = cAll.slice(); c[id]--;
       const afterSeen = seen.slice(); afterSeen[id] = (afterSeen[id] || 0) + 1;
       const a = acceptanceV(c, afterSeen, open, p.missing);
       let wouts = 0;
-      if (a.base === 0) for (let i = 0; i < RegionalMahjong.PROFILES[variant].kinds; i++) if (c[i] < 4 && canWin({ ...p, c, drawn: null }, i)) wouts += Math.max(0, 4 - c[i] - afterSeen[i]);
+      if (a.base === 0) for (const i of prof.tileKinds) if (c[i] < 4 && canWin({ ...p, c, drawn: null }, i)) wouts += Math.max(0, 4 - c[i] - afterSeen[i]);
       return { s: a.base, k: a.outs, w: wouts };
     };
     const A = evalDiscard(tile), B = { s: best.shanten, k: best.outs };
     let safe = null;
-    for (let id = 0; id < RegionalMahjong.PROFILES[variant].kinds; id++) { if (!cAll[id] || !legal.includes(id) || id === tile || dangerOf(id)) continue; const e = evalDiscard(id); if (!safe || e.s < safe.s || (e.s === safe.s && e.k > safe.k)) safe = { tile: id, ...e }; }
+    for (const id of prof.tileKinds) { if (!cAll[id] || !legal.includes(id) || id === tile || dangerOf(id)) continue; const e = evalDiscard(id); if (!safe || e.s < safe.s || (e.s === safe.s && e.k > safe.k)) safe = { tile: id, ...e }; }
     HIST.decisions.push({ kind: 'discard', turn: dashTurn, tile, sA: A.s, kA: A.k, best: best.tile, sB: B.s, kB: B.k, danger: dangerOf(tile), safe, visible: seen[tile], U });
     if (A.s < HIST.bestShanten) HIST.bestShanten = A.s;
     if (A.s === 0) { if (HIST.readyAt === null) HIST.readyAt = dashTurn; HIST.readyTurns++; HIST.lastWaitOuts = A.w; HIST.lastU = U; }
+  }
+  function oddsSwingHTML(turn) {
+    if (!dashSeries || dashSeries.length < 2) return '';
+    let before = null, after = null;
+    for (const pt of dashSeries) {
+      if (pt.turn <= turn) before = pt.p[0];
+      else if (after === null) { after = pt.p[0]; break; }
+    }
+    if (before === null || after === null || Math.abs(after - before) < 0.03) return '';
+    return `<p class="odds">${t('rv.odds', { a: fmtPct(before, 0), b: fmtPct(after, 0) })}</p>`;
   }
   function tilesHTML(ids) { return `<span class="tiles">${ids.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('')}</span>`; }
   const shantenText = (sv) => sv < 0 ? t('game.shanten.win') : sv === 0 ? t('game.shanten.ready') : (lang === 'en' && sv === 1 ? '1 tile away from ready' : t('game.shanten.n', { n: sv }));
   function renderReview(winner, myDelta, dealInTile, dealInFrom) {
     lastReview = [winner, myDelta, dealInTile, dealInFrom];
     const box = $('review'); const items = [];
-    const add = (tag, cls, head, body, tip) => { items.push(`<div class="rv-item"><h4><span class="tag ${cls}">${tag}</span>${head}</h4><p>${body}</p><p class="rv-tip">${tip}</p></div>`); };
-    for (const m of HIST.missedWins) add(t('tb.win'), 'cost', t('rv.missedwin.h', { n: m.turn }), t('rv.missedwin', { f: m.fan, a: money(m.amount) }), t('rv.missedwin.tip', { x: fmtPct(0.4, 0) }));
+    const add = (tag, cls, head, body, tip, turnRef = null) => { const sw = turnRef !== null ? oddsSwingHTML(turnRef) : ''; items.push(`<div class="rv-item"><h4><span class="tag ${cls}">${tag}</span>${head}</h4><p>${body}</p>${sw}<p class="rv-tip">${tip}</p></div>`); };
+    for (const m of HIST.missedWins) add(t('tb.win'), 'cost', t('rv.missedwin.h', { n: m.turn }), t('rv.missedwin', { f: m.fan, a: money(m.amount) }), t('rv.missedwin.tip', { x: fmtPct(0.4, 0) }), m.turn);
     if (dealInTile !== null && dealInTile !== undefined) {
       const d = HIST.decisions.filter((x) => x.kind === 'discard' && x.tile === dealInTile).pop();
       const alt = d && d.safe ? t('rv.dealin.alt', { t2: tileName(d.safe.tile), s: shantenText(d.safe.s), k: d.safe.k }) : t('rv.dealin.noalt');
       const loss = Math.max(0, -myDelta);
       add(money(loss), 'cost', t('rv.dealin.h', { n: d ? d.turn : dashTurn, t: tileName(dealInTile) }) + tilesHTML([dealInTile]),
-        t('rv.dealin', { p: seatName(winner), c: money(loss), v: d ? d.visible : 0, alt }), t('rv.dealin.tip', { c: money(loss) }));
+        t('rv.dealin', { p: seatName(winner), c: money(loss), v: d ? d.visible : 0, alt }), t('rv.dealin.tip', { c: money(loss) }), d ? d.turn : dashTurn);
     }
-    for (const c of HIST.decisions.filter((x) => x.kind === 'claim' && x.gain)) add(t('rv.' + c.claim), 'eff', t('rv.claim.h', { n: c.turn }) + tilesHTML([c.tile]), t('rv.claim', { kind: t('rv.' + c.claim), t: tileName(c.tile), s1: shantenText(c.s1), s2: shantenText(c.s2) }), t('rv.claim.tip'));
+    for (const c of HIST.decisions.filter((x) => x.kind === 'claim' && x.gain)) add(t('rv.' + c.claim), 'eff', t('rv.claim.h', { n: c.turn }) + tilesHTML([c.tile]), t('rv.claim', { kind: t('rv.' + c.claim), t: tileName(c.tile), s1: shantenText(c.s1), s2: shantenText(c.s2) }), t('rv.claim.tip'), c.turn);
     const slow = HIST.decisions.filter((x) => x.kind === 'discard' && (x.sA > x.sB || (x.sA === x.sB && x.kB - x.kA >= 4))).sort((a, b) => (b.sA - b.sB) * 100 + (b.kB - b.kA) - ((a.sA - a.sB) * 100 + (a.kB - a.kA))).slice(0, 3);
     for (const d of slow) {
       const body = d.sA > d.sB
         ? t('rv.slow.s', { t: tileName(d.tile), s1: shantenText(d.sA), t2: tileName(d.best), s2: shantenText(d.sB), k2: d.kB, u: d.U, p2: fmtPct(d.kB / Math.max(1, d.U), 0) })
         : t('rv.slow', { t: tileName(d.tile), s1: shantenText(d.sA), k1: d.kA, t2: tileName(d.best), s2: shantenText(d.sB), k2: d.kB, u: d.U, p1: fmtPct(d.kA / Math.max(1, d.U), 0), p2: fmtPct(d.kB / Math.max(1, d.U), 0) });
-      add(t('rv.tag.slow'), 'eff', t('rv.slow.h', { n: d.turn }) + tilesHTML([d.tile]), body, t('rv.slow.tip'));
+      add(t('rv.tag.slow'), 'eff', t('rv.slow.h', { n: d.turn }) + tilesHTML([d.tile]), body, t('rv.slow.tip'), d.turn);
     }
     if (HIST.readyTurns >= 3 && HIST.lastWaitOuts <= 4 && winner !== 0) {
       const n = HIST.readyTurns, U = HIST.lastU, k = HIST.lastWaitOuts;
@@ -4694,8 +4713,111 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     box.hidden = false;
   }
 
-  // ---------- sidebar dashboard & live remaining-tile counter ----------
+  // ---------- sidebar dashboard, live win-odds chart & remaining-tile counter ----------
   let dashSeries = [], dashToken = 0, dashTurn = 0, dashTab = 'status';
+  const ODDS_COLORS = ['var(--gold-bright)', 'var(--jade)', '#5cb8ff', '#f07b6b', 'var(--ivory-mute)'];
+  function estimateLiveOdds() {
+    const prof = RegionalMahjong.PROFILES[variant];
+    const seats3 = prof.seats === 3;
+    if (!regionalTable) {
+      return seats3 ? [0.31, 0.31, 0, 0.31, 0.07] : [0.23, 0.23, 0.23, 0.23, 0.08];
+    }
+    if (regionalTable.phase === 'ended') {
+      const wins = regionalTable.events.filter((e) => e.kind === 'win');
+      const p = [0, 0, 0, 0, 0];
+      if (wins.length) {
+        const lastW = wins[wins.length - 1].winner;
+        p[lastW] = 1;
+      } else {
+        p[4] = 1;
+      }
+      return p;
+    }
+    const active = regionalTable.active();
+    const avail = regionalTable.available();
+    const maxWall = Math.max(20, prof.tiles - prof.seats * 13);
+    const remPerSeat = Math.max(1, avail / Math.max(1, active.length));
+    const seen = visibleSeen(-1);
+    const weights = [0, 0, 0, 0, 0];
+    let anyTenpai = false;
+    for (const i of active) {
+      const pl = T.players[i];
+      if (!pl || pl.won || pl.inactive) continue;
+      const c13 = pl.c;
+      const open = pl.melds.length;
+      const s = shantenV(c13, open, pl.missing);
+      const a = acceptanceV(c13, seen, open, pl.missing);
+      const U = Math.max(10, prof.tileKinds.length * 4 - c13.reduce((x, y) => x + y, 0) - seen.reduce((x, y) => x + y, 0));
+      if (s <= 0) {
+        anyTenpai = true;
+        const perTurn = Math.min(0.55, (Math.max(1, a.outs) * 2.2) / U);
+        const hitChance = 1 - Math.pow(1 - perTurn, remPerSeat);
+        weights[i] = 2.6 * Math.max(0.28, hitChance) + (pl.drawn !== null ? 0.35 : 0);
+      } else {
+        const wallFactor = Math.min(1.15, remPerSeat / (s * 4.2 + 2.5));
+        weights[i] = Math.pow(0.42, s) * (0.45 + Math.min(2.0, a.outs / 18)) * wallFactor;
+      }
+    }
+    const wallDepletion = Math.max(0, 1 - avail / maxWall);
+    weights[4] = Math.pow(wallDepletion, 1.65) * (anyTenpai ? 0.5 : 2.15) + 0.06;
+    const tot = weights.reduce((x, y) => x + y, 0) || 1;
+    return weights.map((w) => w / tot);
+  }
+  function sampleDashOdds(force = false) {
+    if (!regionalTable) return;
+    const turn = regionalTable.phase === 'ended' ? regionalTable.discards + 1 : regionalTable.discards;
+    if (!force && dashSeries.length && dashSeries[dashSeries.length - 1].turn === turn) return;
+    const p = estimateLiveOdds();
+    if (dashSeries.length && dashSeries[dashSeries.length - 1].turn === turn) dashSeries[dashSeries.length - 1].p = p;
+    else dashSeries.push({ turn, p });
+    if (dashSeries.length > 90) dashSeries.shift();
+  }
+  function drawOddsChart() {
+    const svg = $('dash-chart'); const leg = $('dash-legend'); if (!svg) return;
+    svg.innerHTML = '';
+    const prof = RegionalMahjong.PROFILES[variant];
+    const activeOrder = prof.seats === 3 ? [0, 1, 3, 4] : [0, 1, 2, 3, 4];
+    const pts = dashSeries.length ? dashSeries : [{ turn: 0, p: estimateLiveOdds() }];
+    const latest = pts[pts.length - 1].p;
+    if (leg) {
+      leg.innerHTML = activeOrder.map((idx) => {
+        const nm = idx === 4 ? t('dash.draw') : seatName(idx);
+        return `<span class="dash-leg-item"><i style="background:${ODDS_COLORS[idx]}"></i>${nm} <b>${Math.round(latest[idx] * 100)}%</b></span>`;
+      }).join('');
+    }
+    const Wd = 320, Hd = 156, m = { l: 32, r: 10, t: 10, b: 20 };
+    const maxTurn = Math.max(12, pts[pts.length - 1].turn);
+    const X = (turn) => m.l + (turn / maxTurn) * (Wd - m.l - m.r);
+    const Y = (v) => m.t + (1 - Math.max(0, Math.min(1, v))) * (Hd - m.t - m.b);
+    const grid = el('g', { class: 'grid' }, svg), axis = el('g', { class: 'axis' }, svg);
+    [0, 0.5, 1].forEach((v) => {
+      el('line', { x1: m.l, x2: Wd - m.r, y1: Y(v), y2: Y(v) }, grid);
+      const tx = el('text', { x: m.l - 5, y: Y(v), 'text-anchor': 'end', 'dominant-baseline': 'central' }, axis);
+      tx.textContent = Math.round(v * 100) + '%';
+    });
+    const xTicks = [0, Math.round(maxTurn / 2), maxTurn];
+    xTicks.forEach((tk) => {
+      const tx = el('text', { x: X(tk), y: Hd - 5, 'text-anchor': 'middle' }, axis);
+      tx.textContent = String(tk);
+    });
+    if (pts.length === 1) {
+      // Draw horizontal baseline across the chart when at turn 0
+      for (const idx of activeOrder.slice().reverse()) {
+        const y = Y(pts[0].p[idx]).toFixed(1);
+        el('line', { x1: m.l, x2: Wd - m.r, y1: y, y2: y, stroke: ODDS_COLORS[idx], class: 'series' + (idx === 0 ? ' you' : idx === 4 ? ' draw' : '') }, svg);
+      }
+      return;
+    }
+    // Soft fill under You's win-odds line
+    const youLine = pts.map((pt, k) => (k ? 'L' : 'M') + X(pt.turn).toFixed(1) + ' ' + Y(pt.p[0]).toFixed(1)).join(' ');
+    el('path', { d: youLine + ` L${X(pts[pts.length - 1].turn).toFixed(1)} ${Y(0).toFixed(1)} L${X(pts[0].turn).toFixed(1)} ${Y(0).toFixed(1)} Z`, class: 'youarea' }, svg);
+    for (const idx of activeOrder.slice().reverse()) {
+      const d = pts.map((pt, k) => (k ? 'L' : 'M') + X(pt.turn).toFixed(1) + ' ' + Y(pt.p[idx]).toFixed(1)).join(' ');
+      el('path', { d, stroke: ODDS_COLORS[idx], class: 'series' + (idx === 0 ? ' you' : idx === 4 ? ' draw' : '') }, svg);
+      const lastPt = pts[pts.length - 1];
+      el('circle', { cx: X(lastPt.turn).toFixed(1), cy: Y(lastPt.p[idx]).toFixed(1), r: idx === 0 ? 3.4 : 2.3, fill: ODDS_COLORS[idx] }, svg);
+    }
+  }
   function setDashTab(tab) {
     dashTab = tab;
     $('dash-tab-status').setAttribute('aria-selected', String(tab === 'status'));
@@ -4733,6 +4855,8 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   function renderDash() {
     $('dash-sub').textContent = t('dash.regional');
     $('dash-turn').textContent = t('tb.round', { wind: NAMES[lang].winds[T.round || 0] });
+    sampleDashOdds(regionalTable?.phase === 'ended');
+    const latestOdds = dashSeries.length ? dashSeries[dashSeries.length - 1].p : estimateLiveOdds();
     const host = $('dash-seats'); host.innerHTML = '';
     for (let i = 0; i < T.players.length; i++) {
       const p = T.players[i], row = document.createElement('div');
@@ -4743,7 +4867,8 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         row.innerHTML = `<span class="wind-pip" aria-hidden="true">·</span><div class="nm">${seatName(i)}<small>${t('tb.seat.unused')}</small></div><div class="pc">—</div>`;
       } else {
         const s = shantenV(p.c, p.melds.length, p.missing);
-        row.innerHTML = `<span class="wind-pip" aria-hidden="true">${WIND_CH[seatWindIndex(i)]}</span><div class="nm">${seatName(i)}<small>${p.won ? t('tb.wonseat') : s <= 0 ? t('dash.ready') : s + ' ' + t('dash.away')}</small></div><div class="pc">${money(T.bank[i])}</div>`;
+        const pct = Math.round((latestOdds[i] || 0) * 100);
+        row.innerHTML = `<span class="wind-pip" aria-hidden="true">${WIND_CH[seatWindIndex(i)]}</span><div class="nm">${seatName(i)}<small>${p.won ? t('tb.wonseat') : s <= 0 ? t('dash.ready') : s + ' ' + t('dash.away')} · ${pct}%</small></div><div class="pc">${money(T.bank[i])}</div>`;
       }
       host.appendChild(row);
     }
@@ -4757,7 +4882,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         [t('dash.kpi.dealins'), String(T.stats.dealIns)]
       ].map(([k, v]) => `<div class="dash-kpi"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('');
     }
-    $('dash-chart').innerHTML = '';
+    drawOddsChart();
     drawBankSpark();
   }
   function drawBankSpark() {
