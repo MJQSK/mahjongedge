@@ -401,9 +401,13 @@
   .seat .meld { display: flex; gap: 2px; max-width: 100%; flex-wrap: wrap; }
   .seat .meld .tile { width: 26px; height: 37px; }
   .seat-you .hand { margin-top: 6px; justify-content: center; min-height: 64px; }
-  .seat-you .hand .tile { animation: dealIn 200ms ease-out backwards; }
-  .seat-you .hand .tile.drawn { animation: drawIn 280ms cubic-bezier(.2,.8,.2,1); }
+  .seat-you .hand .tile.deal-in { animation: dealIn 180ms ease-out backwards; }
+  .seat-you .hand .tile.drawn { animation: drawIn 240ms cubic-bezier(.2,.8,.2,1); }
   .seat-you .hand .tile.danger svg .tile-face { stroke: var(--vermilion); stroke-width: 2.5; }
+  .seat-you-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
+  .seat-you-head .meld { display: inline-flex; gap: 2px; align-items: center; }
+  .seat-you-head .melds { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .seat-top .seat-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 6px; max-width: 100%; }
   @keyframes dealIn { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
   @keyframes drawIn { from { transform: translateX(30px) rotate(5deg); opacity: 0; } to { transform: none; opacity: 1; } }
 
@@ -439,6 +443,7 @@
   @keyframes bannerIn { from { transform: translate(-50%, -46%) scale(0.92); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
 
   .claims { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; min-height: 44px; align-items: center; }
+  #regional-choices:empty { display: none; }
   .winning { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; align-items: center; }
   .winning .tile { width: 28px; height: 40px; }
   .winning .cnt { font-size: 12px; color: var(--ivory-dim); margin-right: 6px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -488,7 +493,35 @@
   .scorer-chip { padding: 4px 10px; border-radius: 999px; font-size: 12.5px; background: rgba(224,190,104,0.14); border: 1px solid rgba(224,190,104,0.35); }
   .scorer-chip b { color: var(--gold-bright); margin-left: 4px; }
 
+  /* Mobile & Tablet Live Play HUD (shown <= 1020px right above felt table) */
+  .mobile-hud { display: none; }
+  .tb-opts-btn { display: none; }
+  @media (max-width: 1020px) {
+    .mobile-hud {
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(148px, 0.98fr); gap: 8px; align-items: stretch;
+      margin: 0 0 6px; padding: 7px 9px; border-radius: 12px;
+      background: var(--panel); border: 1px solid var(--line-strong); box-shadow: 0 6px 18px rgba(0,0,0,0.24);
+    }
+    .mhud-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 6px; }
+    .mhud-stat { background: rgba(0,0,0,0.2); border: 1px solid var(--line); border-radius: 7px; padding: 3px 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; min-width: 0; text-align: center; }
+    .mhud-stat .k { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ivory-mute); font-weight: 700; white-space: nowrap; line-height: 1.15; }
+    .mhud-stat .v { font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ivory); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.2; }
+    .mhud-stat.win .v { color: var(--gold-bright); }
+    .mhud-chart-box { display: flex; flex-direction: column; justify-content: space-between; gap: 3px; min-width: 0; text-decoration: none; color: inherit; cursor: pointer; }
+    .mhud-chart-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; font-size: 9.5px; font-weight: 700; color: var(--ivory-mute); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    .mhud-chart-head span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .mhud-chart-head b { color: var(--gold-bright); font-weight: 700; flex: 0 0 auto; white-space: nowrap; }
+    .mhud-chart-box svg { width: 100%; height: 48px; display: block; background: rgba(0,0,0,0.18); border: 1px solid var(--line); border-radius: 7px; }
+    .mhud-chart-box .series { fill: none; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .mhud-chart-box .series.you { stroke-width: 2.3; }
+    .mhud-chart-box .series.draw { stroke-dasharray: 3 2; opacity: 0.65; }
+    .mhud-chart-box .youarea { fill: rgba(224, 190, 104, 0.16); }
+    html[data-skin="ivory"] .mhud-stat, html[data-skin="ft"] .mhud-stat,
+    html[data-skin="ivory"] .mhud-chart-box svg, html[data-skin="ft"] .mhud-chart-box svg { background: rgba(0,0,0,0.04); }
+  }
+
   /* Responsive & Touch Accessibility */
+  html { overscroll-behavior-y: none; }
   .table-grid > *, .sim-grid > *, .seat, .river, .river-zone { min-width: 0; }
   .toggle button, .btn, select, input[type="text"] { min-height: 44px; }
   button, .tile[role="button"], .app-nav a { touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
@@ -496,64 +529,152 @@
   .tile[role="button"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .tile[aria-pressed="true"] { transform: translateY(-7px); outline: 3px solid var(--gold); }
   .hand-help { margin: 8px 0; color: var(--ivory-dim); font-size: 13.5px; }
-  .touch-preview { display: none; font-size: 13.5px; color: var(--ivory-dim); text-align: left; margin: 6px 0 0; }
+  .touch-preview { display: none; font-size: 12.5px; color: var(--ivory-dim); text-align: center; margin: 4px 0 0; line-height: 1.35; background: rgba(0,0,0,0.28); border-radius: 6px; padding: 4px 8px; }
   @media (hover: none) { .hand .tile:hover, .tiles .tile:hover { transform: none; } }
   @media (pointer: coarse) {
     .touch-preview:not(:empty) { display: block; }
-    .hand .tile, .seat-you .hand .tile { width: 44px; height: 62px; flex: 0 0 44px; }
+    .hand .tile { width: 44px; height: 62px; flex: 0 0 44px; }
     .tiles .tile { width: 40px; height: 56px; }
     input[type="range"] { min-height: 44px; max-width: 100%; }
     .hand { gap: 6px; padding: 8px 2px; }
   }
   @media (max-width: 700px) {
-    .mtable { grid-template-columns: 56px 1fr 56px; grid-template-rows: 74px 1fr auto; padding: 8px; min-height: 440px; }
-    .river { grid-template-columns: 40px 1fr 40px; grid-template-rows: 46px 1fr 46px; }
-    .compass { width: 112px; height: 112px; padding: 18px 18px; }
-    .compass .c-wall { font-size: 21px; }
-    .compass .c-round { font-size: 9.5px; }
-    .river-zone .tile { width: 17px; height: 24px; }
-    .back { width: 14px; height: 20px; } .seat-left .back, .seat-right .back { width: 20px; height: 13px; }
-    .seat .meld .tile { width: 19px; height: 27px; }
-    .seat-you .hand .tile { width: 32px; height: 45px; }
-    .callout { font-size: 34px; }
+    .tb-opts-btn { display: inline-flex; align-items: center; justify-content: center; }
+    .controls-bar { padding: 8px 10px; margin-top: 8px; }
+    .controls-bar:not([data-opts-open="true"]) .controls { display: none; }
+    .controls-bar:not([data-opts-open="true"]) .controls-actions { margin-top: 0; padding-top: 0; border-top: 0; }
+    .controls-actions { gap: 6px; }
+    .controls-actions .btn { min-height: 40px; padding: 6px 10px; font-size: 13px; flex: 1 1 auto; }
+    #tb-choose-help { display: none; }
+    .controls-bar[data-opts-open="true"] ~ #tb-choose-help { display: block; }
+    .table-special-bar { margin: 0 0 6px; padding: 5px 9px; gap: 6px; }
+    .table-special-item { font-size: 12px; }
+    .table-special-item .tile { width: 20px; height: 28px; }
+    .mtable { grid-template-columns: 44px minmax(0, 1fr) 44px; grid-template-rows: 46px minmax(118px, 1fr) auto; padding: 6px; min-height: 296px; gap: 3px; border-width: 4px; border-radius: 12px; }
+    .seat { gap: 2px; padding: 2px; }
+    .river { grid-template-columns: 24px minmax(0, 1fr) 24px; grid-template-rows: 28px 1fr 28px; gap: 2px; min-height: 112px; }
+    .compass { width: 76px; height: 70px; padding: 12px 10px; border-radius: 10px; }
+    .compass .c-wall { font-size: 17px; line-height: 1; margin: 1px 0; }
+    .compass .c-round { font-size: 8px; line-height: 1.05; }
+    .compass .c-lbl { font-size: 8px; line-height: 1.05; }
+    .compass .c-bar { margin-top: 2px; height: 3px; }
+    .compass .cw { font-size: 9px; }
+    .compass .cw-2 { top: 2px; }
+    .compass .cw-0 { bottom: 2px; }
+    .compass .cw-1 { right: 3px; }
+    .compass .cw-3 { left: 3px; }
+    .river-zone .tile { width: 15px; height: 21px; }
+    .back { width: 11px; height: 15px; border-radius: 3px; }
+    .seat-left .back, .seat-right .back { width: 15px; height: 7px; border-radius: 2px; }
+    .seat-left .backs, .seat-right .backs { gap: 1px; max-height: 112px; }
+    .seat-left .meld, .seat-right .meld { gap: 1px; justify-content: center; }
+    .seat-left .meld .tile, .seat-right .meld .tile, .seat-top .meld .tile { width: 14px; height: 20px; }
+    .seat-left .who, .seat-right .who { font-size: 9.5px; line-height: 1.15; gap: 2px; }
+    .seat-you { padding-top: 3px; gap: 3px; }
+    .seat-you .meld .tile { width: 16px; height: 22px; }
+    .seat-you .hand { gap: 4px 3px; padding: 3px 0 1px; margin-top: 1px; min-height: 52px; }
+    .seat-you .hand .tile { width: clamp(35px, calc((100% - 28px) / 7), 44px); height: clamp(48px, calc((100% - 28px) / 7 * 1.36), 59px); flex: 0 0 auto; }
+    .seat-you .hand .tile.drawn { margin-left: 5px; }
+    .claims:not(.has-claims):not(.has-choices):not(.choosing-draw) { display: none; }
+    .callout { font-size: 32px; }
+    .banner { padding: 12px 12px; max-height: 92%; width: 96%; }
+    .banner h3 { font-size: 19px; }
+    .banner .b-sub { font-size: 12px; margin-bottom: 6px; }
+    .banner .b-hand .tile { width: 22px; height: 31px; }
+    .banner .b-chip { font-size: 11px; padding: 2px 7px; }
+    .banner .b-deltas { grid-template-columns: repeat(2, 1fr); gap: 4px; margin: 8px 0; }
     .tracker-grid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; }
     .tracker-cell .tile { width: 20px; height: 28px; }
-    .banner .b-deltas { grid-template-columns: repeat(2, 1fr); }
+    .game-msg { margin: 6px 0 0; font-size: 13.5px; }
+    #table-section { margin-top: 14px; }
+    #table-section > h2 { font-size: 20px; margin-bottom: 2px; }
+    #table-section > h2 small { font-size: 12.5px; }
+    #regional-profile { font-size: 12px; margin-top: 4px; }
+  }
+  @media (pointer: coarse) and (max-height: 500px) and (min-width: 600px) {
+    /* Landscape phone: side-by-side compact table + live HUD/odds chart fitting 100% on 1 screen */
+    .table-stage { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 6px; align-items: stretch; }
+    .table-stage .mobile-hud { grid-column: 2; grid-row: 1; grid-template-columns: 1fr; margin: 0; align-content: space-between; padding: 6px 7px; }
+    .table-stage .mhud-chart-box svg { height: 74px; }
+    .table-stage .mtable {
+      grid-column: 1; grid-row: 1; min-height: 0; height: calc(100dvh - 66px); max-height: 326px;
+      grid-template-columns: 40px minmax(0, 1fr) 40px; grid-template-rows: 34px minmax(88px, 1fr) auto;
+      padding: 4px 6px; gap: 2px; border-width: 4px; border-radius: 11px;
+    }
+    .table-stage .seat { gap: 2px; padding: 1px 2px; }
+    .table-stage .seat .who { font-size: 9.5px; gap: 3px; line-height: 1.1; }
+    .table-stage .seat .who .w-badge { width: 15px; height: 15px; font-size: 9.5px; }
+    .table-stage .river { min-height: 82px; grid-template-columns: 22px minmax(0, 1fr) 22px; grid-template-rows: 22px 1fr 22px; gap: 2px; }
+    .table-stage .compass { width: 70px; height: 58px; padding: 10px 8px; border-radius: 8px; }
+    .table-stage .compass .c-wall { font-size: 15px; line-height: 1; margin: 0; }
+    .table-stage .compass .c-round, .table-stage .compass .c-lbl { font-size: 7.5px; line-height: 1; }
+    .table-stage .compass .c-bar { margin-top: 2px; height: 3px; }
+    .table-stage .compass .cw { font-size: 8.5px; }
+    .table-stage .compass .cw-2 { top: 1px; }
+    .table-stage .compass .cw-0 { bottom: 1px; }
+    .table-stage .river-zone .tile { width: 14px; height: 19px; }
+    .table-stage .back { width: 10px; height: 14px; }
+    .table-stage .seat-left .back, .table-stage .seat-right .back { width: 13px; height: 5px; }
+    .table-stage .seat-left .backs, .table-stage .seat-right .backs { gap: 1px; max-height: 84px; }
+    .table-stage .seat .meld .tile { width: 14px; height: 19px; }
+    .table-stage .seat-you { padding-top: 2px; gap: 2px; }
+    .table-stage .seat-you .hand { gap: 2px; padding: 2px 0 0; margin-top: 0; min-height: 44px; flex-wrap: nowrap; overflow-x: auto; justify-content: center; }
+    .table-stage .seat-you .hand .tile { width: clamp(32px, calc((100% - 44px) / 14), 40px); height: clamp(44px, calc((100% - 44px) / 14 * 1.36), 54px); flex: 0 0 auto; }
+    .table-stage .seat-you .hand .tile.drawn { margin-left: 5px; }
+    .table-stage .table-special-bar { grid-column: 1 / 3; }
+    .claims:not(.has-claims):not(.has-choices):not(.choosing-draw) { display: none; }
   }
   @media (max-width: 600px), (pointer: coarse) and (max-height: 500px) {
-    body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+    body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
     .app-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; margin: 0;
-      padding: 6px max(8px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      padding: 5px max(8px, env(safe-area-inset-right)) max(5px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
       background: rgba(8, 28, 25, 0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
       border-top: 1px solid var(--line-strong); flex-wrap: nowrap; gap: 4px;
       transform: translateZ(0); -webkit-transform: translateZ(0);
     }
     .app-nav a { flex: 1 1 0; min-width: 0; text-align: center; padding: 8px 3px; font-size: 12px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .claims { bottom: calc(72px + env(safe-area-inset-bottom)) !important; }
+    .claims { bottom: calc(66px + env(safe-area-inset-bottom)) !important; }
   }
   @media (max-width: 600px) {
-    .page { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
-    .topbar { align-items: stretch; padding: 8px 10px; }
-    .toggle { border-radius: 12px; }
-    .toggle button { padding: 7px 9px; font-size: 13px; }
-    .mtable { grid-template-columns: 44px minmax(0, 1fr) 44px; border-width: 4px; padding: 6px; gap: 4px; }
-    .river { grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 2px; }
-    .seat .who { font-size: 11px; }
-    .seat .who .money { display: block; }
+    .page { padding-top: max(10px, env(safe-area-inset-top)); padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+    header { padding-bottom: 10px; }
+    .topbar { gap: 6px 8px; margin-bottom: 10px; padding: 8px 9px; border-radius: 12px; }
+    .brand-mark { font-size: 16.5px; gap: 8px; }
+    .brand-emblem { width: 30px; height: 30px; flex: 0 0 30px; }
+    .topbar-right { width: 100%; gap: 6px; }
+    .topbar-right > .toggle { width: 100%; display: grid; border-radius: 10px; }
+    .topbar-right > .toggle:first-child { grid-template-columns: repeat(3, 1fr); }
+    #variant-toggle { grid-template-columns: 1.42fr 1.05fr 1.03fr 0.82fr; }
+    .toggle button { padding: 6px 2px; font-size: 11.5px; min-height: 38px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .region-select { flex: 1 1 140px; max-width: none; min-height: 40px; padding: 6px 10px; }
+    .sound-btn { min-height: 40px; padding: 6px 10px; font-size: 12.5px; }
+    .hero-grid { gap: 10px; }
+    .eyebrow { font-size: 10.5px; }
+    h1 { font-size: 25px; }
+    .lede { font-size: 13.5px; margin-top: 5px; line-height: 1.42; }
+    .features { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .feat { padding: 7px 8px; }
+    .feat b { font-size: 12px; margin-bottom: 0; text-align: center; }
+    .feat span { display: none; }
+    .hero-foot { margin-top: 8px; }
+    .device { font-size: 11.5px; padding: 4px 10px; }
+    .seat .who { font-size: 10.5px; gap: 3px; }
+    .seat .who .w-badge { width: 17px; height: 17px; font-size: 10.5px; }
+    .seat .who .money { display: block; font-size: 10.5px; }
     .seat-top .backs { justify-content: center; }
-    .seat-left .backs, .seat-right .backs { max-height: 220px; }
-    .hand .tile.drawn { margin-left: 6px; }
+    .seat-left .backs, .seat-right .backs { max-height: 112px; }
     .controls { gap: 8px; }
     .controls label { flex: 1 1 108px; }
     .controls select { width: 100%; }
-    .claims { position: sticky; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 4; background: var(--ground-deep); border-radius: 8px; }
-    .claims.has-claims, .claims:has(button:not([hidden])) { padding: 8px; }
+    .claims { position: sticky; bottom: max(8px, env(safe-area-inset-bottom)); z-index: 4; background: var(--ground-deep); border-radius: 8px; min-height: 0; margin-top: 6px; }
+    .claims.has-claims, .claims:has(button:not([hidden])) { padding: 6px; }
     .dash { position: static; }
     .readout { gap: 10px; padding: 12px; }
     .lab-card { padding: 14px 12px; }
   }
-  @media (max-width: 520px) { body { font-size: 15.5px; } h1 { font-size: 28px; } h2 { font-size: 22px; } .readout .val, .stat .val, .game-stats .val { font-size: 21px; } .game { padding: 12px; } }
+  @media (max-width: 520px) { body { font-size: 15px; } h2 { font-size: 20px; } .readout .val, .stat .val, .game-stats .val { font-size: 20px; } .game { padding: 12px; } }
+  @media (max-width: 350px) { .mobile-hud { grid-template-columns: 1fr; } .mhud-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mhud-stat { flex-direction: column; align-items: center; padding: 3px 4px; gap: 1px; } .mhud-stat .v { font-size: 12.5px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -602,7 +723,7 @@
   <section id="table-section">
     <h2><span data-i18n="tb.h"></span><small data-i18n="tb.sub"></small></h2>
     <p id="regional-profile" class="caption"></p>
-    <div class="controls-bar">
+    <div class="controls-bar" id="tb-controls-bar" data-opts-open="false">
       <div class="controls">
         <label><span data-i18n="tb.bank"></span><select id="tb-bank"><option value="200">200</option><option value="1000" selected>1,000</option><option value="5000">5,000</option><option value="20000">20,000</option></select></label>
         <label><span data-i18n="tb.stake"></span><select id="tb-stake"><option value="1">1</option><option value="5">5</option><option value="10" selected>10</option><option value="25">25</option><option value="100">100</option></select></label>
@@ -616,13 +737,27 @@
         <button type="button" class="btn quiet" id="tb-auto" aria-pressed="false" data-i18n="tb.auto"></button>
         <button type="button" class="btn quiet" id="tb-choose-draws" aria-pressed="false" aria-describedby="tb-choose-help" data-i18n="tb.choose.draws"></button>
         <button type="button" class="btn quiet" id="tb-reset" data-i18n="tb.reset"></button>
+        <button type="button" class="btn quiet tb-opts-btn" id="tb-opts-toggle" aria-expanded="false" data-i18n="tb.opts"></button>
       </div>
     </div>
     <p id="tb-choose-help" class="caption" data-i18n="tb.choose.help"></p>
     <p id="tb-selected-notice" class="caption" data-i18n="tb.choose.notice" hidden></p>
     <div class="table-grid">
     <div class="table-wrap-outer">
+      <div class="table-stage" id="table-stage">
       <div class="table-special-bar" id="table-special-bar" hidden></div>
+      <div class="mobile-hud" id="mobile-hud">
+        <div class="mhud-stats">
+          <div class="mhud-stat"><span class="k" data-i18n="hud.away"></span><span class="v" id="mh-away">–</span></div>
+          <div class="mhud-stat"><span class="k" data-i18n="hud.outs"></span><span class="v" id="mh-outs">–</span></div>
+          <div class="mhud-stat"><span class="k" data-i18n="hud.next"></span><span class="v" id="mh-next">–</span></div>
+          <div class="mhud-stat win"><span class="k" data-i18n="hud.win"></span><span class="v" id="mh-win">23%</span></div>
+        </div>
+        <a class="mhud-chart-box" href="#dash" id="mobile-hud-more">
+          <div class="mhud-chart-head"><span data-i18n="dash.chart"></span><b data-i18n="hud.full"></b></div>
+          <svg id="mobile-odds-svg" viewBox="0 0 156 50" role="img" aria-hidden="true"></svg>
+        </a>
+      </div>
       <div class="mtable" id="mtable">
         <div class="seat seat-top" id="seat-2"></div>
         <div class="seat seat-left" id="seat-3"></div>
@@ -631,6 +766,7 @@
         <div class="seat seat-you" id="seat-0"></div>
         <div class="callout" id="callout" hidden></div>
         <div class="banner" id="banner" hidden></div>
+      </div>
       </div>
       <div class="claims" id="claims">
         <div id="draw-picker" hidden>
@@ -1795,6 +1931,12 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.straight": "Pure Straight + Hard Win",
     "sc.preset.treasure": "Harbin 3-Suit Treasure Win",
     "sc.preset.caishen": "Hangzhou Caishen Flush",
+    "tb.opts": "Options",
+    "hud.away": "Away",
+    "hud.outs": "Outs",
+    "hud.next": "Next",
+    "hud.win": "Win%",
+    "hud.full": "Details ↓",
     "sc.preset.changsha": "Changsha 2-5-8 Flush"
   },
   "zh-Hans": {
@@ -2383,6 +2525,12 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.straight": "一条龙素胡",
     "sc.preset.treasure": "哈尔滨三门齐摸宝",
     "sc.preset.caishen": "杭州财神清一色",
+    "tb.opts": "设置",
+    "hud.away": "距听",
+    "hud.outs": "进张",
+    "hud.next": "下摸",
+    "hud.win": "胜率",
+    "hud.full": "详细 ↓",
     "sc.preset.changsha": "长沙 258 清一色"
   },
   "zh-Hant": {
@@ -2971,6 +3119,12 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.straight": "一條龍素胡",
     "sc.preset.treasure": "哈爾濱三門齊摸寶",
     "sc.preset.caishen": "杭州財神清一色",
+    "tb.opts": "設定",
+    "hud.away": "距聽",
+    "hud.outs": "進張",
+    "hud.next": "下摸",
+    "hud.win": "勝率",
+    "hud.full": "詳細 ↓",
     "sc.preset.changsha": "長沙 258 清一色"
   }
 };
@@ -4173,7 +4327,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   const MULT = [1, 2, 4, 8, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384];
   const emptyStats = () => ({ wins: 0, selfDraws: 0, dealIns: 0, optDiscards: 0, totalDiscards: 0 });
   const T = { players: [], wall: [], turn: 0, dealer: 0, round: 0, dealerMoves: 0, river: [[], [], [], []], running: false, bank: [1000, 1000, 1000, 1000], start: 1000, hands: 0, log: [], auto: false, lastDiscard: null, lastFrom: -1, stats: emptyStats() };
-  let pendingHuman = null, tableRun = 0, handStartBank0 = 1000;
+  let pendingHuman = null, tableRun = 0, handStartBank0 = 1000, animateDealNext = false;
   let coachOn = false;
   try { coachOn = localStorage.getItem('mahjong-coach') === 'true'; } catch (_) {}
   const sleep = async (ms) => { await whenVisible(); await new Promise((r) => setTimeout(r, Math.max(32, reducedMotion() ? Math.min(ms, 100) : ms))); await whenVisible(); };
@@ -4255,13 +4409,18 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       return;
     }
     who.innerHTML = `<span class="w-badge" aria-hidden="true">${windChar}</span><b>${seatName(i)}</b>${T.dealer === i ? ' · ' + t('tb.dealer') : ''} <span class="money">${money(T.bank[i])}</span>`;
-    host.appendChild(who);
-    if (p.missing !== null) { const info = document.createElement('span'); info.className = 'seat-tag'; info.textContent = t('tb.missing.status', { s: NAMES[lang].suitLabel[['wan', 'tong', 'tiao'][p.missing]] }); host.appendChild(info); }
-    if (p.won) { const info = document.createElement('span'); info.className = 'seat-tag'; info.textContent = t('tb.wonseat'); host.appendChild(info); }
-    if (p.bonus.length) { const bonus = document.createElement('div'); bonus.className = 'meld'; p.bonus.forEach((id) => bonus.appendChild(tileEl(id))); host.appendChild(bonus); }
+    let bonusEl = null;
+    if (p.bonus.length) { bonusEl = document.createElement('div'); bonusEl.className = 'meld'; p.bonus.forEach((id) => bonusEl.appendChild(tileEl(id))); }
     const melds = document.createElement('div'); melds.className = 'melds';
     for (const m of p.melds) { const md = document.createElement('div'); md.className = 'meld'; for (const id of m.tiles) { if (m.concealed && i !== 0 && !reveal) { const back = document.createElement('div'); back.className = 'back'; md.appendChild(back); } else md.appendChild(tileEl(id)); } melds.appendChild(md); }
     if (i === 0) {
+      const head = document.createElement('div'); head.className = 'seat-you-head';
+      head.appendChild(who);
+      if (p.missing !== null) { const info = document.createElement('span'); info.className = 'seat-tag'; info.textContent = t('tb.missing.status', { s: NAMES[lang].suitLabel[['wan', 'tong', 'tiao'][p.missing]] }); head.appendChild(info); }
+      if (p.won) { const info = document.createElement('span'); info.className = 'seat-tag'; info.textContent = t('tb.wonseat'); head.appendChild(info); }
+      if (bonusEl) head.appendChild(bonusEl);
+      if (melds.childElementCount) head.appendChild(melds);
+      host.appendChild(head);
       const hand = document.createElement('div'); hand.className = 'hand';
       const ids = []; for (let k = 0; k < 34; k++) for (let n = 0; n < p.c[k]; n++) ids.push(k);
       const wilds = activeWildList();
@@ -4271,17 +4430,32 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         const ranked = RegionalMahjong.rankDiscards(variant, handCounts(p), visibleSeen(0), p.melds.length, p.missing, legal, regionalTable.wildcard);
         if (ranked.length) coachBest = ranked[0].tile;
       }
-      ids.forEach((id, idx) => { const e = tileEl(id); e.style.animationDelay = (idx * 24) + 'ms'; if (id === coachBest) e.classList.add('best'); if (wilds.includes(id)) e.classList.add('wild-tile'); wireHandTile(e, id, false); hand.appendChild(e); });
+      const doDealAnim = animateDealNext;
+      animateDealNext = false;
+      ids.forEach((id, idx) => { const e = tileEl(id); if (doDealAnim) { e.classList.add('deal-in'); e.style.animationDelay = (idx * 16) + 'ms'; } if (id === coachBest) e.classList.add('best'); if (wilds.includes(id)) e.classList.add('wild-tile'); wireHandTile(e, id, false); hand.appendChild(e); });
       if (p.drawn !== null) { const e = tileEl(p.drawn, 'drawn'); if (p.drawn === coachBest) e.classList.add('best'); if (wilds.includes(p.drawn)) e.classList.add('wild-tile'); wireHandTile(e, p.drawn, true); hand.appendChild(e); }
       if (p.won && p.winTile !== null && p.c.reduce((a, b) => a + b, 0) % 3 === 1) hand.appendChild(tileEl(p.winTile, 'drawn'));
-      host.appendChild(melds); host.appendChild(hand);
+      host.appendChild(hand);
       const preview = document.createElement('p'); preview.id = 'touch-preview'; preview.className = 'touch-preview'; preview.setAttribute('role', 'status'); host.appendChild(preview);
     } else {
+      host.appendChild(who);
+      if (p.missing !== null) { const info = document.createElement('span'); info.className = 'seat-tag'; info.textContent = t('tb.missing.status', { s: NAMES[lang].suitLabel[['wan', 'tong', 'tiao'][p.missing]] }); host.appendChild(info); }
+      if (p.won) { const info = document.createElement('span'); info.className = 'seat-tag'; info.textContent = t('tb.wonseat'); host.appendChild(info); }
       const n = p.c.reduce((a, b) => a + b, 0) + (p.drawn !== null ? 1 : 0);
       const backs = document.createElement('div'); backs.className = 'backs';
       if (reveal) { const ids = []; for (let k = 0; k < 34; k++) for (let m = 0; m < p.c[k]; m++) ids.push(k); if (p.drawn !== null) ids.push(p.drawn); if (p.won && p.winTile !== null && p.c.reduce((a, b) => a + b, 0) % 3 === 1) ids.push(p.winTile); backs.className = 'meld'; ids.forEach((id) => backs.appendChild(tileEl(id))); }
       else for (let k = 0; k < n; k++) { const b = document.createElement('div'); b.className = 'back'; backs.appendChild(b); }
-      host.appendChild(backs); host.appendChild(melds);
+      if (i === 2) {
+        const row = document.createElement('div'); row.className = 'seat-row';
+        if (bonusEl) row.appendChild(bonusEl);
+        row.appendChild(backs);
+        if (melds.childElementCount) row.appendChild(melds);
+        host.appendChild(row);
+      } else {
+        if (bonusEl) host.appendChild(bonusEl);
+        host.appendChild(backs);
+        if (melds.childElementCount) host.appendChild(melds);
+      }
     }
   }
   function renderRiver() {
@@ -4306,12 +4480,21 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     const p = T.players[0]; if (!p) return;
     const seen = visibleSeen(0); const open = p.melds.length;
     const c13 = p.drawn === null ? p.c : null;
-    if (!T.running || !c13) { if (!T.running) { $('o-away').textContent = '–'; $('o-help').textContent = '–'; $('o-pnext').textContent = '–'; $('o-pwin').textContent = '–'; $('o-winning').innerHTML = ''; $('o-hover-tiles').innerHTML = ''; } return; }
+    if (!T.running || !c13) {
+      if (!T.running) {
+        $('o-away').textContent = '–'; $('o-help').textContent = '–'; $('o-pnext').textContent = '–'; $('o-pwin').textContent = '–'; $('o-winning').innerHTML = ''; $('o-hover-tiles').innerHTML = '';
+        if ($('mh-away')) { $('mh-away').textContent = '–'; $('mh-outs').textContent = '–'; $('mh-next').textContent = '–'; }
+      }
+      return;
+    }
     const s = shantenV(c13, open, p.missing); const a = acceptanceV(c13, seen, open, p.missing);
     const U = RegionalMahjong.PROFILES[variant].tileKinds.length * 4 - c13.reduce((x, y) => x + y, 0) - seen.reduce((x, y) => x + y, 0);
-    $('o-away').textContent = s < 0 ? t('game.shanten.win') : s === 0 ? t('game.shanten.ready') : s;
+    const awayTxt = s < 0 ? t('game.shanten.win') : s === 0 ? t('game.shanten.ready') : s;
+    const nextTxt = fmtPct(a.outs / Math.max(1, U));
+    $('o-away').textContent = awayTxt;
     $('o-help').textContent = a.outs;
-    $('o-pnext').textContent = fmtPct(a.outs / Math.max(1, U));
+    $('o-pnext').textContent = nextTxt;
+    if ($('mh-away')) { $('mh-away').textContent = String(awayTxt); $('mh-outs').textContent = String(a.outs); $('mh-next').textContent = nextTxt; }
     const wt = winningTiles(p);
     let wouts = 0; const host = $('o-winning'); host.innerHTML = '';
     if (wt.length) {
@@ -4427,6 +4610,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
   function extraChoices(items) {
     const host = $('regional-choices'); host.innerHTML = '';
+    $('claims').classList.toggle('has-choices', items.length > 0);
     for (const { label, value } of items) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn quiet'; b.textContent = label; b.addEventListener('click', () => answerHuman(value)); host.appendChild(b); }
   }
   let chooseDraws = false;
@@ -4490,12 +4674,17 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       regionalTable = new RegionalMahjong.Table(variant, { bank: T.start, stake: stake(), dealer: T.dealer, round: T.round || 0, manualDrawSeat: chooseDraws ? 0 : null });
       regionalTable.bank = T.bank.slice(); handStartBanks = T.bank.slice(); handStartBank0 = T.bank[0];
       regionalTable.start(); regionalEventCursor = 0;
-      resetHistory(); lastReview = null; $('review').hidden = true; dashSeries = []; dashTurn = 0;
+      resetHistory(); lastReview = null; $('review').hidden = true; dashSeries = []; dashTurn = 0; animateDealNext = true;
     } else {
       handStartBanks = T.bank.slice(); handStartBank0 = T.bank[0];
       regionalEventCursor = regionalTable.events.length;
     }
     T.running = true; $('tb-deal').disabled = true;
+    if (window.innerWidth <= 700 && !reducedMotion() && $('table-stage')) {
+      const bar = $('tb-controls-bar');
+      if (bar) { bar.setAttribute('data-opts-open', 'false'); $('tb-opts-toggle')?.setAttribute('aria-expanded', 'false'); }
+      setTimeout(() => { try { $('table-stage').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {} }, 60);
+    }
     syncRegional(); regionalControls(); renderTable(); renderDash(); saveTableState();
     try {
       while (run === tableRun && regionalTable.phase !== 'ended') {
@@ -4620,6 +4809,12 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
   $('tb-deal').addEventListener('click', () => playHand());
   $('tb-reset').addEventListener('click', resetTable);
+  $('tb-opts-toggle')?.addEventListener('click', () => {
+    const bar = $('tb-controls-bar'); if (!bar) return;
+    const open = bar.getAttribute('data-opts-open') === 'true';
+    bar.setAttribute('data-opts-open', String(!open));
+    $('tb-opts-toggle').setAttribute('aria-expanded', String(!open));
+  });
   $('tb-auto').addEventListener('click', () => {
     T.auto = !T.auto; $('tb-auto').setAttribute('aria-pressed', String(T.auto)); $('tb-auto').classList.toggle('quiet', !T.auto);
     if (T.auto && pendingHuman) { if (pendingHuman.type === 'draw') { answerHuman({ tile: null }); renderDrawPicker(); } else if (pendingHuman.type === 'discard') answerHuman(regionalTable.selfScore()?.legal ? 'win' : chooseDiscard(0)); else if (pendingHuman.type === 'missing') { const c = T.players[0].c; const suit = [0, 1, 2].sort((a, b) => c.slice(a * 9, a * 9 + 9).reduce((x, y) => x + y, 0) - c.slice(b * 9, b * 9 + 9).reduce((x, y) => x + y, 0))[0]; answerHuman({ suit }); } else answerHuman('pass'); }
@@ -4722,7 +4917,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   function estimateLiveOdds() {
     const prof = RegionalMahjong.PROFILES[variant];
     const seats3 = prof.seats === 3;
-    if (!regionalTable) {
+    if (!regionalTable || !T.players || !T.players[0] || !T.players[0].c) {
       return seats3 ? [0.31, 0.31, 0, 0.31, 0.07] : [0.23, 0.23, 0.23, 0.23, 0.08];
     }
     if (regionalTable.phase === 'ended') {
@@ -4789,8 +4984,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       }).join('');
     }
     const Wd = 320, Hd = 156, m = { l: 32, r: 10, t: 10, b: 20 };
-    const maxTurn = Math.max(12, pts[pts.length - 1].turn);
-    const X = (turn) => m.l + (turn / maxTurn) * (Wd - m.l - m.r);
+    const minTurn = pts[0].turn;
+    const maxTurn = Math.max(minTurn + 12, pts[pts.length - 1].turn);
+    const X = (turn) => m.l + ((turn - minTurn) / Math.max(1, maxTurn - minTurn)) * (Wd - m.l - m.r);
     const Y = (v) => m.t + (1 - Math.max(0, Math.min(1, v))) * (Hd - m.t - m.b);
     const grid = el('g', { class: 'grid' }, svg), axis = el('g', { class: 'axis' }, svg);
     [0, 0.5, 1].forEach((v) => {
@@ -4798,11 +4994,12 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       const tx = el('text', { x: m.l - 5, y: Y(v), 'text-anchor': 'end', 'dominant-baseline': 'central' }, axis);
       tx.textContent = Math.round(v * 100) + '%';
     });
-    const xTicks = [0, Math.round(maxTurn / 2), maxTurn];
+    const xTicks = [minTurn, Math.round((minTurn + maxTurn) / 2), maxTurn];
     xTicks.forEach((tk) => {
       const tx = el('text', { x: X(tk), y: Hd - 5, 'text-anchor': 'middle' }, axis);
       tx.textContent = String(tk);
     });
+    drawMobileMiniOdds(pts, activeOrder, latest);
     if (pts.length === 1) {
       // Draw horizontal baseline across the chart when at turn 0
       for (const idx of activeOrder.slice().reverse()) {
@@ -4820,6 +5017,32 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       const lastPt = pts[pts.length - 1];
       el('circle', { cx: X(lastPt.turn).toFixed(1), cy: Y(lastPt.p[idx]).toFixed(1), r: idx === 0 ? 3.4 : 2.3, fill: ODDS_COLORS[idx] }, svg);
     }
+  }
+  function drawMobileMiniOdds(pts, activeOrder, latest) {
+    if ($('mh-win')) $('mh-win').textContent = Math.round((latest[0] || 0) * 100) + '%';
+    const msvg = $('mobile-odds-svg'); if (!msvg) return;
+    msvg.innerHTML = '';
+    const Wm = 156, Hm = 50, pad = { l: 4, r: 5, t: 5, b: 5 };
+    const minTurn = pts[0].turn;
+    const maxTurn = Math.max(minTurn + 10, pts[pts.length - 1].turn);
+    const X = (turn) => pad.l + ((turn - minTurn) / Math.max(1, maxTurn - minTurn)) * (Wm - pad.l - pad.r);
+    const Y = (v) => pad.t + (1 - Math.max(0, Math.min(1, v))) * (Hm - pad.t - pad.b);
+    el('line', { x1: pad.l, x2: Wm - pad.r, y1: Y(0.5).toFixed(1), y2: Y(0.5).toFixed(1), stroke: 'rgba(244,236,216,0.12)', 'stroke-width': '1' }, msvg);
+    if (pts.length === 1) {
+      for (const idx of activeOrder.slice().reverse()) {
+        const y = Y(pts[0].p[idx]).toFixed(1);
+        el('line', { x1: pad.l, x2: Wm - pad.r, y1: y, y2: y, stroke: ODDS_COLORS[idx], class: 'series' + (idx === 0 ? ' you' : idx === 4 ? ' draw' : '') }, msvg);
+      }
+      return;
+    }
+    const youLine = pts.map((pt, k) => (k ? 'L' : 'M') + X(pt.turn).toFixed(1) + ' ' + Y(pt.p[0]).toFixed(1)).join(' ');
+    el('path', { d: youLine + ` L${X(pts[pts.length - 1].turn).toFixed(1)} ${Y(0).toFixed(1)} L${X(pts[0].turn).toFixed(1)} ${Y(0).toFixed(1)} Z`, class: 'youarea' }, msvg);
+    for (const idx of activeOrder.slice().reverse()) {
+      const d = pts.map((pt, k) => (k ? 'L' : 'M') + X(pt.turn).toFixed(1) + ' ' + Y(pt.p[idx]).toFixed(1)).join(' ');
+      el('path', { d, stroke: ODDS_COLORS[idx], class: 'series' + (idx === 0 ? ' you' : idx === 4 ? ' draw' : '') }, msvg);
+    }
+    const lastPt = pts[pts.length - 1];
+    el('circle', { cx: X(lastPt.turn).toFixed(1), cy: Y(lastPt.p[0]).toFixed(1), r: 2.6, fill: ODDS_COLORS[0] }, msvg);
   }
   function setDashTab(tab) {
     dashTab = tab;
