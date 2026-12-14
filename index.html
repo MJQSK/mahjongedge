@@ -1409,9 +1409,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </details>
 </section>
 
-<script src="assets/mcr-scorer.js"></script>
-<script src="assets/regional-engine.js"></script>
-<script src="assets/training-labs.js"></script>
+<script src="assets/mcr-scorer.js?v=051dde6928"></script>
+<script src="assets/regional-engine.js?v=051dde6928"></script>
+<script src="assets/training-labs.js?v=051dde6928"></script>
 <script>
 window.addEventListener('error', function (e) { var m = document.getElementById('g-msg'); if (m) { m.textContent = 'Script error: ' + e.message + ' (line ' + e.lineno + ')'; m.className = 'game-msg loss'; } });
 (function () {
@@ -6298,11 +6298,11 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   else if (restored === 'idle') { setTbMsg(() => t('tb.resumed')); }
 })();
 </script>
-<script src="assets/focus-skins.js"></script>
+<script src="assets/focus-skins.js?v=051dde6928"></script>
 <script>
 // Native builds already bundle all assets. Browser installs use the same offline shell.
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.Capacitor?.isNativePlatform?.()) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then(reg => { if (reg && reg.update) reg.update().catch(() => {}); }).catch(() => {}));
 }
 </script>
 </body>
