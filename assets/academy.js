@@ -87,7 +87,23 @@
       'ai.coach.gap': 'Strong Fundamentals! Your Win − Deal-In gap ({g}%) is healthy. Focus next on regional EV optimization: shooter liability, wildcard multipliers, and endgame placement.',
       'ai.btn.defense': 'Open Defense Lab',
       'ai.btn.daily': 'Open Daily 5 Lab',
+      'ai.btn.pushfold': 'Open Push-Fold Drill',
+      'ai.btn.blocks': 'Open Five-Block Drill',
       'ai.findings.h': 'Five Proven AI Discoveries That Separate Top 1% Players',
+      'radar.h': '5-Axis Skill Radar & Mastery Rank',
+      'radar.sub': 'Live composite across your Table hands and all 7 Pro Training Labs. Dashed green line = Phoenix Elite target.',
+      'radar.score': 'Mastery Score',
+      'radar.axis.eff': 'Efficiency',
+      'radar.axis.def': 'Defense',
+      'radar.axis.pf': 'Push-Fold EV',
+      'radar.axis.wait': 'Wait & Blocks',
+      'radar.axis.reg': 'Regional',
+      'radar.rank.1': 'Apprentice',
+      'radar.rank.2': 'Parlor Regular',
+      'radar.rank.3': 'Club Shark',
+      'radar.rank.4': 'Phoenix Elite',
+      'radar.rank.5': 'Suphx Tier',
+      'radar.weak': 'Fastest rank-up target: {axis} ({score}/100).',
 
       'pb.lead': 'Universal math wins fundamentals, but elite players adapt their strategy to each regional payout engine. Your active rule set is highlighted first.',
       'pb.active': 'ACTIVE RULE SET',
@@ -175,7 +191,23 @@
       'ai.coach.gap': '基本功扎实！你的胡铳差（{g}%）处于健康区间。下一步重点打磨地方规则特有EV：包赔风险、癞子倍增与赛制终局排位策略。',
       'ai.btn.defense': '进入防守避炮训练',
       'ai.btn.daily': '进入每日五题',
+      'ai.btn.pushfold': '进入攻守抉择训练',
+      'ai.btn.blocks': '进入五搭子先切训练',
       'ai.findings.h': '顶级麻将 AI 证实的五大制胜铁律',
+      'radar.h': '五维实战能力雷达与雀算段位',
+      'radar.sub': '实时汇总你的牌桌实战与全部 7 项高阶训练数据。绿色虚线为凤凰桌精英参考基准。',
+      'radar.score': '综合段位分',
+      'radar.axis.eff': '牌理效率',
+      'radar.axis.def': '防守纪律',
+      'radar.axis.pf': '攻防期望',
+      'radar.axis.wait': '听口搭子',
+      'radar.axis.reg': '多规则实战',
+      'radar.rank.1': '初阶学徒',
+      'radar.rank.2': '牌馆常客',
+      'radar.rank.3': '俱乐部高手',
+      'radar.rank.4': '凤凰桌精英',
+      'radar.rank.5': '十段大师',
+      'radar.weak': '最快升段突破口：{axis}（当前 {score}/100）。',
 
       'pb.lead': '通用概率决定下限，因地制宜决定上限。下方按六大地方打法体系提炼高阶数学策略，并自动高亮你当前选中的规则。',
       'pb.active': '当前规则',
@@ -263,7 +295,23 @@
       'ai.coach.gap': '基本功紮實！你的胡銃差（{g}%）處於健康區間。下一步重點打磨地方規則特有EV：包賠風險、癩子倍增與賽制終局排位策略。',
       'ai.btn.defense': '進入防守避炮訓練',
       'ai.btn.daily': '進入每日五題',
+      'ai.btn.pushfold': '進入攻守抉擇訓練',
+      'ai.btn.blocks': '進入五搭子先切訓練',
       'ai.findings.h': '頂級麻將 AI 證實的五大制勝鐵律',
+      'radar.h': '五維實戰能力雷達與雀算段位',
+      'radar.sub': '實時彙總你的牌桌實戰與全部 7 項高階訓練數據。綠色虛線為鳳凰桌精英參考基準。',
+      'radar.score': '綜合段位分',
+      'radar.axis.eff': '牌理效率',
+      'radar.axis.def': '防守紀律',
+      'radar.axis.pf': '攻防期望',
+      'radar.axis.wait': '聽口搭子',
+      'radar.axis.reg': '多規則實戰',
+      'radar.rank.1': '初階學徒',
+      'radar.rank.2': '牌館常客',
+      'radar.rank.3': '俱樂部高手',
+      'radar.rank.4': '鳳凰桌精英',
+      'radar.rank.5': '十段大師',
+      'radar.weak': '最快升段突破口：{axis}（當前 {score}/100）。',
 
       'pb.lead': '通用概率決定下限，因地制宜決定上限。下方按六大地方打法體系提煉高階數學策略，並自動高亮你當前選中的規則。',
       'pb.active': '當前規則',
@@ -662,6 +710,85 @@
     };
   }
 
+  function calcSkillRadar(session, labs) {
+    const s = session || {};
+    const lb = labs || {};
+    const clamp = (v) => Math.max(10, Math.min(100, Math.round(v)));
+
+    // 1. Tile Efficiency (table opt discards + Discard EV drill + Daily 5)
+    const effTot = (s.effTotal || 0) + (s.drillSolved || 0) + (lb.dailyS || 0);
+    const effHit = (s.effHits || 0) + (s.drillOpt || 0) + (lb.dailyOpt || 0);
+    const eff = effTot > 0 ? clamp((effHit / effTot) * 105) : 32;
+
+    // 2. Defense Discipline (low deal-in rate + Defense lab)
+    const hasHands = (s.hands || 0) > 0;
+    const dealScore = hasHands ? clamp(100 - Math.max(0, ((s.dealIns || 0) / s.hands) * 100 - 8) * 5.2) : null;
+    const defLabScore = (lb.defS || 0) > 0 ? clamp((lb.defC / lb.defS) * 100) : null;
+    const def = (dealScore !== null && defLabScore !== null) ? clamp(dealScore * 0.6 + defLabScore * 0.4)
+      : (dealScore !== null ? dealScore : (defLabScore !== null ? defLabScore : 34));
+
+    // 3. Push-Fold EV (table EV decisions + Push-Fold drill)
+    const pfTot = (s.evDecisions || 0) + (lb.pfS || 0);
+    const pfHit = (s.evSafe || 0) + (lb.pfC || 0);
+    const pf = pfTot > 0 ? clamp((pfHit / pfTot) * 102) : 30;
+
+    // 4. Wait Reading & Five-Block (Flush Waits + Five-Block drill)
+    const wtTot = (lb.flushS || 0) + (lb.blkS || 0);
+    const wtHit = (lb.flushP || 0) + (lb.blkC || 0);
+    const wait = wtTot > 0 ? clamp((wtHit / wtTot) * 102) : 28;
+
+    // 5. Regional Mastery (distinct regions played + Call-or-Pass drill)
+    const regCount = Array.isArray(s.regionsPlayed) ? s.regionsPlayed.length : 0;
+    const regBase = Math.min(60, 18 + regCount * 11);
+    const callPart = (lb.callS || 0) > 0 ? (lb.callC / lb.callS) * 40 : (regCount > 0 ? 18 : 12);
+    const reg = clamp(regBase + callPart);
+
+    const overall = Math.round((eff + def + pf + wait + reg) / 5);
+    const rankIdx = overall >= 88 ? 5 : overall >= 73 ? 4 : overall >= 55 ? 3 : overall >= 35 ? 2 : 1;
+    const axes = [
+      { key: 'eff', score: eff, lab: 'daily' },
+      { key: 'def', score: def, lab: 'defense' },
+      { key: 'pf', score: pf, lab: 'pushfold' },
+      { key: 'wait', score: wait, lab: 'blocks' },
+      { key: 'reg', score: reg, lab: 'call' }
+    ];
+    const weakest = axes.slice().sort((a, b) => a.score - b.score)[0];
+    return { axes, overall, rankIdx, weakest };
+  }
+
+  function buildRadarSVG(axes) {
+    const cx = 160, cy = 128, rMax = 84;
+    const pt = (idx, frac) => {
+      const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
+      return [cx + Math.cos(ang) * rMax * frac, cy + Math.sin(ang) * rMax * frac];
+    };
+    const poly = (fracs) => fracs.map((f, i) => {
+      const p = pt(i, f);
+      return p[0].toFixed(1) + ',' + p[1].toFixed(1);
+    }).join(' ');
+    const rings = [0.25, 0.5, 0.75, 1.0].map((f) =>
+      `<polygon points="${poly([f, f, f, f, f])}" fill="none" stroke="rgba(224,190,104,0.22)" stroke-width="1"/>`
+    ).join('');
+    const spokes = axes.map((_, i) => {
+      const p = pt(i, 1);
+      return `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="rgba(224,190,104,0.18)" stroke-width="1"/>`;
+    }).join('');
+    const elitePoly = `<polygon points="${poly([0.84, 0.82, 0.80, 0.82, 0.78])}" fill="rgba(60,226,173,0.08)" stroke="#3ce2ad" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    const userFracs = axes.map((a) => a.score / 100);
+    const userPoly = `<polygon points="${poly(userFracs)}" fill="rgba(224,190,104,0.28)" stroke="#e0be68" stroke-width="2.2"/>`;
+    const dots = userFracs.map((f, i) => {
+      const p = pt(i, f);
+      return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#fff4cc" stroke="#e0be68" stroke-width="1.5"/>`;
+    }).join('');
+    const labels = axes.map((a, i) => {
+      const p = pt(i, 1.24);
+      const anchor = Math.abs(p[0] - cx) < 10 ? 'middle' : (p[0] > cx ? 'start' : 'end');
+      const lx = p[0] + (anchor === 'start' ? 2 : anchor === 'end' ? -2 : 0);
+      return `<text x="${lx.toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" fill="currentColor" font-size="11.5" font-weight="700">${esc(t('radar.axis.' + a.key))} ${a.score}</text>`;
+    }).join('');
+    return `<svg class="acad-radar-svg" viewBox="0 0 320 256" role="img" aria-label="${esc(t('radar.h'))}">${rings}${spokes}${elitePoly}${userPoly}${dots}${labels}</svg>`;
+  }
+
   // ---------- UI Controller ----------
   let ctx = null;
   let activeTab = 'history';
@@ -881,6 +1008,8 @@
     if (!host) return;
     const l = lang();
     const st = (ctx && ctx.getSessionStats && ctx.getSessionStats()) || { hands: 0, wins: 0, dealIns: 0, effHits: 0, effTotal: 0 };
+    const labs = (window.MahjongLabs && window.MahjongLabs.getLabStats) ? window.MahjongLabs.getLabStats() : {};
+    const radar = calcSkillRadar(st, labs);
     const hasHands = st.hands > 0;
     const winRate = hasHands ? (st.wins / st.hands) * 100 : null;
     const dealRate = hasHands ? (st.dealIns / st.hands) * 100 : null;
@@ -900,8 +1029,31 @@
       return `<div class="acad-finding"><span class="acad-num">${f.num}</span><div><b>${esc(d.h)}</b><p>${esc(d.d)}</p></div></div>`;
     }).join('');
 
+    const ladderHtml = [1, 2, 3, 4, 5].map(idx =>
+      `<span class="acad-rank-step${radar.rankIdx === idx ? ' current' : radar.rankIdx > idx ? ' done' : ''}">${esc(t('radar.rank.' + idx))}</span>`
+    ).join('');
+
     host.innerHTML = `
       <p class="acad-lead">${esc(t('ai.lead'))}</p>
+      <div class="acad-card" style="margin-bottom:14px">
+        <h4>${esc(t('radar.h'))}</h4>
+        <p class="acad-sub">${esc(t('radar.sub'))}</p>
+        <div class="acad-radar-wrap">
+          ${buildRadarSVG(radar.axes)}
+          <div class="acad-radar-meta">
+            <div class="acad-kpi accent">
+              <div class="lbl">${esc(t('radar.score'))}</div>
+              <div class="val">${radar.overall} / 100 · ${esc(t('radar.rank.' + radar.rankIdx))}</div>
+            </div>
+            <div class="acad-rank-ladder">${ladderHtml}</div>
+            <p class="acad-sub" style="margin:8px 0">${esc(t('radar.weak', { axis: t('radar.axis.' + radar.weakest.key), score: radar.weakest.score }))}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn sm" id="acad-go-pf">${esc(t('ai.btn.pushfold'))}</button>
+              <button type="button" class="btn quiet sm" id="acad-go-blk">${esc(t('ai.btn.blocks'))}</button>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="acad-card">
         <h4>${esc(t('ai.live.h'))}</h4>
         <p class="acad-sub">${esc(hasHands ? t('ai.live.hands', { n: st.hands }) : t('ai.live.empty'))}</p>
@@ -933,6 +1085,10 @@
     if (bDaily) bDaily.addEventListener('click', () => { if (ctx && ctx.jumpToLab) ctx.jumpToLab('daily'); });
     const bDef = document.getElementById('acad-go-def');
     if (bDef) bDef.addEventListener('click', () => { if (ctx && ctx.jumpToLab) ctx.jumpToLab('defense'); });
+    const bPf = document.getElementById('acad-go-pf');
+    if (bPf) bPf.addEventListener('click', () => { if (ctx && ctx.jumpToLab) ctx.jumpToLab('pushfold'); });
+    const bBlk = document.getElementById('acad-go-blk');
+    if (bBlk) bBlk.addEventListener('click', () => { if (ctx && ctx.jumpToLab) ctx.jumpToLab('blocks'); });
   }
 
   function renderPlaybooks() {
@@ -1013,6 +1169,7 @@
     PLAYBOOKS,
     calcHypergeom,
     calcPushFoldEV,
+    calcSkillRadar,
     init,
     refresh: renderAll
   };

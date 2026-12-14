@@ -431,6 +431,11 @@
   .house-rules-grid input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); }
   .riichi-stick { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; background: rgba(255,248,230,0.92); color: #8f1d14; font-weight: 800; font-size: 10.5px; border: 1px solid #c43228; }
   .tile.aka-tile::after { content: "赤"; position: absolute; bottom: 2px; right: 2px; background: #c43228; color: #fff8ea; font: 800 9px/1 var(--sans); padding: 1px 3px; border-radius: 3px; pointer-events: none; }
+  .coach-dot { position: absolute; bottom: 2px; left: 2px; font: 800 8px/1 var(--sans); padding: 1px 3px; border-radius: 3px; pointer-events: none; letter-spacing: 0.02em; }
+  .coach-dot.safe { background: rgba(46,184,134,0.92); color: #05261a; }
+  .coach-dot.suji { background: rgba(74,179,224,0.92); color: #051e2b; }
+  .coach-dot.danger { background: rgba(212,68,56,0.95); color: #fff8ea; }
+  .rv-replay-btn { margin-top: 6px; font-size: 12px !important; min-height: 32px !important; padding: 4px 10px !important; }
   .tour-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 8px 0 6px; padding: 10px 13px; border-radius: 11px; background: linear-gradient(135deg, rgba(224,190,104,0.14), rgba(59,194,148,0.1)); border: 1px solid rgba(224,190,104,0.45); }
   .tour-body { flex: 1 1 220px; min-width: 0; font-size: 13px; line-height: 1.42; color: var(--ivory); }
   .tour-body b { color: var(--gold-bright); margin-right: 6px; }
@@ -508,7 +513,13 @@
   .acad-pb-card ul { margin: 0; padding-left: 17px; font-size: 13px; line-height: 1.5; color: var(--ivory-dim); }
   .acad-pb-card li { margin: 5px 0; }
   .acad-pb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  @media (max-width: 780px) { .acad-two-col, .acad-pb-grid { grid-template-columns: 1fr; } .acad-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acad-tl-item { grid-template-columns: 1fr; gap: 4px; } }
+  .acad-radar-wrap { display: grid; grid-template-columns: minmax(220px, 310px) minmax(0, 1fr); gap: 16px; align-items: center; }
+  .acad-radar-svg { width: 100%; max-width: 310px; height: auto; color: var(--ivory); display: block; margin: 0 auto; }
+  .acad-rank-ladder { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .acad-rank-step { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ivory-mute); }
+  .acad-rank-step.done { border-color: rgba(60,226,173,0.45); color: #3ce2ad; }
+  .acad-rank-step.current { background: var(--gold); color: #241b03; border-color: var(--gold); }
+  @media (max-width: 780px) { .acad-two-col, .acad-pb-grid, .acad-radar-wrap { grid-template-columns: 1fr; } .acad-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acad-tl-item { grid-template-columns: 1fr; gap: 4px; } }
   .seat-you-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
   .seat-you-head .meld { display: inline-flex; gap: 2px; align-items: center; }
   .seat-you-head .melds { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -980,6 +991,8 @@
         <button type="button" role="tab" id="lab-tab-flush" aria-selected="false">Flush Waits</button>
         <button type="button" role="tab" id="lab-tab-defense" aria-selected="false">Defense</button>
         <button type="button" role="tab" id="lab-tab-call" aria-selected="false">Call or Pass</button>
+        <button type="button" role="tab" id="lab-tab-pushfold" aria-selected="false">Push-Fold EV</button>
+        <button type="button" role="tab" id="lab-tab-blocks" aria-selected="false">Five-Block</button>
       </div>
       <div id="lab-panel-eff">
         <div class="drill-head">
@@ -1005,6 +1018,8 @@
       <div id="lab-panel-flush" hidden><div id="lab-flush-host"></div></div>
       <div id="lab-panel-defense" hidden><div id="lab-def-host"></div></div>
       <div id="lab-panel-call" hidden><div id="lab-call-host"></div></div>
+      <div id="lab-panel-pushfold" hidden><div id="lab-pf-host"></div></div>
+      <div id="lab-panel-blocks" hidden><div id="lab-blocks-host"></div></div>
     </div>
   </section>
 
@@ -1499,10 +1514,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </details>
 </section>
 
-<script src="assets/mcr-scorer.js?v=e16dcd1a12"></script>
-<script src="assets/regional-engine.js?v=e16dcd1a12"></script>
-<script src="assets/training-labs.js?v=e16dcd1a12"></script>
-<script src="assets/academy.js?v=e16dcd1a12"></script>
+<script src="assets/mcr-scorer.js?v=d0c7076239"></script>
+<script src="assets/regional-engine.js?v=d0c7076239"></script>
+<script src="assets/training-labs.js?v=d0c7076239"></script>
+<script src="assets/academy.js?v=d0c7076239"></script>
 <script>
 window.addEventListener('error', function (e) { var m = document.getElementById('g-msg'); if (m) { m.textContent = 'Script error: ' + e.message + ' (line ' + e.lineno + ')'; m.className = 'game-msg loss'; } });
 (function () {
@@ -2200,7 +2215,27 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.red5": "Red 5s (Aka-Dora)",
     "pattern.akaDora": "Red 5 (Aka-Dora)",
     "pattern.uraDora": "Ura-Dora",
-    "event.fei-swap": "Reclaimed Fei wildcard"
+    "event.fei-swap": "Reclaimed Fei wildcard",
+    "coach.tier.genbutsu": "Genbutsu safe",
+    "coach.tier.safe_honor": "Safe honor",
+    "coach.tier.suji": "Suji",
+    "coach.tier.kabe": "Wall (Kabe)",
+    "coach.tier.one_chance": "One-Chance",
+    "coach.tier.musuji_term": "Non-Suji 1/2/8/9",
+    "coach.tier.musuji_mid": "Non-Suji middle",
+    "coach.tier.flush_pao": "Flush / Pao danger",
+    "coach.tier.dora_adj": "Dora / Wild adjacent",
+    "coach.pf.push": "PUSH",
+    "coach.pf.pivot": "PIVOT",
+    "coach.pf.fold": "FOLD",
+    "coach.ev.line": " · Bayesian: {tier} (~{p}) · {v} ({ev} EV)",
+    "rv.pf.tag": "Push-Fold EV",
+    "rv.pf.h": "Turn {n} · High-risk push with {t}",
+    "rv.pf.body": "Discarding {t} carried ~{p} estimated deal-in risk ({tier}), yielding {ev} net EV vs. folding. Safest Bayesian fold was {s} (~{sp} risk).",
+    "rv.pf.tip": "Suphx / Mortal rule: fold or pivot (Mawashi) with a safe tile when deal-in risk exceeds your hand’s break-even threshold ({be}).",
+    "rv.blocks.note": " (Hand had {b} competing blocks — Five-Block theory trims excess weak blocks early.)",
+    "rv.replay.btn": "Replay this decision",
+    "rv.replay.msg": "Replaying Turn {n} — try an alternative discard!"
   },
   "zh-Hans": {
     "nav.table": "牌桌",
@@ -2891,7 +2926,27 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.red5": "红五（赤宝牌）",
     "pattern.akaDora": "赤宝牌（红五）",
     "pattern.uraDora": "里宝牌",
-    "event.fei-swap": "换回飞牌百搭"
+    "event.fei-swap": "换回飞牌百搭",
+    "coach.tier.genbutsu": "现物绝对安全",
+    "coach.tier.safe_honor": "安全熟字牌",
+    "coach.tier.suji": "筋牌较安全",
+    "coach.tier.kabe": "壁牌绝张保护",
+    "coach.tier.one_chance": "三张壁外侧",
+    "coach.tier.musuji_term": "无筋边幺张",
+    "coach.tier.musuji_mid": "无筋危险中张",
+    "coach.tier.flush_pao": "清一色/包赔高危",
+    "coach.tier.dora_adj": "宝牌/癞子邻张",
+    "coach.pf.push": "建议进攻",
+    "coach.pf.pivot": "建议兜牌",
+    "coach.pf.fold": "建议弃胡防守",
+    "coach.ev.line": " · 贝叶斯：{tier}（约{p}）· {v}（{ev} EV）",
+    "rv.pf.tag": "攻防EV失误",
+    "rv.pf.h": "第 {n} 巡 · 冒险打出 {t}",
+    "rv.pf.body": "打出 {t} 的估算点炮率约 {p}（{tier}），相对防守净期望为 {ev} EV。当时最安全的防守牌是 {s}（约 {sp} 风险）。",
+    "rv.pf.tip": "Suphx / Mortal 铁律：当放铳风险高于手牌盈亏平衡点（{be}）时，应果断弃胡或用安全牌兜牌迂回。",
+    "rv.blocks.note": "（当时手牌堆积了 {b} 个搭子——五搭子理论要求尽早切掉最弱的多余搭子。）",
+    "rv.replay.btn": "重演此步决策",
+    "rv.replay.msg": "已回到第 {n} 巡——试试更好的舍牌方案！"
   },
   "zh-Hant": {
     "nav.table": "牌桌",
@@ -3582,7 +3637,27 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.red5": "紅五（赤寶牌）",
     "pattern.akaDora": "赤寶牌（紅五）",
     "pattern.uraDora": "裡寶牌",
-    "event.fei-swap": "換回飛牌百搭"
+    "event.fei-swap": "換回飛牌百搭",
+    "coach.tier.genbutsu": "現物絕對安全",
+    "coach.tier.safe_honor": "安全熟字牌",
+    "coach.tier.suji": "筋牌較安全",
+    "coach.tier.kabe": "壁牌絕張保護",
+    "coach.tier.one_chance": "三張壁外側",
+    "coach.tier.musuji_term": "無筋邊么張",
+    "coach.tier.musuji_mid": "無筋危險中張",
+    "coach.tier.flush_pao": "清一色/包賠高危",
+    "coach.tier.dora_adj": "寶牌/癩子鄰張",
+    "coach.pf.push": "建議進攻",
+    "coach.pf.pivot": "建議兜牌",
+    "coach.pf.fold": "建議棄胡防守",
+    "coach.ev.line": " · 貝葉斯：{tier}（約{p}）· {v}（{ev} EV）",
+    "rv.pf.tag": "攻防EV失誤",
+    "rv.pf.h": "第 {n} 巡 · 冒險打出 {t}",
+    "rv.pf.body": "打出 {t} 的估算點炮率約 {p}（{tier}），相對防守淨期望為 {ev} EV。當時最安全的防守牌是 {s}（約 {sp} 風險）。",
+    "rv.pf.tip": "Suphx / Mortal 鐵律：當放銃風險高於手牌盈虧平衡點（{be}）時，應果斷棄胡或用安全牌兜牌迂迴。",
+    "rv.blocks.note": "（當時手牌堆積了 {b} 個搭子——五搭子理論要求盡早切掉最弱的多餘搭子。）",
+    "rv.replay.btn": "重演此步決策",
+    "rv.replay.msg": "已回到第 {n} 巡——試試更好的捨牌方案！"
   }
 };
   let lang = 'en';
@@ -4891,7 +4966,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   const SEAT_KEYS = ['you', 'right', 'top', 'left'];       // play order: you, then the seat to your right, then across, then left
   const CAPS = Object.fromEntries(ALL_VARIANTS.map((id) => [id, RegionalMahjong.PROFILES[id].cap ?? 88]));
   const MULT = [1, 2, 4, 8, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384];
-  const emptyStats = () => ({ wins: 0, selfDraws: 0, dealIns: 0, optDiscards: 0, totalDiscards: 0 });
+  const emptyStats = () => ({ wins: 0, selfDraws: 0, dealIns: 0, optDiscards: 0, totalDiscards: 0, evSafe: 0, evDecisions: 0, regionsPlayed: [] });
   const T = { players: [], wall: [], turn: 0, dealer: 0, round: 0, dealerMoves: 0, river: [[], [], [], []], running: false, bank: [1000, 1000, 1000, 1000], start: 1000, hands: 0, log: [], auto: false, lastDiscard: null, lastFrom: -1, stats: emptyStats(), seed: '', lastSeed: '' };
   let pendingHuman = null, tableRun = 0, handStartBank0 = 1000, animateDealNext = false;
   let undoStack = [], swap3Sel = [], houseRulesMap = {}, customNextSeed = null;
@@ -5036,6 +5111,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       const wilds = activeWildList();
       let coachBest = -1;
       const tenpaiBadges = new Map();
+      const coachDangerBadges = new Map();
       if (coachOn && T.running && regionalTable?.phase === 'discard' && regionalTable.turn === 0 && (!p.won || activeProfile().bloodRiver)) {
         const legal = regionalTable.legalDiscards(0);
         const ranked = RegionalMahjong.rankDiscards(variant, handCounts(p), visibleSeen(0), p.melds.length, p.missing, legal, regionalTable.wildcard, activeHouseRules());
@@ -5043,15 +5119,32 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
           coachBest = ranked[0].tile;
           for (const r of ranked) if (r.shanten === 0 && r.outs > 0) tenpaiBadges.set(r.tile, r.outs);
         }
+        const uniqueLegal = Array.from(new Set(legal));
+        for (const tid of uniqueLegal) {
+          const pf = RegionalMahjong.evaluatePushFold(regionalTable, 0, tid);
+          if (pf.danger.threats > 0 || regionalTable.discards >= 16) {
+            if (pf.danger.tier === 'genbutsu' || pf.danger.tier === 'safe_honor') coachDangerBadges.set(tid, { cls: 'safe', txt: lang === 'en' ? 'SAFE' : '安' });
+            else if (pf.danger.tier === 'suji' || pf.danger.tier === 'kabe') coachDangerBadges.set(tid, { cls: 'suji', txt: lang === 'en' ? 'SUJI' : '筋' });
+            else if (pf.danger.tier === 'flush_pao' || pf.danger.tier === 'dora_adj' || pf.verdict === 'fold') coachDangerBadges.set(tid, { cls: 'danger', txt: pf.danger.tier === 'flush_pao' ? (lang === 'en' ? 'PAO' : '包') : (lang === 'en' ? 'RISK' : '危') });
+          }
+        }
       }
       const doDealAnim = animateDealNext;
       animateDealNext = false;
       const attachBadge = (elTile, tid) => {
-        if (!tenpaiBadges.has(tid)) return;
-        const b = document.createElement('span');
-        b.className = 'tenpai-pill';
-        b.textContent = (lang === 'en' ? 'R·' : '听·') + tenpaiBadges.get(tid);
-        elTile.appendChild(b);
+        if (tenpaiBadges.has(tid)) {
+          const b = document.createElement('span');
+          b.className = 'tenpai-pill';
+          b.textContent = (lang === 'en' ? 'R·' : '听·') + tenpaiBadges.get(tid);
+          elTile.appendChild(b);
+        }
+        if (coachDangerBadges.has(tid)) {
+          const db = coachDangerBadges.get(tid);
+          const d = document.createElement('span');
+          d.className = 'coach-dot ' + db.cls;
+          d.textContent = db.txt;
+          elTile.appendChild(d);
+        }
       };
       const akaOwned = (variant === 'jp' && regionalTable && regionalTable.redFives) ? { 4: regionalTable.redFives[4] === 0, 13: regionalTable.redFives[13] === 0, 22: regionalTable.redFives[22] === 0 } : {};
       const akaMarked = {};
@@ -5163,7 +5256,17 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       const afterSeen = seen.slice(); afterSeen[id] = (afterSeen[id] || 0) + 1;
       const a = acceptanceV(c, afterSeen, open, p.missing);
       const s = a.base;
-      $('o-hover').textContent = t('tb.if', { t: tileName(id), s: s < 0 ? t('game.shanten.win') : s === 0 ? t('game.shanten.ready') : t('game.shanten.n', { n: s }), k: a.outs, d: dangerText });
+      let evAddon = '';
+      if (regionalTable && (coachOn || regionalTable.discards >= 12)) {
+        const pf = RegionalMahjong.evaluatePushFold(regionalTable, 0, id);
+        evAddon = t('coach.ev.line', {
+          tier: t('coach.tier.' + pf.danger.tier),
+          p: fmtPct(pf.dealProb, 0),
+          v: t('coach.pf.' + pf.verdict),
+          ev: (pf.edge >= 0 ? '+' : '') + pf.edge
+        });
+      }
+      $('o-hover').textContent = t('tb.if', { t: tileName(id), s: s < 0 ? t('game.shanten.win') : s === 0 ? t('game.shanten.ready') : t('game.shanten.n', { n: s }), k: a.outs, d: dangerText }) + evAddon;
       if (strip && a.countsByTile.length) {
         const lab = document.createElement('span'); lab.className = 'cnt'; lab.textContent = t('tb.improving') + ':'; strip.appendChild(lab);
         for (const item of a.countsByTile.slice(0, 10)) { strip.appendChild(tileEl(item.tile)); const cnt = document.createElement('span'); cnt.className = 'cnt'; cnt.textContent = '×' + item.left; strip.appendChild(cnt); }
@@ -5523,6 +5626,11 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         const disc = HIST.decisions.filter((x) => x.kind === 'discard');
         T.stats.optDiscards += disc.filter((x) => x.sA === x.sB && x.kA >= x.kB).length;
         T.stats.totalDiscards += disc.length;
+        const pfDisc = disc.filter((x) => x.pf && (x.pf.danger.threats > 0 || x.pf.dealProb >= 0.08));
+        T.stats.evDecisions = (T.stats.evDecisions || 0) + pfDisc.length;
+        T.stats.evSafe = (T.stats.evSafe || 0) + pfDisc.filter((x) => !(x.pf.verdict === 'fold' && x.pf.edge <= -30)).length;
+        if (!Array.isArray(T.stats.regionsPlayed)) T.stats.regionsPlayed = [];
+        if (T.stats.regionsPlayed.indexOf(variant) < 0) T.stats.regionsPlayed.push(variant);
       }
       if (variant === 'sc') {
         const first = wins[0], same = first && wins.filter((e) => !e.selfDraw && e.from === first.from && e.tile === first.tile);
@@ -5631,9 +5739,19 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       return { s: a.base, k: a.outs, w: wouts };
     };
     const A = evalDiscard(tile), B = { s: best.shanten, k: best.outs };
-    let safe = null;
-    for (const id of prof.tileKinds) { if (!cAll[id] || !legal.includes(id) || id === tile || dangerOf(id)) continue; const e = evalDiscard(id); if (!safe || e.s < safe.s || (e.s === safe.s && e.k > safe.k)) safe = { tile: id, ...e }; }
-    HIST.decisions.push({ kind: 'discard', turn: dashTurn, tile, sA: A.s, kA: A.k, best: best.tile, sB: B.s, kB: B.k, danger: dangerOf(tile), safe, visible: seen[tile], U });
+    let safe = null, safest = null;
+    for (const id of prof.tileKinds) {
+      if (!cAll[id] || !legal.includes(id)) continue;
+      const dInfo = RegionalMahjong.estimateDiscardDanger(regionalTable, 0, id);
+      if (!safest || dInfo.estDealProb < safest.prob) safest = { tile: id, prob: dInfo.estDealProb, tier: dInfo.tier };
+      if (id === tile || dangerOf(id)) continue;
+      const e = evalDiscard(id);
+      if (!safe || e.s < safe.s || (e.s === safe.s && e.k > safe.k)) safe = { tile: id, ...e };
+    }
+    const pf = RegionalMahjong.evaluatePushFold(regionalTable, 0, tile);
+    const blocks = RegionalMahjong.countHandBlocks(cAll, open).total;
+    const snap = regionalTable.toJSON();
+    HIST.decisions.push({ kind: 'discard', turn: dashTurn, tile, sA: A.s, kA: A.k, best: best.tile, sB: B.s, kB: B.k, danger: dangerOf(tile), safe, safest, pf, blocks, snap, visible: seen[tile], U });
     if (A.s < HIST.bestShanten) HIST.bestShanten = A.s;
     if (A.s === 0) { if (HIST.readyAt === null) HIST.readyAt = dashTurn; HIST.readyTurns++; HIST.lastWaitOuts = A.w; HIST.lastU = U; }
   }
@@ -5649,25 +5767,57 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   }
   function tilesHTML(ids) { return `<span class="tiles">${ids.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('')}</span>`; }
   const shantenText = (sv) => sv < 0 ? t('game.shanten.win') : sv === 0 ? t('game.shanten.ready') : (lang === 'en' && sv === 1 ? '1 tile away from ready' : t('game.shanten.n', { n: sv }));
+  function replayDecisionFromReview(decIdx) {
+    const d = HIST.decisions[decIdx];
+    if (!d || !d.snap) return;
+    tableRun++;
+    T.auto = false;
+    $('tb-auto').setAttribute('aria-pressed', 'false'); $('tb-auto').classList.add('quiet');
+    regionalTable = RegionalMahjong.Table.fromJSON(d.snap);
+    syncRegional();
+    T.running = true;
+    hideBanner();
+    $('review').hidden = true;
+    $('tb-deal').disabled = true;
+    setTbMsg(() => t('rv.replay.msg', { n: d.turn }));
+    $('table-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    playHand(true);
+  }
   function renderReview(winner, myDelta, dealInTile, dealInFrom) {
     lastReview = [winner, myDelta, dealInTile, dealInFrom];
     const box = $('review'); const items = [];
-    const add = (tag, cls, head, body, tip, turnRef = null) => { const sw = turnRef !== null ? oddsSwingHTML(turnRef) : ''; items.push(`<div class="rv-item"><h4><span class="tag ${cls}">${tag}</span>${head}</h4><p>${body}</p>${sw}<p class="rv-tip">${tip}</p></div>`); };
+    const add = (tag, cls, head, body, tip, turnRef = null, decIdx = -1) => {
+      const sw = turnRef !== null ? oddsSwingHTML(turnRef) : '';
+      const rBtn = decIdx >= 0 && HIST.decisions[decIdx] && HIST.decisions[decIdx].snap ? `<button type="button" class="btn quiet sm rv-replay-btn" data-replay-dec="${decIdx}">${t('rv.replay.btn')}</button>` : '';
+      items.push(`<div class="rv-item"><h4><span class="tag ${cls}">${tag}</span>${head}</h4><p>${body}</p>${sw}<p class="rv-tip">${tip}</p>${rBtn}</div>`);
+    };
     for (const m of HIST.missedWins) add(t('tb.win'), 'cost', t('rv.missedwin.h', { n: m.turn }), t('rv.missedwin', { f: m.fan, a: money(m.amount) }), t('rv.missedwin.tip', { x: fmtPct(0.4, 0) }), m.turn);
     if (dealInTile !== null && dealInTile !== undefined) {
-      const d = HIST.decisions.filter((x) => x.kind === 'discard' && x.tile === dealInTile).pop();
+      let dIdx = -1;
+      for (let k = HIST.decisions.length - 1; k >= 0; k--) if (HIST.decisions[k].kind === 'discard' && HIST.decisions[k].tile === dealInTile) { dIdx = k; break; }
+      const d = dIdx >= 0 ? HIST.decisions[dIdx] : null;
       const alt = d && d.safe ? t('rv.dealin.alt', { t2: tileName(d.safe.tile), s: shantenText(d.safe.s), k: d.safe.k }) : t('rv.dealin.noalt');
       const loss = Math.max(0, -myDelta);
       add(money(loss), 'cost', t('rv.dealin.h', { n: d ? d.turn : dashTurn, t: tileName(dealInTile) }) + tilesHTML([dealInTile]),
-        t('rv.dealin', { p: seatName(winner), c: money(loss), v: d ? d.visible : 0, alt }), t('rv.dealin.tip', { c: money(loss) }), d ? d.turn : dashTurn);
+        t('rv.dealin', { p: seatName(winner), c: money(loss), v: d ? d.visible : 0, alt }), t('rv.dealin.tip', { c: money(loss) }), d ? d.turn : dashTurn, dIdx);
+    }
+    // Mortal-style Push-Fold EV mistake flags
+    const pfMisses = HIST.decisions.map((d, idx) => ({ d, idx }))
+      .filter((x) => x.d.kind === 'discard' && x.d.pf && x.d.pf.verdict === 'fold' && x.d.pf.edge <= -30 && x.d.safest && x.d.safest.tile !== x.d.tile && x.d.tile !== dealInTile)
+      .sort((a, b) => a.d.pf.edge - b.d.pf.edge).slice(0, 2);
+    for (const { d, idx } of pfMisses) {
+      add(t('rv.pf.tag'), 'cost', t('rv.pf.h', { n: d.turn, t: tileName(d.tile) }) + tilesHTML([d.tile]),
+        t('rv.pf.body', { t: tileName(d.tile), p: fmtPct(d.pf.dealProb, 0), tier: t('coach.tier.' + d.pf.danger.tier), ev: d.pf.edge, s: tileName(d.safest.tile), sp: fmtPct(d.safest.prob, 0) }),
+        t('rv.pf.tip', { be: fmtPct(d.pf.breakEven, 0) }), d.turn, idx);
     }
     for (const c of HIST.decisions.filter((x) => x.kind === 'claim' && x.gain)) add(t('rv.' + c.claim), 'eff', t('rv.claim.h', { n: c.turn }) + tilesHTML([c.tile]), t('rv.claim', { kind: t('rv.' + c.claim), t: tileName(c.tile), s1: shantenText(c.s1), s2: shantenText(c.s2) }), t('rv.claim.tip'), c.turn);
-    const slow = HIST.decisions.filter((x) => x.kind === 'discard' && (x.sA > x.sB || (x.sA === x.sB && x.kB - x.kA >= 4))).sort((a, b) => (b.sA - b.sB) * 100 + (b.kB - b.kA) - ((a.sA - a.sB) * 100 + (a.kB - a.kA))).slice(0, 3);
-    for (const d of slow) {
-      const body = d.sA > d.sB
+    const slow = HIST.decisions.map((d, idx) => ({ d, idx })).filter((x) => x.d.kind === 'discard' && (x.d.sA > x.d.sB || (x.d.sA === x.d.sB && x.d.kB - x.d.kA >= 4))).sort((a, b) => (b.d.sA - b.d.sB) * 100 + (b.d.kB - b.d.kA) - ((a.d.sA - a.d.sB) * 100 + (a.d.kB - a.d.kA))).slice(0, 3);
+    for (const { d, idx } of slow) {
+      const blkNote = d.blocks >= 6 ? t('rv.blocks.note', { b: d.blocks }) : '';
+      const body = (d.sA > d.sB
         ? t('rv.slow.s', { t: tileName(d.tile), s1: shantenText(d.sA), t2: tileName(d.best), s2: shantenText(d.sB), k2: d.kB, u: d.U, p2: fmtPct(d.kB / Math.max(1, d.U), 0) })
-        : t('rv.slow', { t: tileName(d.tile), s1: shantenText(d.sA), k1: d.kA, t2: tileName(d.best), s2: shantenText(d.sB), k2: d.kB, u: d.U, p1: fmtPct(d.kA / Math.max(1, d.U), 0), p2: fmtPct(d.kB / Math.max(1, d.U), 0) });
-      add(t('rv.tag.slow'), 'eff', t('rv.slow.h', { n: d.turn }) + tilesHTML([d.tile]), body, t('rv.slow.tip'), d.turn);
+        : t('rv.slow', { t: tileName(d.tile), s1: shantenText(d.sA), k1: d.kA, t2: tileName(d.best), s2: shantenText(d.sB), k2: d.kB, u: d.U, p1: fmtPct(d.kA / Math.max(1, d.U), 0), p2: fmtPct(d.kB / Math.max(1, d.U), 0) })) + blkNote;
+      add(t('rv.tag.slow'), 'eff', t('rv.slow.h', { n: d.turn }) + tilesHTML([d.tile]), body, t('rv.slow.tip'), d.turn, idx);
     }
     if (HIST.readyTurns >= 3 && HIST.lastWaitOuts <= 4 && winner !== 0) {
       const n = HIST.readyTurns, U = HIST.lastU, k = HIST.lastWaitOuts;
@@ -5675,6 +5825,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     }
     $('rv-sub').textContent = winner === 0 ? t('rv.sub.win') : winner < 0 ? t('rv.sub.draw') : t('rv.sub.lose');
     $('rv-items').innerHTML = items.length ? items.join('') : `<p class="rv-tip" style="color:var(--ivory-dim)">${t('rv.none')}</p>`;
+    $('rv-items').querySelectorAll('[data-replay-dec]').forEach((btn) => {
+      btn.addEventListener('click', () => replayDecisionFromReview(Number(btn.getAttribute('data-replay-dec'))));
+    });
     const disc = HIST.decisions.filter((x) => x.kind === 'discard');
     const bestCount = disc.filter((x) => x.sA === x.sB && x.kA >= x.kB).length, dangerCount = disc.filter((x) => x.danger > 0).length;
     const gradeEl = $('rv-grade');
@@ -6403,7 +6556,12 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         wins: T.stats.wins,
         dealIns: T.stats.dealIns,
         effHits: T.stats.optDiscards,
-        effTotal: T.stats.totalDiscards
+        effTotal: T.stats.totalDiscards,
+        evSafe: T.stats.evSafe || 0,
+        evDecisions: T.stats.evDecisions || 0,
+        regionsPlayed: Array.isArray(T.stats.regionsPlayed) ? T.stats.regionsPlayed : [],
+        drillSolved: drillStats.solved || 0,
+        drillOpt: drillStats.optimal || 0
       }),
       setVariantAndJump: (v, sectionId) => {
         if (v && RegionalMahjong.PROFILES[v] && v !== variant && !T.running) setVariant(v);
@@ -6424,7 +6582,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   else if (restored === 'idle') { setTbMsg(() => t('tb.resumed')); }
 })();
 </script>
-<script src="assets/focus-skins.js?v=e16dcd1a12"></script>
+<script src="assets/focus-skins.js?v=d0c7076239"></script>
 <script>
 // Native builds already bundle all assets. Browser installs use the same offline shell.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {

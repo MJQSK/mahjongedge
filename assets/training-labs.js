@@ -11,6 +11,29 @@
       'tab.flush': 'Flush Waits',
       'tab.defense': 'Defense',
       'tab.call': 'Call or Pass',
+      'tab.pushfold': 'Push-Fold EV',
+      'tab.blocks': 'Five-Block',
+      'pf.sub': 'Opponent is threatening! Weigh your hand value, wait speed, and Bayesian tile risk — decide whether to Push, Pivot (Mawashi), or Fold (Betaori).',
+      'pf.next': 'New Push-Fold spot',
+      'pf.btn.push': 'PUSH (Attack)',
+      'pf.btn.pivot': 'PIVOT (Mawashi)',
+      'pf.btn.fold': 'FOLD (Betaori)',
+      'pf.card.hand': 'Your hand',
+      'pf.card.threat': 'Opponent threat',
+      'pf.card.tile': 'Tile to discard',
+      'pf.card.stage': 'Stage',
+      'pf.good': 'Exact EV call! {v} wins — Push EV {pev} vs. Fold EV {fev} (tile risk {r}% vs. break-even {be}%).',
+      'pf.bad': 'EV favors {v}. Pushing has {pev} EV vs. Folding {fev} EV (tile risk {r}% vs. break-even {be}%).',
+      'pf.solved': 'Solved',
+      'pf.acc': 'EV Accuracy',
+      'blk.sub': 'Early-game Five-Block & Sakigiri drill: trim a bloated 6-block hand to 5 clean blocks (or shed an isolated risky middle tile early) to maximize Tenpai speed.',
+      'blk.next': 'New Five-Block hand',
+      'blk.info': 'Current structure: {b} blocks ({comp} complete, {pairs} pairs, {taatsu} proto-melds). Tap the best cut:',
+      'blk.good': 'Sharp cut! Discarding {t} streamlines your hand to {b2} blocks with {k} live outs ({s}).',
+      'blk.close': 'Playable ({t}, {pk} outs), though {best} ({k} outs, {b2} blocks) keeps cleaner 5-block shape.',
+      'blk.bad': 'Slows your hand: {t} leaves {pk} outs. Cutting {best} trims cleanly to {b2} blocks with {k} outs ({s}).',
+      'blk.solved': 'Solved',
+      'blk.acc': 'Accuracy',
       'daily.sub': 'Same 5 hands worldwide every day (100% offline). Pick the highest-efficiency discard on each hand.',
       'daily.hand': 'Hand {i} of 5',
       'daily.streak': 'Daily streak',
@@ -78,6 +101,29 @@
       'tab.flush': '清一色速算',
       'tab.defense': '防守避炮',
       'tab.call': '吃碰决策',
+      'tab.pushfold': '攻守抉择',
+      'tab.blocks': '五搭子先切',
+      'pf.sub': '对手已构成高危威胁！综合己方番值、听口速度与贝叶斯放铳率，决定「强攻」「兜牌」还是「弃胡」。',
+      'pf.next': '换一题攻防',
+      'pf.btn.push': '果断强攻 (Push)',
+      'pf.btn.pivot': '安全兜牌 (Pivot)',
+      'pf.btn.fold': '坚决弃胡 (Fold)',
+      'pf.card.hand': '己方牌力',
+      'pf.card.threat': '对手威胁',
+      'pf.card.tile': '待切危险牌',
+      'pf.card.stage': '巡目阶段',
+      'pf.good': '期望精准！正解为「{v}」—— 进攻 EV {pev} vs 弃胡 EV {fev}（点炮率 {r}% vs 平衡点 {be}%）。',
+      'pf.bad': '数学上更优选择为「{v}」。强攻 EV {pev} vs 弃胡 EV {fev}（点炮率 {r}% vs 平衡点 {be}%）。',
+      'pf.solved': '已完成',
+      'pf.acc': 'EV 命中率',
+      'blk.sub': '早巡五搭子与先切训练：识别臃肿的 6 搭手牌或孤立危险中张，果断切牌收敛到最优 5 搭子结构。',
+      'blk.next': '换一题五搭子',
+      'blk.info': '当前结构：{b} 个搭子（{comp} 组已成副、{pairs} 对、{taatsu} 组半搭）。点选最佳舍牌：',
+      'blk.good': '拆搭漂亮！切 {t} 收敛至 {b2} 搭子，保持 {k} 张有效进张（{s}）。',
+      'blk.close': '尚可（{t}，{pk} 进张），但切 {best}（{k} 进张，{b2} 搭子）牌型更清爽。',
+      'blk.bad': '略慢：切 {t} 仅剩 {pk} 张进张。切 {best} 可清爽收敛至 {b2} 搭子，保留 {k} 张进张（{s}）。',
+      'blk.solved': '已完成',
+      'blk.acc': '正确率',
       'daily.sub': '全球每日同步五道经典手牌（完全离线）。为每手牌选出牌效最高的舍牌。',
       'daily.hand': '第 {i} / 5 题',
       'daily.streak': '连续打卡',
@@ -145,6 +191,29 @@
       'tab.flush': '清一色速算',
       'tab.defense': '防守避炮',
       'tab.call': '吃碰決策',
+      'tab.pushfold': '攻守抉擇',
+      'tab.blocks': '五搭子先切',
+      'pf.sub': '對手已構成高危威脅！綜合己方番值、聽口速度與貝葉斯放銃率，決定「強攻」「兜牌」還是「棄胡」。',
+      'pf.next': '換一題攻防',
+      'pf.btn.push': '果斷強攻 (Push)',
+      'pf.btn.pivot': '安全兜牌 (Pivot)',
+      'pf.btn.fold': '堅決棄胡 (Fold)',
+      'pf.card.hand': '己方牌力',
+      'pf.card.threat': '對手威脅',
+      'pf.card.tile': '待切危險牌',
+      'pf.card.stage': '巡目階段',
+      'pf.good': '期望精準！正解為「{v}」—— 進攻 EV {pev} vs 棄胡 EV {fev}（點炮率 {r}% vs 平衡點 {be}%）。',
+      'pf.bad': '數學上更優選擇為「{v}」。強攻 EV {pev} vs 棄胡 EV {fev}（點炮率 {r}% vs 平衡點 {be}%）。',
+      'pf.solved': '已完成',
+      'pf.acc': 'EV 命中率',
+      'blk.sub': '早巡五搭子與先切訓練：識別臃腫的 6 搭手牌或孤立危險中張，果斷切牌收斂到最優 5 搭子結構。',
+      'blk.next': '換一題五搭子',
+      'blk.info': '當前結構：{b} 個搭子（{comp} 組已成副、{pairs} 對、{taatsu} 組半搭）。點選最佳捨牌：',
+      'blk.good': '拆搭漂亮！切 {t} 收斂至 {b2} 搭子，保持 {k} 張有效進張（{s}）。',
+      'blk.close': '尚可（{t}，{pk} 進張），但切 {best}（{k} 進張，{b2} 搭子）牌型更清爽。',
+      'blk.bad': '略慢：切 {t} 僅剩 {pk} 張進張。切 {best} 可清爽收斂至 {b2} 搭子，保留 {k} 張進張（{s}）。',
+      'blk.solved': '已完成',
+      'blk.acc': '正確率',
       'daily.sub': '全球每日同步五道經典手牌（完全離線）。為每手牌選出牌效最高的捨牌。',
       'daily.hand': '第 {i} / 5 題',
       'daily.streak': '連續打卡',
@@ -672,7 +741,11 @@
         if (item.tile === sc.ranked[0].tile) e.classList.add('best');
         if (item.tile === defState.picked) e.classList.add('picked');
       } else {
-        ctx.wirePlayableTile(e, () => { defState.picked = item.tile; renderDefense(); });
+        ctx.wirePlayableTile(e, () => {
+          defState.picked = item.tile;
+          recordProStat('def', item.risk <= sc.ranked[0].risk + 0.4);
+          renderDefense();
+        });
       }
       candHost.appendChild(e);
     });
@@ -757,11 +830,225 @@
       b.className = 'btn sm' + (a.action === 'pass' ? ' quiet' : '');
       b.textContent = labelOf(a.action, a.choice);
       b.disabled = !!callState.answered;
-      b.addEventListener('click', () => { callState.answered = a; renderCall(); });
+      b.addEventListener('click', () => {
+        callState.answered = a;
+        recordProStat('call', a.action === callState.evalRes.best.action);
+        renderCall();
+      });
       btnHost.appendChild(b);
     });
     const nxt = document.getElementById('call-next-btn');
     if (nxt) nxt.addEventListener('click', generateCallSpot);
+  }
+
+  // ---------- Persisted Pro-Lab Stats (feeds Academy 5-Axis Skill Radar) ----------
+  const PRO_STATS_KEY = 'mahjong-pro-labs-v1';
+  let proStats = { defS: 0, defC: 0, callS: 0, callC: 0, pfS: 0, pfC: 0, blkS: 0, blkC: 0 };
+  try {
+    const raw = JSON.parse(localStorage.getItem(PRO_STATS_KEY) || 'null');
+    if (raw && typeof raw === 'object') proStats = Object.assign(proStats, raw);
+  } catch (_) {}
+  function recordProStat(kind, ok) {
+    if (kind === 'def') { proStats.defS++; if (ok) proStats.defC++; }
+    else if (kind === 'call') { proStats.callS++; if (ok) proStats.callC++; }
+    else if (kind === 'pf') { proStats.pfS++; if (ok) proStats.pfC++; }
+    else if (kind === 'blk') { proStats.blkS++; if (ok) proStats.blkC++; }
+    try { localStorage.setItem(PRO_STATS_KEY, JSON.stringify(proStats)); } catch (_) {}
+    if (window.MahjongAcademy && window.MahjongAcademy.refresh) window.MahjongAcademy.refresh();
+  }
+
+  // ---------- 4B. Push-Fold EV Decision Drill ----------
+  let pfSpot = null;
+  const PF_PRESETS = [
+    { val: 800, state: 'good_tenpai', threat: 400, tile: 'suji_28', stage: 'mid', visualTile: 1 },
+    { val: 150, state: 'slow_2s', threat: 1200, tile: 'musuji_456', stage: 'late', visualTile: 13 },
+    { val: 400, state: 'good_tenpai', threat: 400, tile: 'genbutsu', stage: 'mid', visualTile: 27 },
+    { val: 250, state: 'bad_tenpai', threat: 800, tile: 'dora_adj', stage: 'late', visualTile: 22 },
+    { val: 600, state: 'good_1s', threat: 400, tile: 'suji_19', stage: 'early', visualTile: 0 },
+    { val: 150, state: 'good_1s', threat: 800, tile: 'musuji_456', stage: 'late', visualTile: 4 },
+    { val: 1200, state: 'good_tenpai', threat: 800, tile: 'musuji_37', stage: 'mid', visualTile: 11 },
+    { val: 250, state: 'slow_2s', threat: 400, tile: 'musuji_37', stage: 'mid', visualTile: 20 },
+    { val: 400, state: 'bad_tenpai', threat: 400, tile: 'one_chance', stage: 'mid', visualTile: 7 },
+    { val: 800, state: 'good_tenpai', threat: 1200, tile: 'suji_456', stage: 'mid', visualTile: 14 }
+  ];
+
+  function generatePfSpot() {
+    const idx = Math.floor(Math.random() * PF_PRESETS.length);
+    const base = PF_PRESETS[idx];
+    const calc = window.MahjongAcademy && window.MahjongAcademy.calcPushFoldEV
+      ? window.MahjongAcademy.calcPushFoldEV(base)
+      : { pushEV: 0, foldEV: 0, edge: 0, dealProb: 0.1, breakEven: 0.1, verdict: 'pivot' };
+    pfSpot = { spec: base, calc, picked: null };
+    renderPushFold();
+  }
+
+  function renderPushFold() {
+    const host = document.getElementById('lab-pf-host');
+    if (!host || !ctx) return;
+    if (!pfSpot) { generatePfSpot(); return; }
+    const l = ctx.getLang();
+    const AI = window.MahjongAcademy ? (window.MahjongAcademy.I18N[l] || window.MahjongAcademy.I18N.en) : {};
+    const dt = window.MahjongAcademy ? window.MahjongAcademy.DANGER_TIERS.find((x) => x.id === pfSpot.spec.tile) : null;
+    const dtName = dt ? (dt[l] || dt.en)[1] : pfSpot.spec.tile;
+    const stName = AI['ev.state.' + pfSpot.spec.state] || pfSpot.spec.state;
+    const thKey = pfSpot.spec.threat >= 1200 ? 'shooter' : pfSpot.spec.threat >= 800 ? 'big' : pfSpot.spec.threat >= 400 ? 'med' : 'small';
+    const thName = AI['ev.threat.' + thKey] || String(pfSpot.spec.threat);
+    const sgName = AI['ev.stage.' + pfSpot.spec.stage] || pfSpot.spec.stage;
+    const accPct = proStats.pfS ? Math.round((proStats.pfC / proStats.pfS) * 100) + '%' : '—';
+
+    let fbHTML = '';
+    if (pfSpot.picked) {
+      const ok = pfSpot.picked === pfSpot.calc.verdict;
+      const vLabel = lt('pf.btn.' + pfSpot.calc.verdict);
+      const vars = {
+        v: vLabel,
+        pev: (pfSpot.calc.pushEV >= 0 ? '+' : '') + pfSpot.calc.pushEV,
+        fev: (pfSpot.calc.foldEV >= 0 ? '+' : '') + pfSpot.calc.foldEV,
+        r: (pfSpot.calc.dealProb * 100).toFixed(1),
+        be: (pfSpot.calc.breakEven * 100).toFixed(1)
+      };
+      fbHTML = '<p class="game-msg ' + (ok ? 'win' : 'loss') + '" style="margin-top:10px">' + lt(ok ? 'pf.good' : 'pf.bad', vars) + '</p>';
+    }
+
+    host.innerHTML =
+      '<div class="drill-head"><p class="hand-help" style="margin:0">' + lt('pf.sub') + '</p>' +
+      '<div class="drill-stats"><span>' + lt('pf.solved') + ': <b>' + proStats.pfS + '</b></span><span>' + lt('pf.acc') + ': <b>' + accPct + '</b></span>' +
+      '<button type="button" class="btn sm" id="pf-next-btn">' + lt('pf.next') + '</button></div></div>' +
+      '<div class="lab-def-grid" style="margin-top:10px">' +
+      '<div class="lab-def-box"><b>' + lt('pf.card.hand') + '</b><p style="margin:4px 0 0;font-size:13.5px;color:var(--ivory)">+' + pfSpot.spec.val + ' · ' + stName + '</p></div>' +
+      '<div class="lab-def-box"><b>' + lt('pf.card.threat') + '</b><p style="margin:4px 0 0;font-size:13.5px;color:#f07b6e">' + thName + ' · ' + sgName + '</p></div>' +
+      '</div>' +
+      '<div class="lab-def-box" style="margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
+      '<div><b>' + lt('pf.card.tile') + ':</b> <span style="color:var(--gold)">' + dtName + '</span></div>' +
+      '<div id="pf-tile-mount"></div></div>' +
+      '<div class="game-controls" style="margin-top:12px" id="pf-btns"></div>' + fbHTML;
+
+    const mount = document.getElementById('pf-tile-mount');
+    if (mount) mount.appendChild(ctx.tileEl(pfSpot.spec.visualTile));
+    const btnHost = document.getElementById('pf-btns');
+    ['push', 'pivot', 'fold'].forEach((v) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn sm' + (v === 'push' ? '' : ' quiet');
+      b.textContent = lt('pf.btn.' + v);
+      b.disabled = !!pfSpot.picked;
+      b.addEventListener('click', () => {
+        pfSpot.picked = v;
+        recordProStat('pf', v === pfSpot.calc.verdict);
+        renderPushFold();
+      });
+      btnHost.appendChild(b);
+    });
+    const nxt = document.getElementById('pf-next-btn');
+    if (nxt) nxt.addEventListener('click', generatePfSpot);
+  }
+
+  // ---------- 4C. Five-Block & Sakigiri Early-Game Drill ----------
+  let blkSpot = null;
+
+  function generateBlockSpot() {
+    const E = window.RegionalMahjong;
+    const v = ctx.getVariant();
+    const prof = E.PROFILES[v] || E.PROFILES.cn;
+    const seen = Array(34).fill(0);
+    let chosen = null;
+    for (let tries = 0; tries < 90; tries++) {
+      const deck = [];
+      for (const k of prof.tileKinds) for (let n = 0; n < 4; n++) deck.push(k);
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+      }
+      const hand = deck.slice(0, 14).sort((a, b) => a - b);
+      const c = E.counts(hand);
+      const blk = E.countHandBlocks(c, 0);
+      const ranked = E.rankDiscards(v, c, seen, 0, null, null, null, null);
+      if (ranked.length >= 2 && blk.total >= 6 && ranked[0].shanten >= 1 && ranked[0].shanten <= 2 && (ranked[0].outs - ranked[ranked.length - 1].outs >= 4)) {
+        chosen = { hand, c, blk, ranked, picked: null };
+        break;
+      }
+    }
+    if (!chosen) {
+      // Deterministic clean 6-block fallback hand (always valid across standard suited modes)
+      const hand = [0, 1, 3, 4, 7, 8, 10, 11, 12, 15, 16, 20, 20, 25];
+      const c = E.counts(hand);
+      chosen = { hand, c, blk: E.countHandBlocks(c, 0), ranked: E.rankDiscards('cn', c, seen, 0, null, null, null, null), picked: null };
+    }
+    blkSpot = chosen;
+    renderBlocks();
+  }
+
+  function renderBlocks() {
+    const host = document.getElementById('lab-blocks-host');
+    if (!host || !ctx) return;
+    if (!blkSpot) { generateBlockSpot(); return; }
+    const E = window.RegionalMahjong;
+    const accPct = proStats.blkS ? Math.round((proStats.blkC / proStats.blkS) * 100) + '%' : '—';
+    const best = blkSpot.ranked[0];
+    const cAfterBest = blkSpot.c.slice(); cAfterBest[best.tile]--;
+    const bestBlk = E.countHandBlocks(cAfterBest, 0).total;
+
+    let fbHTML = '';
+    if (blkSpot.picked !== null) {
+      const pick = blkSpot.ranked.find((r) => r.tile === blkSpot.picked) || best;
+      const isOpt = pick.shanten === best.shanten && pick.outs >= best.outs;
+      const isClose = !isOpt && pick.shanten === best.shanten && best.outs - pick.outs <= 2;
+      const cAfterPick = blkSpot.c.slice(); cAfterPick[pick.tile]--;
+      const pickBlk = E.countHandBlocks(cAfterPick, 0).total;
+      const msgKey = isOpt ? 'blk.good' : isClose ? 'blk.close' : 'blk.bad';
+      fbHTML = '<p class="game-msg ' + (isOpt ? 'win' : isClose ? '' : 'loss') + '" style="margin-top:10px">' +
+        lt(msgKey, { t: ctx.tileName(pick.tile), best: ctx.tileName(best.tile), k: best.outs, pk: pick.outs, b2: isOpt ? pickBlk : bestBlk, s: ctx.shantenText(best.shanten) }) + '</p>';
+    }
+
+    host.innerHTML =
+      '<div class="drill-head"><p class="hand-help" style="margin:0">' + lt('blk.sub') + '</p>' +
+      '<div class="drill-stats"><span>' + lt('blk.solved') + ': <b>' + proStats.blkS + '</b></span><span>' + lt('blk.acc') + ': <b>' + accPct + '</b></span>' +
+      '<button type="button" class="btn sm" id="blk-next-btn">' + lt('blk.next') + '</button></div></div>' +
+      '<p class="hand-help" style="margin:8px 0">' + lt('blk.info', { b: blkSpot.blk.total, comp: blkSpot.blk.complete, pairs: blkSpot.blk.pairs, taatsu: blkSpot.blk.taatsu }) + '</p>' +
+      '<div class="hand" id="blk-hand"></div>' + fbHTML;
+
+    const handHost = document.getElementById('blk-hand');
+    blkSpot.hand.forEach((tid) => {
+      const el = ctx.tileEl(tid);
+      if (blkSpot.picked !== null) {
+        if (tid === best.tile) el.classList.add('best');
+        if (tid === blkSpot.picked && tid !== best.tile) el.classList.add('danger');
+      } else {
+        ctx.wirePlayableTile(el, () => {
+          blkSpot.picked = tid;
+          const pick = blkSpot.ranked.find((r) => r.tile === tid);
+          const ok = !!(pick && pick.shanten === best.shanten && pick.outs >= best.outs - 2);
+          recordProStat('blk', ok);
+          renderBlocks();
+        });
+      }
+      handHost.appendChild(el);
+    });
+    const nxt = document.getElementById('blk-next-btn');
+    if (nxt) nxt.addEventListener('click', generateBlockSpot);
+  }
+
+  function getLabStats() {
+    let flushS = 0, flushP = 0;
+    try {
+      const f = JSON.parse(localStorage.getItem('mahjong-flush-v1') || 'null');
+      if (f) { flushS = f.solved || 0; flushP = f.perfect || 0; }
+    } catch (_) {}
+    let dailyS = 0, dailyOpt = 0;
+    try {
+      const d = JSON.parse(localStorage.getItem('mahjong-daily-v1') || 'null');
+      if (d && Array.isArray(d.answers)) {
+        dailyS = d.answers.length;
+        dailyOpt = d.answers.filter((a) => a && a.score >= 85).length;
+      }
+    } catch (_) {}
+    return {
+      defS: proStats.defS, defC: proStats.defC,
+      callS: proStats.callS, callC: proStats.callC,
+      pfS: proStats.pfS, pfC: proStats.pfC,
+      blkS: proStats.blkS, blkC: proStats.blkC,
+      flushS, flushP, dailyS, dailyOpt
+    };
   }
 
   // ---------- 5. Side-by-Side Regional Rule Comparator ----------
@@ -813,7 +1100,7 @@
   // ---------- Drill Tabs Wiring ----------
   function setTab(tab) {
     activeTab = tab;
-    const tabs = ['eff', 'daily', 'flush', 'defense', 'call'];
+    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks'];
     tabs.forEach((id) => {
       const btn = document.getElementById('lab-tab-' + id);
       const panel = document.getElementById('lab-panel-' + id);
@@ -824,10 +1111,12 @@
     else if (tab === 'flush') renderFlush();
     else if (tab === 'defense') renderDefense();
     else if (tab === 'call') renderCall();
+    else if (tab === 'pushfold') renderPushFold();
+    else if (tab === 'blocks') renderBlocks();
   }
 
   function refreshAll() {
-    const tabs = ['eff', 'daily', 'flush', 'defense', 'call'];
+    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks'];
     tabs.forEach((id) => {
       const btn = document.getElementById('lab-tab-' + id);
       if (btn) btn.textContent = lt('tab.' + id);
@@ -836,12 +1125,14 @@
     else if (activeTab === 'flush') renderFlush();
     else if (activeTab === 'defense') renderDefense();
     else if (activeTab === 'call') renderCall();
+    else if (activeTab === 'pushfold') renderPushFold();
+    else if (activeTab === 'blocks') renderBlocks();
     renderComparator();
   }
 
   function init(bridge) {
     ctx = bridge;
-    const tabs = ['eff', 'daily', 'flush', 'defense', 'call'];
+    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks'];
     tabs.forEach((id) => {
       const btn = document.getElementById('lab-tab-' + id);
       if (btn) btn.addEventListener('click', () => setTab(id));
@@ -849,5 +1140,5 @@
     refreshAll();
   }
 
-  window.MahjongLabs = { init, refreshAll, setTab, downloadShareCard, LAB_I18N };
+  window.MahjongLabs = { init, refreshAll, setTab, downloadShareCard, getLabStats, LAB_I18N };
 })();

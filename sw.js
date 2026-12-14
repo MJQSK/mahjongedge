@@ -1,5 +1,5 @@
-const CACHE = 'mahjong-offline-356efaf9a661cfc0';
-const FILES = ["index.html", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png", "assets/og-preview.png", "assets/tile-font.woff2", "assets/jan-js-lib-LICENSE.txt", "assets/mcr-scorer.js?v=e16dcd1a12", "assets/regional-engine.js?v=e16dcd1a12", "assets/training-labs.js?v=e16dcd1a12", "assets/academy.js?v=e16dcd1a12", "assets/focus-skins.js?v=e16dcd1a12"];
+const CACHE = 'mahjong-offline-50ccc8e35068f918';
+const FILES = ["index.html", "manifest.webmanifest", "assets/icon-192.png", "assets/icon-512.png", "assets/og-preview.png", "assets/tile-font.woff2", "assets/jan-js-lib-LICENSE.txt", "assets/mcr-scorer.js?v=d0c7076239", "assets/regional-engine.js?v=d0c7076239", "assets/training-labs.js?v=d0c7076239", "assets/academy.js?v=d0c7076239", "assets/focus-skins.js?v=d0c7076239"];
 const root = new URL('./', self.location);
 const urls = FILES.map(p => new URL(p, root).href);
 self.addEventListener('install', event => {

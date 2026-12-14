@@ -1493,7 +1493,160 @@
         risk += centrality * visMod * sujiMod * threatWeight * lateFactor * 0.45;
       }
     }
-    return { risk: Math.max(0, Math.round(risk * 10) / 10), totalVisible, reasons };
+
+    // Classify Bayesian danger tier & empirical deal-in probability (zero peeking)
+    const opps = table.active().filter((j) => j !== seat);
+    const threatOpps = opps.filter((j) => table.players[j].declaredReady || table.players[j].melds.filter((m) => !m.concealed).length >= 2);
+    const primaryOpps = threatOpps.length ? threatOpps : opps;
+    const allGenbutsu = primaryOpps.length > 0 && primaryOpps.every((j) => (table.river[j] || []).includes(tile));
+    const hasPao = reasons.some((r) => r.kind === 'flush-pao' || r.kind === 'dragon-pao' || r.kind === 'wind-pao');
+    let kabe = false, oneChance = false, allSuji = false, doraAdj = false;
+    if (tile < 27) {
+      const rank = tile % 9, suitBase = tile - rank;
+      // Full Kabe (4 copies of blocking neighbor visible) & One-Chance (3 copies visible)
+      const n1 = rank > 0 ? (seen[tile - 1] || 0) : 4;
+      const n2 = rank < 8 ? (seen[tile + 1] || 0) : 4;
+      if ((rank <= 1 && n2 >= 4) || (rank >= 7 && n1 >= 4) || (n1 >= 4 && n2 >= 4)) kabe = true;
+      else if ((rank <= 1 && n2 === 3) || (rank >= 7 && n1 === 3) || n1 === 3 || n2 === 3) oneChance = true;
+      if (primaryOpps.length > 0) {
+        allSuji = primaryOpps.every((j) => {
+          const rv = table.river[j] || [];
+          if (rv.includes(tile)) return true;
+          if (rank <= 2) return rv.includes(suitBase + rank + 3);
+          if (rank >= 6) return rv.includes(suitBase + rank - 3);
+          return rv.includes(suitBase + rank - 3) && rv.includes(suitBase + rank + 3);
+        });
+      }
+      if (table.doraTile !== null && table.doraTile < 27 && Math.floor(table.doraTile / 9) === Math.floor(tile / 9) && Math.abs((table.doraTile % 9) - rank) <= 1) doraAdj = true;
+      if (table.wildcard !== null && table.wildcard < 27 && Math.floor(table.wildcard / 9) === Math.floor(tile / 9) && Math.abs((table.wildcard % 9) - rank) <= 1) doraAdj = true;
+    }
+
+    let tier = 'musuji_mid', baseProb = 0.145;
+    if (allGenbutsu) { tier = 'genbutsu'; baseProb = 0.0; }
+    else if (hasPao) { tier = 'flush_pao'; baseProb = 0.21; }
+    else if (tile >= 27 && totalVisible >= 3) { tier = 'safe_honor'; baseProb = 0.015; }
+    else if (tile >= 27 && totalVisible === 2) { tier = 'safe_honor'; baseProb = 0.035; }
+    else if (doraAdj && !allSuji) { tier = 'dora_adj'; baseProb = 0.19; }
+    else if (allSuji) {
+      tier = 'suji';
+      const r = tile % 9;
+      baseProb = (r === 0 || r === 8) ? 0.025 : (r >= 3 && r <= 5) ? 0.030 : (r === 1 || r === 7) ? 0.045 : 0.062;
+    } else if (kabe) { tier = 'kabe'; baseProb = 0.042; }
+    else if (oneChance) { tier = 'one_chance'; baseProb = 0.075; }
+    else if (tile >= 27) { tier = 'musuji_term'; baseProb = totalVisible === 1 ? 0.065 : 0.105; }
+    else {
+      const r = tile % 9;
+      if (r === 0 || r === 8) { tier = 'musuji_term'; baseProb = 0.095; }
+      else if (r === 1 || r === 7) { tier = 'musuji_term'; baseProb = 0.112; }
+      else if (r === 2 || r === 6) { tier = 'musuji_mid'; baseProb = 0.125; }
+      else { tier = 'musuji_mid'; baseProb = 0.165; }
+    }
+    const stageMult = table.discards < 18 ? 0.72 : (table.discards > 36 ? 1.25 : 1.0);
+    const threatScale = threatOpps.length ? (1 + (threatOpps.length - 1) * 0.28) : (table.discards > 24 ? 0.65 : 0.35);
+    const estDealProb = tier === 'genbutsu' ? 0 : Math.min(0.38, Math.round(baseProb * stageMult * threatScale * 1000) / 1000);
+
+    return {
+      risk: Math.max(0, Math.round(risk * 10) / 10),
+      totalVisible,
+      reasons,
+      tier,
+      estDealProb,
+      threats: threatOpps.length,
+      kabe,
+      oneChance
+    };
+  }
+
+  function countHandBlocks(c14, openMelds = 0) {
+    // Five-Block Theory helper: greedily extracts completed sets first, then pairs & proto-melds (taatsu).
+    const c = c14.slice();
+    let complete = openMelds, pairs = 0, taatsu = 0;
+    // Completed pungs & sequences
+    for (let t = 0; t < 34; t++) {
+      while (c[t] >= 3) { c[t] -= 3; complete++; }
+    }
+    for (let s = 0; s < 3; s++) {
+      const b = s * 9;
+      for (let r = 0; r <= 6; r++) {
+        while (c[b + r] > 0 && c[b + r + 1] > 0 && c[b + r + 2] > 0) {
+          c[b + r]--; c[b + r + 1]--; c[b + r + 2]--; complete++;
+        }
+      }
+    }
+    // Pairs
+    for (let t = 0; t < 34; t++) {
+      while (c[t] >= 2) { c[t] -= 2; pairs++; }
+    }
+    // Adjacent proto-melds (ryanmen / penchan) then gapped proto-melds (kanchan)
+    for (let s = 0; s < 3; s++) {
+      const b = s * 9;
+      for (let r = 0; r <= 7; r++) {
+        while (c[b + r] > 0 && c[b + r + 1] > 0) { c[b + r]--; c[b + r + 1]--; taatsu++; }
+      }
+      for (let r = 0; r <= 6; r++) {
+        while (c[b + r] > 0 && c[b + r + 2] > 0) { c[b + r]--; c[b + r + 2]--; taatsu++; }
+      }
+    }
+    let isolated = 0;
+    for (let t = 0; t < 34; t++) isolated += c[t];
+    return { total: complete + pairs + taatsu, complete, pairs, taatsu, isolated };
+  }
+
+  function evaluatePushFold(table, seat, tile, preRanked = null) {
+    const p = table.players[seat];
+    const c = handCounts(p);
+    const seen = table.visibleCounts(seat);
+    const danger = estimateDiscardDanger(table, seat, tile);
+    const after = c.slice();
+    if (after[tile] > 0) after[tile]--;
+    const acc = acceptanceFor(table.id, after, seen, p.melds.length, p.missing, table.wildcard, table.houseRules);
+    const shanten = acc.base;
+    const outs = acc.outs;
+    const stage = table.discards < 18 ? 'early' : (table.discards > 36 ? 'late' : 'mid');
+    const sw = table.seat(seat), rw = table.round || 0;
+    const valScore = regionalValueHeuristic(table.id, p, after, sw, rw, table.doraTile);
+    const myVal = Math.round(180 + valScore * 38 + (p.bonus.length || 0) * 35 + (table.wildcard !== null ? (after[table.wildcard] || 0) * 90 : 0));
+
+    // Estimate opponent threat cost (Full Shooter-Pays sgs & pao carry 2.5x–4x penalty)
+    const isFullShooter = table.id === 'sgs' || !!(table.houseRules && table.houseRules.shooterPays);
+    const hasPao = danger.reasons.some((r) => r.kind === 'flush-pao' || r.kind === 'dragon-pao' || r.kind === 'wind-pao');
+    let oppCost = danger.threats > 0 ? 450 : 280;
+    if (isFullShooter) oppCost = Math.round(oppCost * 2.1);
+    if (hasPao) oppCost = Math.round(oppCost * 1.6);
+
+    const stateKey = shanten === 0 ? (outs >= 6 ? 'good_tenpai' : 'bad_tenpai') : (shanten === 1 ? 'good_1s' : 'slow_2s');
+    const winTable = {
+      good_tenpai: { early: 0.56, mid: 0.46, late: 0.32 },
+      bad_tenpai:  { early: 0.34, mid: 0.27, late: 0.18 },
+      good_1s:     { early: 0.28, mid: 0.21, late: 0.12 },
+      slow_2s:     { early: 0.14, mid: 0.09, late: 0.04 }
+    };
+    const oppTsumoTable = { early: 0.28, mid: 0.24, late: 0.17 };
+    const winProb = winTable[stateKey][stage];
+    const oppTsumo = danger.threats > 0 ? oppTsumoTable[stage] : oppTsumoTable[stage] * 0.45;
+    const tsumoCost = isFullShooter ? oppCost * 0.25 : oppCost * 0.38;
+    const dealProb = danger.estDealProb;
+
+    const foldEV = -(oppTsumo * tsumoCost);
+    const pushEV = -(dealProb * oppCost) + (1 - dealProb) * (winProb * myVal - (1 - winProb) * oppTsumo * tsumoCost);
+    const edge = pushEV - foldEV;
+    const num = winProb * (myVal + oppTsumo * tsumoCost);
+    const den = oppCost + winProb * myVal - (1 - winProb) * oppTsumo * tsumoCost;
+    const breakEven = den > 0 ? Math.max(0, Math.min(1, num / den)) : 0;
+
+    let verdict = 'pivot';
+    if (dealProb <= 0.015 || dealProb <= breakEven - 0.02 || edge >= 25) verdict = 'push';
+    else if (dealProb >= breakEven + 0.02 || edge <= -25) verdict = 'fold';
+
+    return {
+      tile, shanten, outs, stage, myVal, oppCost,
+      dealProb, breakEven,
+      pushEV: Math.round(pushEV),
+      foldEV: Math.round(foldEV),
+      edge: Math.round(edge),
+      verdict,
+      danger
+    };
   }
 
   function regionalValueHeuristic(id, p, c13, seatWind, roundWind, doraTile = null) {
@@ -1582,11 +1735,33 @@
     if (!ranked.length) return allowed[0];
 
     if (seat !== 0 && diff === 'tactical') {
-      // Fair human-realistic Tactical AI: zero peeking! Balances speed, regional fan potential, and visible-table danger.
+      // Fair human-realistic Suphx-style Tactical AI: zero peeking!
+      // Combines: (1) early Sakigiri dangerous-tile shedding, (2) Push-Fold EV / Mawashi safe pivoting, (3) regional fan heuristics.
       const bestS = ranked[0].shanten;
-      const oppDangerActive = table.active().some((j) => j !== seat && (table.players[j].declaredReady || table.players[j].melds.length >= 2));
-      const defensiveWeight = oppDangerActive ? (bestS >= 2 ? 2.4 : bestS === 1 ? 1.15 : 0.45) : (table.discards > 24 ? 0.65 : 0.2);
+      const oppDangerActive = table.active().some((j) => j !== seat && (table.players[j].declaredReady || table.players[j].melds.filter((m) => !m.concealed).length >= 2));
+      const isFullShooter = table.id === 'sgs' || !!(table.houseRules && table.houseRules.shooterPays);
+      const earlySakigiri = !oppDangerActive && table.discards <= 18;
       const sw = table.seat(seat), rw = table.round || 0;
+
+      // Check if best speed discard is a clear EV fold under active threat -> Mawashi / Betaori pivot
+      if (oppDangerActive && bestS >= 1) {
+        const bestPF = evaluatePushFold(table, seat, ranked[0].tile, ranked);
+        if (bestPF.verdict === 'fold') {
+          let safest = ranked[0], safestScore = -1e9;
+          for (const cand of ranked) {
+            if (cand.isWild && ranked.some((r) => !r.isWild)) continue;
+            const dInfo = estimateDiscardDanger(table, seat, cand.tile);
+            // Prioritize minimal deal-in probability while keeping Mawashi shanten preservation as tie-breaker
+            const mawashiScore = -dInfo.estDealProb * 100 - (cand.shanten - bestS) * 1.8 + cand.outs * 0.08;
+            if (mawashiScore > safestScore) { safestScore = mawashiScore; safest = cand; }
+          }
+          return safest.tile;
+        }
+      }
+
+      const defensiveWeight = oppDangerActive
+        ? (isFullShooter ? 2.8 : (bestS >= 2 ? 2.4 : bestS === 1 ? 1.25 : 0.5))
+        : (table.discards > 24 ? 0.65 : 0.18);
       let pick = ranked[0], bestScore = -1e9;
       for (const cand of ranked) {
         if (cand.isWild && ranked.some((r) => !r.isWild)) continue;
@@ -1595,7 +1770,14 @@
         const dInfo = estimateDiscardDanger(table, seat, cand.tile);
         const speedScore = -(cand.shanten - bestS) * 10 + cand.outs * 0.55;
         const valueScore = regionalValueHeuristic(table.id, p, after, sw, rw, table.doraTile) * 0.85;
-        const totalScore = speedScore + valueScore - dInfo.risk * defensiveWeight;
+        // Suphx Sakigiri: early in hand, among equal-shanten near-ties, prefer shedding live risky tiles & keeping 1 safe insurance tile
+        let sakigiriBonus = 0;
+        if (earlySakigiri && cand.shanten === bestS && ranked[0].outs - cand.outs <= 2) {
+          if (dInfo.tier === 'genbutsu' || dInfo.tier === 'safe_honor') sakigiriBonus -= 1.1; // hold safe tile as insurance
+          else if (cand.tile < 27 && (cand.tile % 9 >= 2 && cand.tile % 9 <= 6)) sakigiriBonus += 0.9; // shed loose middle tile early
+          else if (cand.tile >= 27 && dInfo.totalVisible === 0) sakigiriBonus += 0.7; // shed live guest honor early
+        }
+        const totalScore = speedScore + valueScore + sakigiriBonus - dInfo.risk * defensiveWeight;
         if (totalScore > bestScore) { bestScore = totalScore; pick = cand; }
       }
       return pick.tile;
@@ -1622,6 +1804,6 @@
     PROFILES, resolveProfile, createRng, randomSeed, Table, deckFor, player, counts, tilesOf,
     handCounts, shape, score, calculateRiichiFu, winPayments, decompositions, shantenStandard, shantenPairs,
     shantenOrphans, shantenFor, acceptanceFor, rankDiscards, estimateDiscardDanger,
-    evaluateCallDecision, chooseSmartDiscard
+    countHandBlocks, evaluatePushFold, evaluateCallDecision, chooseSmartDiscard
   };
 });
