@@ -438,6 +438,77 @@
   .tour-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .tour-actions .btn { min-height: 36px; padding: 5px 10px; font-size: 12.5px; }
   @media (max-width: 700px) { .lab-def-grid { grid-template-columns: 1fr; } .tour-banner { padding: 8px 10px; } .tour-body { font-size: 12.5px; } }
+  /* Mahjong Academy & Quantitative Strategy Lab */
+  .acad-lead { font-size: 14.5px; line-height: 1.55; color: var(--ivory-dim); margin: 0 0 14px; }
+  .acad-sub { font-size: 13px; color: var(--ivory-mute); margin: 2px 0 12px; }
+  .acad-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--panel); }
+  .acad-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--gold); font-family: var(--serif); }
+  .acad-card p { margin: 0; font-size: 13.8px; line-height: 1.55; color: var(--ivory-dim); }
+  .acad-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .acad-timeline { display: grid; gap: 10px; }
+  .acad-tl-item { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; padding: 11px 13px; border: 1px solid var(--line); border-left: 3px solid var(--gold); border-radius: 10px; background: var(--panel); }
+  .acad-tl-era { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--gold); padding-top: 2px; }
+  .acad-tl-body b { display: block; font-size: 14px; color: var(--ivory); margin-bottom: 3px; }
+  .acad-tl-body p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ivory-dim); }
+  .acad-callout { margin-top: 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: rgba(224,190,104,0.08); font-size: 13.5px; line-height: 1.55; color: var(--ivory-dim); }
+  .acad-callout b { color: var(--gold); }
+  .acad-callout ul { margin: 6px 0 0 18px; padding: 0; }
+  .acad-callout li { margin: 4px 0; }
+  .acad-bars { display: grid; gap: 7px; margin-top: 8px; }
+  .acad-bar-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) 30px; gap: 8px; align-items: center; font-size: 12.5px; }
+  .acad-bar-lbl { color: var(--ivory-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .acad-bar-track { height: 9px; border-radius: 999px; background: rgba(128,128,128,0.22); overflow: hidden; }
+  .acad-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3ce2ad, var(--gold)); }
+  .acad-bar-val { font-family: var(--mono); font-weight: 700; text-align: right; color: var(--gold); }
+  .acad-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .acad-form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ivory-mute); }
+  .acad-form-grid select { width: 100%; font-size: 16px; min-height: 40px; }
+  .acad-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .acad-kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: rgba(0,0,0,0.14); }
+  .acad-kpi.accent { border-color: var(--gold); background: rgba(224,190,104,0.1); }
+  .acad-kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ivory-mute); font-weight: 700; }
+  .acad-kpi .val { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ivory); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .acad-kpi.accent .val { color: var(--gold); }
+  .acad-kpi .sub { font-size: 12px; color: var(--ivory-dim); margin-top: 2px; }
+  .acad-formula { font-family: var(--mono); font-size: 12.5px; margin-top: 10px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(0,0,0,0.18); color: var(--ivory-dim); overflow-x: auto; white-space: nowrap; }
+  .acad-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: 10px; margin: 10px 0 6px; border: 1px solid var(--line-strong); }
+  .acad-verdict.push { background: rgba(46,184,134,0.16); border-color: rgba(46,184,134,0.55); }
+  .acad-verdict.pivot { background: rgba(224,190,104,0.16); border-color: rgba(224,190,104,0.55); }
+  .acad-verdict.fold { background: rgba(212,72,62,0.18); border-color: rgba(212,72,62,0.55); }
+  .acad-verdict-badge { font-weight: 800; font-size: 13.5px; color: var(--ivory); }
+  .acad-verdict-note { font-size: 13px; color: var(--ivory-dim); }
+  .acad-frontier { margin-top: 10px; }
+  .acad-frontier-track { position: relative; height: 10px; border-radius: 999px; background: rgba(128,128,128,0.24); overflow: visible; }
+  .acad-frontier-fill { height: 100%; border-radius: 999px; }
+  .acad-frontier-fill.push { background: #3ce2ad; }
+  .acad-frontier-fill.pivot { background: var(--gold); }
+  .acad-frontier-fill.fold { background: #e05a4e; }
+  .acad-frontier-mark { position: absolute; top: -4px; width: 3px; height: 18px; border-radius: 2px; background: var(--ivory); transform: translateX(-50%); box-shadow: 0 0 6px rgba(0,0,0,0.5); }
+  .acad-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .acad-table th, .acad-table td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  .acad-table th { color: var(--gold); font-size: 12px; font-weight: 700; }
+  .acad-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .acad-table tr.tier-safe td:nth-child(3) { color: #3ce2ad; }
+  .acad-table tr.tier-mid td:nth-child(3) { color: var(--gold); }
+  .acad-table tr.tier-danger td:nth-child(3) { color: #f07b6e; }
+  .acad-table tr.acad-you-row { background: rgba(224,190,104,0.09); }
+  .acad-table tr.acad-ai-row { background: rgba(60,226,173,0.08); }
+  .acad-findings { display: grid; gap: 10px; margin-top: 8px; }
+  .acad-finding { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: rgba(0,0,0,0.1); }
+  .acad-num { font-family: var(--mono); font-weight: 800; font-size: 13px; color: var(--gold); background: rgba(224,190,104,0.14); border-radius: 7px; padding: 4px 0; text-align: center; }
+  .acad-finding b { display: block; font-size: 13.8px; color: var(--ivory); margin-bottom: 3px; }
+  .acad-finding p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ivory-dim); }
+  .acad-pb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .acad-pb-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; background: var(--panel); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .acad-pb-card.active { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(224,190,104,0.35); }
+  .acad-pb-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px; }
+  .acad-pb-head h4 { margin: 2px 0 0; font-size: 14.5px; color: var(--ivory); font-family: var(--serif); }
+  .acad-active-pill { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: 0.08em; padding: 1px 7px; border-radius: 999px; background: var(--gold); color: #241b03; margin-bottom: 3px; }
+  .acad-pb-badge { font-size: 11px; font-weight: 700; color: var(--gold); background: rgba(224,190,104,0.12); border: 1px solid rgba(224,190,104,0.3); padding: 2px 8px; border-radius: 999px; }
+  .acad-pb-card ul { margin: 0; padding-left: 17px; font-size: 13px; line-height: 1.5; color: var(--ivory-dim); }
+  .acad-pb-card li { margin: 5px 0; }
+  .acad-pb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 780px) { .acad-two-col, .acad-pb-grid { grid-template-columns: 1fr; } .acad-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acad-tl-item { grid-template-columns: 1fr; gap: 4px; } }
   .seat-you-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
   .seat-you-head .meld { display: inline-flex; gap: 2px; align-items: center; }
   .seat-you-head .melds { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -753,6 +824,7 @@
         <a href="#table-section" data-i18n="nav.table"></a>
         <a href="#drill-section" data-i18n="nav.drill"></a>
         <a href="#scorer-section" data-i18n="nav.scorer"></a>
+        <a href="#academy-section" data-i18n="nav.academy"></a>
         <a href="#practice-section" data-i18n="nav.practice"></a>
         <a href="#learn-section" data-i18n="nav.learn"></a>
       </nav>
@@ -959,6 +1031,24 @@
       <div class="scorer-out" id="sc-out"></div>
       <div class="lbl" style="text-transform:uppercase;letter-spacing:0.12em;font-size:11px;color:var(--ivory-mute);font-weight:700;margin-top:14px" data-i18n="sc.palette"></div>
       <div class="scorer-palette" id="sc-palette"></div>
+    </div>
+  </section>
+
+  <section id="academy-section">
+    <h2><span data-i18n="acad.h"></span><small data-i18n="acad.sub"></small></h2>
+    <div class="lab-card">
+      <div class="lab-tabs" role="tablist">
+        <button type="button" role="tab" id="acad-tab-history" aria-selected="true"></button>
+        <button type="button" role="tab" id="acad-tab-math" aria-selected="false"></button>
+        <button type="button" role="tab" id="acad-tab-ev" aria-selected="false"></button>
+        <button type="button" role="tab" id="acad-tab-ai" aria-selected="false"></button>
+        <button type="button" role="tab" id="acad-tab-playbooks" aria-selected="false"></button>
+      </div>
+      <div id="acad-panel-history"></div>
+      <div id="acad-panel-math" hidden></div>
+      <div id="acad-panel-ev" hidden></div>
+      <div id="acad-panel-ai" hidden></div>
+      <div id="acad-panel-playbooks" hidden></div>
     </div>
   </section>
 
@@ -1409,9 +1499,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </details>
 </section>
 
-<script src="assets/mcr-scorer.js?v=051dde6928"></script>
-<script src="assets/regional-engine.js?v=051dde6928"></script>
-<script src="assets/training-labs.js?v=051dde6928"></script>
+<script src="assets/mcr-scorer.js?v=e16dcd1a12"></script>
+<script src="assets/regional-engine.js?v=e16dcd1a12"></script>
+<script src="assets/training-labs.js?v=e16dcd1a12"></script>
+<script src="assets/academy.js?v=e16dcd1a12"></script>
 <script>
 window.addEventListener('error', function (e) { var m = document.getElementById('g-msg'); if (m) { m.textContent = 'Script error: ' + e.message + ' (line ' + e.lineno + ')'; m.className = 'game-msg loss'; } });
 (function () {
@@ -1424,6 +1515,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "nav.table": "Table",
     "nav.practice": "Solo",
     "nav.learn": "Learn",
+    "nav.academy": "Academy",
+    "acad.h": "Mahjong Academy & Quantitative Strategy Lab",
+    "acad.sub": "Scholarly history, exact probability & Push-Fold EV calculators, Suphx AI benchmarks, and regional master playbooks",
     "touch.help": "Tap a tile to select it and inspect its odds. Tap the same tile again to discard.",
     "tile.action": "Select or discard {tile}",
     "privacy.title": "Offline & privacy",
@@ -2112,6 +2206,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "nav.table": "牌桌",
     "nav.practice": "单人",
     "nav.learn": "学习",
+    "nav.academy": "学院",
+    "acad.h": "雀算学院与高阶量化策略实验室",
+    "acad.sub": "权威历史渊源、精确超几何概率与攻防EV计算器、Suphx AI 基准诊断及全地区制胜指南",
     "touch.help": "点按一张牌以选中并查看概率，再次点按同一张牌即可打出。",
     "tile.action": "选择或打出{tile}",
     "privacy.title": "离线与隐私",
@@ -2800,6 +2897,9 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "nav.table": "牌桌",
     "nav.practice": "單人",
     "nav.learn": "學習",
+    "nav.academy": "學院",
+    "acad.h": "雀算學院與高階量化策略實驗室",
+    "acad.sub": "權威歷史淵源、精確超幾何概率與攻防EV計算器、Suphx AI 基準診斷及全地區制勝指南",
     "touch.help": "點按一張牌以選中並查看機率，再次點按同一張牌即可打出。",
     "tile.action": "選擇或打出{tile}",
     "privacy.title": "離線與隱私",
@@ -4574,7 +4674,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     const v = ev.target.value;
     if (v && RegionalMahjong.PROFILES[v]) setVariant(v);
   });
-  function setVariant(v) { if(T.running){setTbMsg(()=>t('tb.rules.locked'));if($('region-select'))$('region-select').value=variant;return;} variant=v;resetTable();drawRules();drawSet();resetReadout();drillNew(true);scorerSyncVariant();if(window.MahjongLabs)window.MahjongLabs.refreshAll(); }
+  function setVariant(v) { if(T.running){setTbMsg(()=>t('tb.rules.locked'));if($('region-select'))$('region-select').value=variant;return;} variant=v;resetTable();drawRules();drawSet();resetReadout();drillNew(true);scorerSyncVariant();if(window.MahjongLabs)window.MahjongLabs.refreshAll();if(window.MahjongAcademy)window.MahjongAcademy.refresh(); }
 
   // ---------- section 4: the practice game ----------
   const WALL_TILES = 136;
@@ -4874,6 +4974,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       };
       localStorage.setItem(TABLE_SAVE_KEY, JSON.stringify(payload));
     } catch (_) {}
+    if (window.MahjongAcademy) window.MahjongAcademy.refresh();
   }
   function clearTableState() { try { localStorage.removeItem(TABLE_SAVE_KEY); } catch (_) {} }
 
@@ -6242,6 +6343,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     renderDash(); regionalControls(); refreshRegionalChoices();
     renderDrill(); renderScorer(); renderTour();
     if (window.MahjongLabs) window.MahjongLabs.refreshAll();
+    if (window.MahjongAcademy) window.MahjongAcademy.refresh();
     if (lastMsg) setMsg(lastMsg.text, lastMsg.cls);
     try { localStorage.setItem('mahjong-lang', l); } catch (e) { /* ignore */ }
   }
@@ -6292,13 +6394,37 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       getRuleText: (id) => (RULES[lang] && RULES[lang][id]) || RULES.en[id] || {}
     });
   }
+  if (window.MahjongAcademy) {
+    window.MahjongAcademy.init({
+      getLang: () => lang,
+      getVariant: () => variant,
+      getSessionStats: () => ({
+        hands: T.hands,
+        wins: T.stats.wins,
+        dealIns: T.stats.dealIns,
+        effHits: T.stats.optDiscards,
+        effTotal: T.stats.totalDiscards
+      }),
+      setVariantAndJump: (v, sectionId) => {
+        if (v && RegionalMahjong.PROFILES[v] && v !== variant && !T.running) setVariant(v);
+        const sec = document.getElementById(sectionId || 'table-section');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+      jumpToLab: (tabId) => {
+        const btn = document.getElementById('lab-tab-' + tabId);
+        if (btn) btn.click();
+        const sec = document.getElementById('drill-section');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
   hallInit();
   $('sim-note').textContent = t('sim.note.idle');
   if (restored === 'active' && regionalTable) { setTbMsg(() => t('tb.resumed')); playHand(true); }
   else if (restored === 'idle') { setTbMsg(() => t('tb.resumed')); }
 })();
 </script>
-<script src="assets/focus-skins.js?v=051dde6928"></script>
+<script src="assets/focus-skins.js?v=e16dcd1a12"></script>
 <script>
 // Native builds already bundle all assets. Browser installs use the same offline shell.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
