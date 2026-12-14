@@ -2,17 +2,20 @@
 
 **Live site:** https://mjqsk.github.io/mahjongedge/
 
-A free, 100% offline-ready Mahjong training, probability, and regional rules web app in **English**, **简体中文**, and **繁體中文** — works on desktop, iPhone, Android, and inside WeChat in-app browsers.
+A free, 100% offline-ready Mahjong training, probability, and regional rules web app in **English**, **简体中文**, and **繁體中文** — built for desktop, iPhone, Android, HarmonyOS, and WeChat in-app browsers.
 
-## 19 Regional Rule Sets
+## 23 Regional Rule Sets
 
-- **Core (4):** Mainland China (MCR 144), Hong Kong (Classical 136), Singapore · Half-Shooter (148), Sichuan · Bloody (108)
-- **Singapore Expansion (+2):** Singapore · Full Shooter-Pays (148), Singapore · 3-Player *Fei* (112, White Dragon wildcard)
-- **Hubei Styles (4):** Wuhan (*Hongzhong Laizi Gang*), Jingzhou (*Jingzhou Huanghuang* dual wildcards, 112), Songzi (*Pi-Lai-Hong / Koukou Fan*), Ka Wu Xing (3-Player, 84)
-- **China Provincial (9):** Guangdong (*Tuidaohu* + Buy Horses), Hunan · Changsha (Opening Bonuses + Birds), Shanghai (*Qiaoma*), Zhejiang · Hangzhou (*Caishen* + *Baotou*), Northeast · Harbin (Treasure Tile), Beijing (*Hun'er* + Pure Straight), Shaanxi · Xi'an (*Xia Paozi*), Guizhou · Guiyang (Catch Chicken), Jiangsu · Nanjing
+- **Core (4):** Mainland China (MCR 144), Hong Kong (Classical 136 / Optional 144 Flowers), Singapore · Half-Shooter (148), Sichuan · Blood-Battle (108, optional Swap-3)
+- **Singapore & Malaysia (3):** Singapore · Full Shooter-Pays (148), Singapore · 3-Player *Fei* (112, with *Fei* reclaim), Malaysian 3-Player (84, Dots + 1/9 Wan + Honors + *Fei* + Flowers/Animals)
+- **Hubei Styles (4):** Wuhan (*Hongzhong Laizi Gang*), Jingzhou (*Jingzhou Huanghuang* dual wildcards, 112), Songzi (*Pi-Lai-Hong / Koukou Fan*), Ka Wu Xing (3-Player, 84, with *Liangdao* reveal-ready & *Si Gui*)
+- **China Provincial (9):** Guangdong (*Tuidaohu* / Chicken-Pinghu + Buy Horses), Hunan · Changsha (Opening Bonuses + Birds), Shanghai (*Qiaoma* + Knock & Fly), Zhejiang · Hangzhou (*Caishen* + *Baotou*), Northeast · Harbin (Treasure Tile, Closed Wait & Standing), Beijing (*Hun'er* + Pure Straight), Shaanxi · Xi'an (Interactive *Xia Paozi* 0–4), Guizhou · Guiyang (Charge/Liability & Catch Chicken), Jiangsu · Nanjing
+- **Popular & Global (3):** Hongzhong Laizi (112, Red Dragon wildcards + *Zha Ma*), Sichuan · Blood-River (108, Swap-3 + multi-win), Japanese Riichi (136, 14-tile dead wall, Dora, Red 5s, Ura-Dora, Riichi/Ippatsu, Furiten, exact Han + Fu)
 
 ## Features
-- Interactive table with 3D artisan SVG tiles, live wildcard/pizi/treasure indicators, coach hints, live discard inspector, remaining-tile counter, post-hand review, and local save/resume.
-- **Discard Efficiency Drill** across all 19 regional decks and wildcards.
-- **Regional Scoring Lab** with 52 verified presets and an interactive 14-tile hand builder.
+- **Mobile Fit-to-Screen Play + Live Odds HUD:** Live Away/Outs/Next%/Win% KPIs and real-time multi-seat win-odds chart visible right above the table on phones (and side-by-side in landscape) without scrolling.
+- **Family House Rules Customizer (`家规微调`):** Per-region toggles for minimum score, cap, flowers, 7 pairs, 2-5-8 eyes, self-draw only, Swap-3, shooter-pays, immediate kong settlements, and concealed bonus.
+- **Fair Tactical AI (100% Local, Zero APIs/Tokens):** Zero-peek local heuristics that read visible rivers, suji, dead tiles, open-meld *pao* threats, and regional fan goals — alongside Easy, Medium, and Teaching Hard modes.
+- **Table UX:** Same-tile highlighting across rivers & melds, Coach tenpai badges on tiles, Undo 1 Turn, deterministic Deal Codes & Replay Seed, Match Mode (East 4 / Full 16), offline `<canvas>` Share Cards, 6 Visual Skins, Focus Suite, and a 3-step Beginner Walkthrough.
+- **Pro Training Labs:** Discard Efficiency Drill, **Daily 5-Hand Challenge (`每日五题`)**, **Flush Wait Speed Trainer**, **Defense & Pao-Reading Drill**, **Call-or-Pass Drill**, **Side-by-Side Regional Rule Comparator**, and **Regional Scoring Lab** (60 verified presets + offline hand share codes).
 - **Zero external requests, zero accounts, zero ads, virtual credits only.**

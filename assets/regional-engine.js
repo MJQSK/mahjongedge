@@ -210,6 +210,42 @@
     if (tile >= 27) return false;
     return form.groups.some((g) => g.type === 'chow' && ((g.tiles[0] === tile && tile % 9 < 6) || (g.tiles[2] === tile && tile % 9 > 2)));
   }
+  function calculateRiichiFu(form, p, tile, e, isPinfu, isPairs, isMenzen) {
+    if (isPairs) return 25;
+    if (isPinfu) return e.selfDraw ? 20 : 30;
+    let fu = 20;
+    if (isMenzen && !e.selfDraw) fu += 10;
+    if (e.selfDraw) fu += 2;
+    // Pair fu (dragons, seat wind, round wind — double wind stacks +4)
+    if (form.pair >= 31) fu += 2;
+    if (form.pair === 27 + e.seat) fu += 2;
+    if (form.pair === 27 + e.round) fu += 2;
+    // Wait fu (+2 for pair wait, closed wait, or edge wait when no open-ended ryanmen wait applies)
+    if (!isPinfuWait(form, tile)) {
+      const pairWait = form.pair === tile;
+      const closedOrEdge = form.groups.some((g) => g.type === 'chow' && (g.tiles[1] === tile || (g.tiles[0] % 9 === 0 && g.tiles[2] === tile) || (g.tiles[2] % 9 === 8 && g.tiles[0] === tile)));
+      if (pairWait || closedOrEdge) fu += 2;
+    }
+    // Meld fu
+    const allGroups = [...p.melds, ...form.groups];
+    let ronUsed = false;
+    for (const g of allGroups) {
+      if (g.type === 'chow') continue;
+      const tid = g.tiles[0];
+      let closed = !!g.concealed;
+      if (closed && !e.selfDraw && !ronUsed && g.type === 'pung' && tid === tile && form.groups.includes(g)) {
+        closed = false; ronUsed = true;
+      }
+      const term = isTerminalOrHonor(tid);
+      let base = g.type === 'kong' ? 8 : 2;
+      if (term) base *= 2;
+      if (closed) base *= 2;
+      fu += base;
+    }
+    fu = Math.ceil(fu / 10) * 10;
+    if (!isMenzen && fu < 30) fu = 30;
+    return fu;
+  }
 
   function shape(id, p, tile, wildTile = null, piziTile = null, hr = null) {
     if (!PROFILES[id] || !Number.isInteger(tile) || !PROFILES[id].tileKinds.includes(tile)) return null;
@@ -242,7 +278,7 @@
     const e = {
       selfDraw: false, seat: 0, round: 0, last: false, replacement: false, robbing: false,
       lastCopy: false, heaven: false, earth: false, kongChain: 0, afterKong: false,
-      wildTile: null, piziTile: null, treasureTile: null, doraTile: null,
+      wildTile: null, piziTile: null, treasureTile: null, doraTile: null, uraDoraTile: null, redFives: 0,
       dealer: false, declaredReady: !!p.declaredReady, ippatsu: false, ...event
     };
     const s = shape(id, p, tile, e.wildTile, e.piziTile, hr);
@@ -276,8 +312,9 @@
     const formsList = s.forms && s.forms.length ? s.forms : [{ pair: -1, groups: [] }];
     for (const form of formsList) {
       const groups = [...p.melds, ...form.groups], pungs = groups.filter((g) => g.type !== 'chow'), chows = groups.filter((g) => g.type === 'chow');
-      const pungIds = pungs.map((g) => g.tiles[0]), dragons = pungIds.filter((t) => t >= 31).length, winds = pungIds.filter((t) => t >= 27 && t <= 30).length;
+      const pungIds = pungs.map((g) => g.feiFor !== undefined ? g.feiFor : g.tiles[0]), dragons = pungIds.filter((t) => t >= 31).length, winds = pungIds.filter((t) => t >= 27 && t <= 30).length;
       let entries = [];
+      let calcFu = null;
       const add = (key, points) => { if (points) entries.push({ key: 'pattern.' + key, points }); };
       let extraLegal = true;
       if (isSC(id)) {
@@ -459,19 +496,22 @@
         add('kongBonus', p.melds.filter((m) => m.type === 'kong').length);
         if (e.replacement) add('replacement', 1); if (e.robbing) add('robbing', 1);
       } else if (id === 'jp') {
-        // Japanese Riichi Mahjong: requires >= 1 real Yaku; Dora adds han only after Yaku is satisfied
+        // Japanese Riichi Mahjong: requires >= 1 real Yaku; Dora / Aka-Dora / Ura-Dora add han only after Yaku is satisfied
         const concealedPungs = isMenzen && pungs.length === 4 && (e.selfDraw || form.pair === tile);
         const yakuman = s.kind === 'orphans' ? 'orphans' : concealedPungs ? 'concealedPungs' : dragons === 3 ? 'dragons' : winds === 4 ? 'winds' : winds === 3 && form.pair >= 27 && form.pair <= 30 ? 'smallWinds' : suited.size === 0 ? 'honors' : terminalOnly ? 'terminals' : nineGates ? 'nineGates' : p.melds.filter((m) => m.type === 'kong').length === 4 ? 'kongs' : null;
         let yakuHan = 0;
+        let isPinfu = false;
         if (yakuman) {
           add(yakuman, 13);
           yakuHan = 13;
+          calcFu = 0;
         } else {
           if (e.declaredReady) add('riichi', 1);
           if (e.declaredReady && e.ippatsu) add('ippatsu', 1);
           if (isMenzen && e.selfDraw) add('menzenTsumo', 1);
           if (allSimples) add('tanyao', 1);
-          if (isMenzen && chows.length === 4 && form.pair < 31 && form.pair !== 27 + e.seat && form.pair !== 27 + e.round && isPinfuWait(form, tile)) add('pinfu', 1);
+          isPinfu = isMenzen && chows.length === 4 && form.pair < 31 && form.pair !== 27 + e.seat && form.pair !== 27 + e.round && isPinfuWait(form, tile);
+          if (isPinfu) add('pinfu', 1);
           if (dragons) add('dragon', dragons);
           if (pungIds.includes(27 + e.seat)) add('seat', 1);
           if (pungIds.includes(27 + e.round)) add('round', 1);
@@ -488,9 +528,10 @@
           if (e.last) add('last', 1);
           yakuHan = sum(entries.map((x) => x.points));
           if (yakuHan < prof.min) extraLegal = false;
-          if (e.doraTile !== null && e.doraTile >= 0 && e.doraTile < 34 && s.all[e.doraTile] > 0) {
-            add('dora', s.all[e.doraTile]);
-          }
+          if (e.doraTile !== null && e.doraTile >= 0 && e.doraTile < 34 && s.all[e.doraTile] > 0) add('dora', s.all[e.doraTile]);
+          if (e.redFives > 0) add('akaDora', e.redFives);
+          if (e.declaredReady && e.uraDoraTile !== null && e.uraDoraTile >= 0 && e.uraDoraTile < 34 && s.all[e.uraDoraTile] > 0) add('uraDora', s.all[e.uraDoraTile]);
+          calcFu = calculateRiichiFu(form, p, tile, e, isPinfu, s.kind === 'pairs', isMenzen);
         }
       }
       const total = sum(entries.map((x) => x.points));
@@ -498,7 +539,8 @@
       if (!entries.length) entries = [{ key: 'pattern.plain', points: 0 }];
       const legal = extraLegal && (id === 'jp' ? fan >= prof.min : fan >= prof.min);
       const result = { fan, total: fan, entries, legal, kind: s.kind, hard: !!s.hard };
-      if (!best || (result.legal && !best.legal) || (result.legal === best.legal && (fan > best.fan || (fan === best.fan && total > best.raw)))) {
+      if (calcFu !== null) result.fu = calcFu;
+      if (!best || (result.legal && !best.legal) || (result.legal === best.legal && (fan > best.fan || (fan === best.fan && ((calcFu || 0) > (best.fu || 0) || total > best.raw))))) {
         best = { ...result, raw: total };
       }
     }
@@ -544,19 +586,25 @@
         pay(from, (2 ** f) * 2 + sbW + sbOf(from));
       }
     } else if (id === 'jp') {
-      // Han payout tiers (non-dealer base; dealer x1.5)
-      const hanScale = [0, 10, 20, 40, 70, 80, 120, 120, 160, 160, 160, 240, 240, 320];
-      const raw = hanScale[Math.min(13, Math.max(1, f))] || 10;
+      // Exact Japanese Riichi Han + Fu basic points (scaled 100 pts = 1 table credit)
+      const fu = typeof result.fu === 'number' && result.fu > 0 ? result.fu : 30;
+      let basic;
+      if (f >= 13) basic = 8000;
+      else if (f >= 11) basic = 6000;
+      else if (f >= 8) basic = 4000;
+      else if (f >= 6) basic = 3000;
+      else if (f >= 5 || (f === 4 && fu >= 40) || (f === 3 && fu >= 70)) basic = 2000;
+      else basic = Math.min(2000, fu * Math.pow(2, f + 2));
       const isDealer = !!extra.dealer;
-      const tot = isDealer ? Math.round(raw * 1.5) : raw;
       if (selfDraw) {
         const dealerSeat = typeof extra.dealerSeat === 'number' ? extra.dealerSeat : -1;
         for (const i of active) if (i !== winner) {
-          const share = isDealer ? Math.round(tot / 3) : (i === dealerSeat ? Math.round(tot / 2) : Math.round(tot / 4));
+          const share = isDealer ? Math.ceil((basic * 2) / 100) : (i === dealerSeat ? Math.ceil((basic * 2) / 100) : Math.ceil(basic / 100));
           pay(i, share);
         }
       } else {
-        pay(from, tot);
+        const ronPts = Math.ceil((basic * (isDealer ? 6 : 4)) / 100);
+        pay(from, ronPts);
       }
     } else {
       const base = 2 ** f;
@@ -584,6 +632,8 @@
       this.wildcard = null;
       this.treasure = null;
       this.doraTile = null;
+      this.uraDoraTile = null;
+      this.redFives = { 4: -1, 13: -1, 22: -1 };
       this.postWinTiles = [];
       this.swapDir = 0;
       this.riichiPot = 0;
@@ -727,7 +777,10 @@
       this.justDrawnBonuses = [];
       while (this.available() > 0) {
         const t = tail ? this.wall.pop() : this.wall.shift();
-        if (t < 34) return t;
+        if (t < 34) {
+          if (this.id === 'jp' && (t === 4 || t === 13 || t === 22) && this.redFives[t] === -1) this.redFives[t] = i;
+          return t;
+        }
         if ((isSG(this.id) || this.id === 'my3') && !initial && t < 42) {
           const seven = this.players.findIndex((q) => q.bonus.filter((x) => x < 42).length === 7);
           if (seven >= 0) {
@@ -765,7 +818,8 @@
         heaven: selfDraw && i === this.dealer && this.discards === 0 && this.kongCount === 0,
         earth: !selfDraw && this.discards === 1 && this.last && this.last.from === this.dealer && this.kongCount === 0,
         wildTile: this.wildcard, piziTile: this.profile.pizi ? this.indicator : null,
-        treasureTile: this.treasure, doraTile: this.doraTile,
+        treasureTile: this.treasure, doraTile: this.doraTile, uraDoraTile: this.uraDoraTile,
+        redFives: this.id === 'jp' ? [4, 13, 22].filter((k) => this.redFives[k] === i).length : 0,
         dealer: i === this.dealer, declaredReady: !!(pl && pl.declaredReady),
         ippatsu, houseRules: this.houseRules, ...extra
       };
@@ -863,6 +917,29 @@
       this.events.push({ kind: 'ready-declare', seat: i, mode: this.profile.readyDeclare, tile });
       this.discard(tile);
     }
+    ownFeiSwaps(i = this.turn) {
+      if (this.phase !== 'discard' || i !== this.turn || (this.id !== 'sg3' && this.id !== 'my3')) return [];
+      const p = this.players[i];
+      if (!p || p.won) return [];
+      const c = handCounts(p), out = [];
+      for (let s = 0; s < 4; s++) {
+        this.players[s].melds.forEach((m, meldIdx) => {
+          if (m.feiFor !== undefined && c[m.feiFor] > 0) out.push({ targetSeat: s, meldIdx, tile: m.feiFor });
+        });
+      }
+      return out;
+    }
+    swapFei(targetSeat, meldIdx) {
+      const i = this.turn, valid = this.ownFeiSwaps(i).find((x) => x.targetSeat === targetSeat && x.meldIdx === meldIdx);
+      if (!valid) throw Error('Illegal Fei swap');
+      const p = this.players[i], m = this.players[targetSeat].melds[meldIdx], nat = m.feiFor;
+      if (p.drawn === nat) p.drawn = 33;
+      else { p.c[nat]--; p.c[33]++; }
+      const fi = m.tiles.indexOf(33);
+      if (fi >= 0) m.tiles[fi] = nat;
+      delete m.feiFor;
+      this.events.push({ kind: 'fei-swap', seat: i, targetSeat, tile: nat });
+    }
     ownKongs(i = this.turn) {
       if (this.phase !== 'discard' || i !== this.turn || (!this.available() && !isSG(this.id) && this.id !== 'my3')) return [];
       const p = this.players[i];
@@ -903,6 +980,9 @@
       const i = this.turn, p = this.players[i];
       if ((isSG(this.id) || this.id === 'my3') && !this.available()) { this.finishDraw(); return; }
       p.c = handCounts(p); p.c[tile]--; p.drawn = null; p.lastDiscard = tile;
+      if (this.id === 'jp' && (tile === 4 || tile === 13 || tile === 22) && this.redFives[tile] === i && p.c[tile] === 0) {
+        this.redFives[tile] = -2;
+      }
       this.river[i].push(tile); this.discards++;
       if (this.id === 'gz' && tile === 18 && this.chargeChickenSeat === null) {
         this.chargeChickenSeat = i;
@@ -939,12 +1019,13 @@
           }
         }
       }
-      return { win: result, pung: canMeld && p.c[t] >= 2, kong: canMeld && p.c[t] >= 3, chows };
+      const canFeiPung = (this.id === 'sg3' || this.id === 'my3') && canMeld && p.c[t] === 1 && p.c[33] >= 1;
+      return { win: result, pung: canMeld && p.c[t] >= 2, feiPung: canFeiPung, kong: canMeld && p.c[t] >= 3, chows };
     }
     respond(i, action = 'pass', choice = 0) {
       if (this.responses[i] || !this.active().includes(i) || i === (this.last ? this.last.from : -1)) throw Error('Invalid responder');
       const o = this.claimOptions(i);
-      if (action !== 'pass' && !(action === 'win' ? o.win : action === 'pung' ? o.pung : action === 'kong' ? o.kong : action === 'chow' ? o.chows[choice] : false)) throw Error('Illegal claim');
+      if (action !== 'pass' && !(action === 'win' ? o.win : action === 'pung' ? o.pung : action === 'fei-pung' ? o.feiPung : action === 'kong' ? o.kong : action === 'chow' ? o.chows[choice] : false)) throw Error('Illegal claim');
       this.responses[i] = { action, choice, score: o.win };
       if (action !== 'win' && o.win) {
         if (isSC(this.id)) { this.players[i].passedFan = o.win.fan; this.players[i].passedTile = this.last.tile; }
@@ -970,10 +1051,11 @@
         return;
       }
       if (this.phase === 'rob') { this.completeKong(); return; }
-      const meldSeat = order.find((i) => ['kong', 'pung'].includes(this.responses[i].action)) ?? order.find((i) => this.responses[i].action === 'chow');
+      const meldSeat = order.find((i) => ['kong', 'pung', 'fei-pung'].includes(this.responses[i].action)) ?? order.find((i) => this.responses[i].action === 'chow');
       if (meldSeat !== undefined) {
         const p = this.players[meldSeat], r = this.responses[meldSeat], o = this.claimOptions(meldSeat);
         this.river[from].pop(); p.blocked = []; p.passedFan = -1; p.passedTile = null;
+        if (this.id === 'jp' && (tile === 4 || tile === 13 || tile === 22) && this.redFives[tile] === -2) this.redFives[tile] = meldSeat;
         if (this.id === 'gz' && tile === 18 && this.chargeChickenSeat === from && this.liabilityChickenSeat === null && (r.action === 'pung' || r.action === 'kong')) {
           this.liabilityChickenSeat = from;
         }
@@ -981,6 +1063,9 @@
         if (r.action === 'chow') {
           const a = o.chows[r.choice]; a.forEach((t) => p.c[t]--);
           m = { type: 'chow', tiles: [...a, tile].sort((a, b) => a - b), from, concealed: false };
+        } else if (r.action === 'fei-pung') {
+          p.c[tile]--; p.c[33]--;
+          m = { type: 'pung', tiles: [tile, tile, 33], feiFor: tile, from, concealed: false };
         } else {
           const n = r.action === 'kong' ? 3 : 2; p.c[tile] -= n;
           m = { type: r.action, tiles: Array(n + 1).fill(tile), from, concealed: false };
@@ -1079,8 +1164,17 @@
     }
     acceptWin(i, tile, selfDraw, from, result) {
       const active = this.active(), p = this.players[i];
+      let finalResult = result;
+      // Japanese Riichi: flip Ura-Dora indicator from dead wall on Riichi win before settling payout!
+      if (this.id === 'jp' && p.declaredReady && tile !== null && this.wall.length > 0) {
+        const uraInd = this.wall.pop();
+        this.postWinTiles.push(uraInd);
+        this.uraDoraTile = nextTileInSeq(uraInd, 34, false);
+        const reScored = score(this.id, p, tile, this.event(i, selfDraw, { uraDoraTile: this.uraDoraTile }));
+        if (reScored && reScored.legal) finalResult = reScored;
+      }
       const liability = (isSG(this.id) || this.id === 'my3') ? this.singaporeWinLiability(i, tile, selfDraw, from) : p.pao;
-      const delta = winPayments(this.id, i, from, selfDraw, result, active, this.stake, liability, {
+      const delta = winPayments(this.id, i, from, selfDraw, finalResult, active, this.stake, liability, {
         houseRules: this.houseRules,
         dealer: i === this.dealer,
         dealerSeat: this.dealer,
@@ -1095,7 +1189,6 @@
       p.won = true; p.winTile = tile; p.winCount = (p.winCount || 0) + 1;
       if (selfDraw && p.drawn !== null) {
         if (this.profile.bloodRiver) {
-          // Blood-River: keep the winning tile in hand? No, move won draw into river so hand remains 13 tiles for continued play!
           this.river[i].push(p.drawn);
           p.drawn = null;
         } else {
@@ -1103,7 +1196,7 @@
         }
       }
       this.winners.push(i);
-      this.events.push({ kind: 'win', winner: i, from, tile, selfDraw, result, delta });
+      this.events.push({ kind: 'win', winner: i, from, tile, selfDraw, result: finalResult, delta });
       // Post-win wall flips: Guangdong/Hongzhong Horses (买马/扎码), Changsha Birds (扎鸟), Guizhou Catch-Chicken (捉鸡), Shanghai Fly (飞苍蝇)
       const payers = selfDraw ? active.filter((j) => j !== i) : [from];
       if (this.profile.horses) {
@@ -1177,7 +1270,8 @@
         v: 2, id: this.id, seed: this.seed, stake: this.stake, dealer: this.dealer, round: this.round,
         houseRules: this.houseRules ? { ...this.houseRules } : null,
         manualDrawSeat: this.manualDrawSeat, pendingReplacement: this.pendingReplacement,
-        indicator: this.indicator, wildcard: this.wildcard, treasure: this.treasure, doraTile: this.doraTile,
+        indicator: this.indicator, wildcard: this.wildcard, treasure: this.treasure, doraTile: this.doraTile, uraDoraTile: this.uraDoraTile,
+        redFives: { ...this.redFives },
         swapDir: this.swapDir, riichiPot: this.riichiPot,
         chargeChickenSeat: this.chargeChickenSeat, liabilityChickenSeat: this.liabilityChickenSeat,
         defaultSideBet: this.defaultSideBet,
@@ -1200,7 +1294,8 @@
       if (!data || ![1, 2].includes(data.v) || !PROFILES[data.id] || !Array.isArray(data.players) || data.players.length !== 4) throw Error('Invalid table snapshot');
       const t = new Table(data.id, { rng: opts.rng || null, seed: data.seed || null, stake: data.stake, dealer: data.dealer, round: data.round, manualDrawSeat: data.manualDrawSeat ?? null, houseRules: data.houseRules || null, sideBet: data.defaultSideBet });
       t.pendingReplacement = !!data.pendingReplacement;
-      t.indicator = data.indicator ?? null; t.wildcard = data.wildcard ?? null; t.treasure = data.treasure ?? null; t.doraTile = data.doraTile ?? null;
+      t.indicator = data.indicator ?? null; t.wildcard = data.wildcard ?? null; t.treasure = data.treasure ?? null; t.doraTile = data.doraTile ?? null; t.uraDoraTile = data.uraDoraTile ?? null;
+      if (data.redFives) t.redFives = { ...data.redFives };
       t.swapDir = data.swapDir || 0; t.riichiPot = data.riichiPot || 0;
       t.chargeChickenSeat = data.chargeChickenSeat ?? null; t.liabilityChickenSeat = data.liabilityChickenSeat ?? null;
       t.postWinTiles = Array.isArray(data.postWinTiles) ? data.postWinTiles.slice() : [];
@@ -1525,7 +1620,7 @@
 
   return {
     PROFILES, resolveProfile, createRng, randomSeed, Table, deckFor, player, counts, tilesOf,
-    handCounts, shape, score, winPayments, decompositions, shantenStandard, shantenPairs,
+    handCounts, shape, score, calculateRiichiFu, winPayments, decompositions, shantenStandard, shantenPairs,
     shantenOrphans, shantenFor, acceptanceFor, rankDiscards, estimateDiscardDanger,
     evaluateCallDecision, chooseSmartDiscard
   };

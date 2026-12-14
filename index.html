@@ -430,7 +430,14 @@
   .house-rules-grid select { min-height: 36px; font-size: 16px; }
   .house-rules-grid input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); }
   .riichi-stick { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border-radius: 999px; background: rgba(255,248,230,0.92); color: #8f1d14; font-weight: 800; font-size: 10.5px; border: 1px solid #c43228; }
-  @media (max-width: 700px) { .lab-def-grid { grid-template-columns: 1fr; } }
+  .tile.aka-tile::after { content: "赤"; position: absolute; bottom: 2px; right: 2px; background: #c43228; color: #fff8ea; font: 800 9px/1 var(--sans); padding: 1px 3px; border-radius: 3px; pointer-events: none; }
+  .tour-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 8px 0 6px; padding: 10px 13px; border-radius: 11px; background: linear-gradient(135deg, rgba(224,190,104,0.14), rgba(59,194,148,0.1)); border: 1px solid rgba(224,190,104,0.45); }
+  .tour-body { flex: 1 1 220px; min-width: 0; font-size: 13px; line-height: 1.42; color: var(--ivory); }
+  .tour-body b { color: var(--gold-bright); margin-right: 6px; }
+  .tour-step-badge { display: inline-block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; padding: 1px 7px; border-radius: 999px; background: rgba(224,190,104,0.22); color: var(--gold-bright); margin-right: 6px; }
+  .tour-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .tour-actions .btn { min-height: 36px; padding: 5px 10px; font-size: 12.5px; }
+  @media (max-width: 700px) { .lab-def-grid { grid-template-columns: 1fr; } .tour-banner { padding: 8px 10px; } .tour-body { font-size: 12.5px; } }
   .seat-you-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
   .seat-you-head .meld { display: inline-flex; gap: 2px; align-items: center; }
   .seat-you-head .melds { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -572,6 +579,7 @@
     .controls-bar:not([data-opts-open="true"]) #tb-replay,
     .controls-bar:not([data-opts-open="true"]) #tb-seed-btn,
     .controls-bar:not([data-opts-open="true"]) #tb-hr-toggle,
+    .controls-bar:not([data-opts-open="true"]) #tb-tour-btn,
     .controls-bar:not([data-opts-open="true"]) #tb-choose-draws { display: none; }
     .controls-bar:not([data-opts-open="true"]) .controls-actions { margin-top: 0; padding-top: 0; border-top: 0; }
     .controls-actions { gap: 6px; }
@@ -754,6 +762,13 @@
   <section id="table-section">
     <h2><span data-i18n="tb.h"></span><small data-i18n="tb.sub"></small></h2>
     <p id="regional-profile" class="caption"></p>
+    <div class="tour-banner" id="tour-banner" hidden>
+      <div class="tour-body"><span class="tour-step-badge" id="tour-badge">1/3</span><b id="tour-title"></b><span id="tour-desc"></span></div>
+      <div class="tour-actions">
+        <button type="button" class="btn sm" id="tour-next"></button>
+        <button type="button" class="btn quiet sm" id="tour-skip"></button>
+      </div>
+    </div>
     <div class="controls-bar" id="tb-controls-bar" data-opts-open="false">
       <div class="controls">
         <label><span data-i18n="tb.bank"></span><select id="tb-bank"><option value="200">200</option><option value="1000" selected>1,000</option><option value="5000">5,000</option><option value="20000">20,000</option></select></label>
@@ -772,6 +787,7 @@
         <button type="button" class="btn quiet" id="tb-replay" disabled data-i18n="tb.replay"></button>
         <button type="button" class="btn quiet" id="tb-hr-toggle" aria-expanded="false" data-i18n="tb.houserules"></button>
         <button type="button" class="btn quiet" id="tb-seed-btn" data-i18n="tb.seed"></button>
+        <button type="button" class="btn quiet" id="tb-tour-btn" data-i18n="tour.btn"></button>
         <button type="button" class="btn quiet" id="tb-choose-draws" aria-pressed="false" aria-describedby="tb-choose-help" data-i18n="tb.choose.draws"></button>
         <button type="button" class="btn quiet" id="tb-reset" data-i18n="tb.reset"></button>
         <button type="button" class="btn quiet tb-opts-btn" id="tb-opts-toggle" aria-expanded="false" data-i18n="tb.opts"></button>
@@ -932,6 +948,7 @@
         <label id="sc-bonus-wrap"><span data-i18n="sc.bonus"></span><select id="sc-bonus"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="8">8</option></select></label>
         <label id="sc-miss-wrap" hidden><span data-i18n="sc.missing"></span><select id="sc-miss"><option value="0" data-i18n="suit.wan"></option><option value="1" data-i18n="suit.tong"></option><option value="2" selected data-i18n="suit.tiao"></option></select></label>
         <label id="sc-open-wrap" hidden><span data-i18n="sc.openmeld"></span><select id="sc-open"><option value="1" data-i18n="sc.openmeld.yes"></option><option value="0" data-i18n="sc.openmeld.no"></option></select></label>
+        <label id="sc-red5-wrap" hidden><span data-i18n="sc.red5"></span><select id="sc-red5"><option value="0">0</option><option value="1" selected>1</option><option value="2">2</option><option value="3">3</option></select></label>
         <button type="button" class="btn quiet sm" id="sc-clear" data-i18n="sc.clear"></button>
         <button type="button" class="btn quiet sm" id="sc-share" data-i18n="sc.share"></button>
         <button type="button" class="btn quiet sm" id="sc-load" data-i18n="sc.load"></button>
@@ -2071,7 +2088,25 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.hz": "Hongzhong Wildcard Self-Draw",
     "sc.preset.my3": "Malaysian 3P Fei Flush",
     "sc.preset.riichi": "Riichi + Tanyao + Pinfu",
-    "sc.preset.yakuman": "Thirteen Orphans Yakuman"
+    "sc.preset.yakuman": "Thirteen Orphans Yakuman",
+    "tour.btn": "Quick guide",
+    "tour.next": "Next",
+    "tour.done": "Got it",
+    "tour.skip": "Skip",
+    "tour.1.h": "Pick your hometown rules",
+    "tour.1.d": "Switch among 23 regional rule sets above and fine-tune Family House Rules anytime.",
+    "tour.2.h": "Read live odds as you play",
+    "tour.2.d": "Tap once to inspect outs and highlight matching tiles across the table; tap again to discard.",
+    "tour.3.h": "Review & train between hands",
+    "tour.3.d": "Check post-hand reviews, try the Daily 5-Hand Challenge, or drill Flush Waits and Defense below.",
+    "tb.feipung": "Fei Pung ({tile})",
+    "tb.feiswap": "Reclaim Fei ({tile})",
+    "tb.postwin.uradora": "Ura-Dora indicator",
+    "tb.fu": "fu",
+    "sc.red5": "Red 5s (Aka-Dora)",
+    "pattern.akaDora": "Red 5 (Aka-Dora)",
+    "pattern.uraDora": "Ura-Dora",
+    "event.fei-swap": "Reclaimed Fei wildcard"
   },
   "zh-Hans": {
     "nav.table": "牌桌",
@@ -2741,7 +2776,25 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.hz": "红中百搭自摸",
     "sc.preset.my3": "马来三人飞清一色",
     "sc.preset.riichi": "立直＋断幺＋平和",
-    "sc.preset.yakuman": "国士无双役满"
+    "sc.preset.yakuman": "国士无双役满",
+    "tour.btn": "新手导览",
+    "tour.next": "下一步",
+    "tour.done": "开始实战",
+    "tour.skip": "跳过",
+    "tour.1.h": "选择家乡规则",
+    "tour.1.d": "在顶部切换 23 种地区玩法，并可随时通过「家规微调」对齐自家桌规。",
+    "tour.2.h": "边打边看实时牌效",
+    "tour.2.d": "点按一次查看进张并高亮牌桌同张，再次点按即可打出；手机上方实时显示胜率走势。",
+    "tour.3.h": "赛后复盘与专项特训",
+    "tour.3.d": "每局结束后查看复盘建议，还可挑战「每日五题」、清一色速算与防守避炮训练。",
+    "tb.feipung": "飞碰（{tile}）",
+    "tb.feiswap": "换回飞牌（{tile}）",
+    "tb.postwin.uradora": "里宝牌指示牌",
+    "tb.fu": "符",
+    "sc.red5": "红五（赤宝牌）",
+    "pattern.akaDora": "赤宝牌（红五）",
+    "pattern.uraDora": "里宝牌",
+    "event.fei-swap": "换回飞牌百搭"
   },
   "zh-Hant": {
     "nav.table": "牌桌",
@@ -3411,7 +3464,25 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "sc.preset.hz": "紅中百搭自摸",
     "sc.preset.my3": "馬來三人飛清一色",
     "sc.preset.riichi": "立直＋斷幺＋平和",
-    "sc.preset.yakuman": "國士無雙役滿"
+    "sc.preset.yakuman": "國士無雙役滿",
+    "tour.btn": "新手導覽",
+    "tour.next": "下一步",
+    "tour.done": "開始實戰",
+    "tour.skip": "略過",
+    "tour.1.h": "選擇家鄉規則",
+    "tour.1.d": "在頂部切換 23 種地區玩法，並可隨時透過「家規微調」對齊自家桌規。",
+    "tour.2.h": "邊打邊看即時牌效",
+    "tour.2.d": "點按一次查看進張並高亮牌桌同張，再次點按即可打出；手機上方即時顯示勝率走勢。",
+    "tour.3.h": "賽後覆盤與專項特訓",
+    "tour.3.d": "每局結束後查看覆盤建議，還可挑戰「每日五題」、清一色速算與防守避炮訓練。",
+    "tb.feipung": "飛碰（{tile}）",
+    "tb.feiswap": "換回飛牌（{tile}）",
+    "tb.postwin.uradora": "裡寶牌指示牌",
+    "tb.fu": "符",
+    "sc.red5": "紅五（赤寶牌）",
+    "pattern.akaDora": "赤寶牌（紅五）",
+    "pattern.uraDora": "裡寶牌",
+    "event.fei-swap": "換回飛牌百搭"
   }
 };
   let lang = 'en';
@@ -4881,11 +4952,14 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         b.textContent = (lang === 'en' ? 'R·' : '听·') + tenpaiBadges.get(tid);
         elTile.appendChild(b);
       };
+      const akaOwned = (variant === 'jp' && regionalTable && regionalTable.redFives) ? { 4: regionalTable.redFives[4] === 0, 13: regionalTable.redFives[13] === 0, 22: regionalTable.redFives[22] === 0 } : {};
+      const akaMarked = {};
       ids.forEach((id, idx) => {
         const e = tileEl(id);
         if (doDealAnim) { e.classList.add('deal-in'); e.style.animationDelay = (idx * 16) + 'ms'; }
         if (id === coachBest) e.classList.add('best');
         if (wilds.includes(id)) e.classList.add('wild-tile');
+        if (akaOwned[id] && !akaMarked[id]) { e.classList.add('aka-tile'); akaMarked[id] = true; }
         if (pendingHuman?.type === 'swap3' && swap3Sel.includes(idx)) e.classList.add('swap-sel');
         attachBadge(e, id);
         wireHandTile(e, id, false, idx);
@@ -4895,6 +4969,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         const e = tileEl(p.drawn, 'drawn');
         if (p.drawn === coachBest) e.classList.add('best');
         if (wilds.includes(p.drawn)) e.classList.add('wild-tile');
+        if (akaOwned[p.drawn] && !akaMarked[p.drawn]) { e.classList.add('aka-tile'); akaMarked[p.drawn] = true; }
         attachBadge(e, p.drawn);
         wireHandTile(e, p.drawn, true, -1);
         hand.appendChild(e);
@@ -5107,10 +5182,11 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       const winPart = last.tile !== null ? `<span class="b-sep"></span><span class="tile">${tileSVG(last.tile)}</span>` : '';
       const bonusPart = wp.bonus.length ? `<span class="b-sep"></span>` + wp.bonus.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('') : '';
       handHTML = `<div class="b-hand">${concealed.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('')}${winPart}${meldTiles}${bonusPart}</div>`;
-      chipsHTML = `<div class="b-chips">${last.result.entries.map((e) => `<span class="b-chip">${t(e.key)}<b>+${e.points}</b></span>`).join('')}<span class="b-chip"><b>${last.result.total} ${t('tb.unit.' + variant)}</b></span></div>`;
+      const fuBadge = last.result.fu ? ` · ${last.result.fu} ${t('tb.fu')}` : '';
+      chipsHTML = `<div class="b-chips">${last.result.entries.map((e) => `<span class="b-chip">${t(e.key)}<b>+${e.points}</b></span>`).join('')}<span class="b-chip"><b>${last.result.total} ${t('tb.unit.' + variant)}${fuBadge}</b></span></div>`;
       if (regionalTable?.postWinTiles?.length) {
         const prof = activeProfile();
-        const pwKey = prof.horses ? 'tb.postwin.horses' : prof.birds ? 'tb.postwin.birds' : prof.fly ? 'tb.postwin.fly' : 'tb.postwin.chicken';
+        const pwKey = variant === 'jp' ? 'tb.postwin.uradora' : prof.horses ? 'tb.postwin.horses' : prof.birds ? 'tb.postwin.birds' : prof.fly ? 'tb.postwin.fly' : 'tb.postwin.chicken';
         postWinHTML = `<div class="b-postwin"><span>${t(pwKey)}:</span>${regionalTable.postWinTiles.map((id) => `<span class="tile">${tileSVG(id)}</span>`).join('')}</div>`;
       }
     }
@@ -5265,6 +5341,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
         }
         if (regionalTable.phase === 'discard') {
           const i = T.turn, p = T.players[i], win = regionalTable.selfScore(), kongs = regionalTable.ownKongs();
+          const feiSwaps = regionalTable.ownFeiSwaps(i);
           const readyTiles = regionalTable.canDeclareReadyOptions(i);
           let action;
           if (i === 0 && !T.auto) {
@@ -5273,6 +5350,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
             regionalControls();
             showClaims({ win: !!win?.legal });
             const choices = kongs.map((k) => ({ label: t('tb.kong.' + k.type, { tile: tileName(k.tile) }), value: { kong: k } }));
+            for (const sw of feiSwaps) choices.push({ label: t('tb.feiswap', { tile: tileName(sw.tile) }), value: { feiSwap: sw } });
             if (readyTiles.length && activeProfile().readyDeclare) {
               const rMode = activeProfile().readyDeclare;
               choices.push({ label: t('tb.ready.' + rMode, { t: tileName(readyTiles[0]) }), value: { declareReady: readyTiles[0] } });
@@ -5286,9 +5364,10 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
             }
           } else {
             const smartKong = kongs.find((k) => k.type !== 'special' || k.tile !== regionalTable.wildcard || handCounts(p)[k.tile] >= 2);
-            action = win?.legal ? 'win' : (readyTiles.length && variant === 'jp' ? { declareReady: readyTiles[0] } : smartKong ? { kong: smartKong } : chooseDiscard(i));
+            action = win?.legal ? 'win' : (feiSwaps.length ? { feiSwap: feiSwaps[0] } : readyTiles.length && variant === 'jp' ? { declareReady: readyTiles[0] } : smartKong ? { kong: smartKong } : chooseDiscard(i));
           }
           if (action === 'win') { regionalTable.winSelf(); continue; }
+          if (action?.feiSwap) { callout(t('event.fei-swap')); SFX.meld(); regionalTable.swapFei(action.feiSwap.targetSeat, action.feiSwap.meldIdx); continue; }
           if (action?.declareReady !== undefined) { callout(t('event.ready-declare')); SFX.meld(); regionalTable.declareReady(action.declareReady); continue; }
           if (action?.kong) { callout(t('tb.callout.kong')); SFX.meld(); regionalTable.declareKong(action.kong.tile, action.kong.type); continue; }
           if (!regionalTable.legalDiscards().includes(action)) continue;
@@ -5303,9 +5382,10 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
           for (let step = 1; step < 4; step++) {
             const i = (from + step) % 4; if (!activeSeats.includes(i)) continue;
             const opts = regionalTable.claimOptions(i); let answer;
-            if (i === 0 && !T.auto && (opts.win || opts.pung || opts.kong || opts.chows.length)) {
+            if (i === 0 && !T.auto && (opts.win || opts.pung || opts.feiPung || opts.kong || opts.chows.length)) {
               showClaims({ win: !!opts.win, pung: opts.pung, pass: true });
               const choices = opts.chows.map((a, k) => ({ label: t('tb.chow.choice', { tiles: a.map(tileName).join(' + ') }), value: { action: 'chow', choice: k } }));
+              if (opts.feiPung) choices.unshift({ label: t('tb.feipung', { tile: tileName(claimTile) }), value: { action: 'fei-pung' } });
               if (opts.kong) choices.unshift({ label: t('tb.kong'), value: { action: 'kong' } }); extraChoices(choices);
               setTbMsg(() => t(regionalTable.phase === 'rob' ? 'tb.rob' : 'tb.msg.claim', { p: seatName(from), t: tileName(claimTile) }));
               const a = await waitHuman('claim'); if (run !== tableRun || !T.running) return; showClaims({}); extraChoices([]); answer = typeof a === 'string' ? { action: a } : a;
@@ -5956,6 +6036,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     $('sc-bonus-wrap').hidden = prof.bonus === 0;
     $('sc-miss-wrap').hidden = variant !== 'sc' && variant !== 'xl';
     $('sc-open-wrap').hidden = !prof.openRequired;
+    if ($('sc-red5-wrap')) $('sc-red5-wrap').hidden = variant !== 'jp';
     const first = (SCORER_PRESETS[variant] || SCORER_PRESETS.cn)[0];
     scorerLoadPreset(first);
   }
@@ -6055,6 +6136,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       wildTile: scPresetMeta.wildTile ?? null,
       piziTile: scPresetMeta.piziTile ?? null,
       treasureTile: scPresetMeta.treasureTile ?? null,
+      redFives: variant === 'jp' ? Number($('sc-red5')?.value || 0) : 0,
       dealer: seatW === 0
     });
     if (!res) {
@@ -6072,10 +6154,11 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     const activeSeats = prof.seats === 3 ? [0, 1, 3] : [0, 1, 2, 3];
     const deltas = RegionalMahjong.winPayments(variant, 0, selfDraw ? 0 : 1, selfDraw, res, activeSeats, stake(), null);
     const oppSummary = activeSeats.filter((i) => i !== 0).map((i) => (deltas[i] > 0 ? '+' : '') + money(deltas[i])).join(' / ');
+    const fuText = res.fu ? ` · ${res.fu} ${t('tb.fu')}` : '';
     out.className = 'scorer-out legal';
-    out.innerHTML = `<b style="color:var(--jade);font-size:17px">${t('sc.legal', { total: res.total, unit: t('tb.unit.' + variant) })}</b><div class="scorer-chips">${chips}</div><p class="caption" style="margin-top:10px;color:var(--ivory-dim)">${t('sc.payout', { stake: stake(), you: '+' + money(deltas[0]), opp: oppSummary })}</p>`;
+    out.innerHTML = `<b style="color:var(--jade);font-size:17px">${t('sc.legal', { total: res.total, unit: t('tb.unit.' + variant) })}${fuText}</b><div class="scorer-chips">${chips}</div><p class="caption" style="margin-top:10px;color:var(--ivory-dim)">${t('sc.payout', { stake: stake(), you: '+' + money(deltas[0]), opp: oppSummary })}</p>`;
   }
-  ['sc-self', 'sc-seat', 'sc-round', 'sc-bonus', 'sc-miss', 'sc-open'].forEach((id) => $(id)?.addEventListener('change', renderScorer));
+  ['sc-self', 'sc-seat', 'sc-round', 'sc-bonus', 'sc-miss', 'sc-open', 'sc-red5'].forEach((id) => $(id)?.addEventListener('change', renderScorer));
   $('sc-clear').addEventListener('click', () => { scTiles = []; scPresetMeta = {}; SFX.click(); renderScorer(); });
   $('sc-share')?.addEventListener('click', () => {
     const code = 'ME1:' + variant + ':' + scTiles.join(',') + ':' + $('sc-self').value + ':' + ($('sc-bonus')?.value || '0');
@@ -6096,6 +6179,32 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     if (parts[4] && $('sc-bonus')) $('sc-bonus').value = parts[4];
     renderScorer();
   });
+
+  // ---------- 3-step beginner walkthrough (non-blocking, dismissible) ----------
+  const TOUR_KEY = 'mahjong-tour-seen-v1';
+  let tourStep = 1, tourOpen = false;
+  try { tourOpen = localStorage.getItem(TOUR_KEY) !== 'true'; } catch (_) { tourOpen = false; }
+  function renderTour() {
+    const box = $('tour-banner'); if (!box) return;
+    box.hidden = !tourOpen;
+    if (!tourOpen) return;
+    $('tour-badge').textContent = tourStep + '/3';
+    $('tour-title').textContent = t('tour.' + tourStep + '.h');
+    $('tour-desc').textContent = t('tour.' + tourStep + '.d');
+    $('tour-next').textContent = t(tourStep >= 3 ? 'tour.done' : 'tour.next');
+    $('tour-skip').textContent = t('tour.skip');
+  }
+  function closeTour() {
+    tourOpen = false;
+    try { localStorage.setItem(TOUR_KEY, 'true'); } catch (_) {}
+    renderTour();
+  }
+  $('tour-next')?.addEventListener('click', () => {
+    if (tourStep >= 3) closeTour();
+    else { tourStep++; renderTour(); }
+  });
+  $('tour-skip')?.addEventListener('click', closeTour);
+  $('tb-tour-btn')?.addEventListener('click', () => { tourStep = 1; tourOpen = true; renderTour(); });
 
   // ---------- language application ----------
   function applyLang(l) {
@@ -6131,7 +6240,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     if (lastReview && !$('review').hidden) renderReview(...lastReview);
     $('o-hover').textContent = t('tb.hover');
     renderDash(); regionalControls(); refreshRegionalChoices();
-    renderDrill(); renderScorer();
+    renderDrill(); renderScorer(); renderTour();
     if (window.MahjongLabs) window.MahjongLabs.refreshAll();
     if (lastMsg) setMsg(lastMsg.text, lastMsg.cls);
     try { localStorage.setItem('mahjong-lang', l); } catch (e) { /* ignore */ }
