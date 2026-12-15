@@ -444,6 +444,10 @@
   .tour-actions .btn { min-height: 36px; padding: 5px 10px; font-size: 12.5px; }
   @media (max-width: 700px) { .lab-def-grid { grid-template-columns: 1fr; } .tour-banner { padding: 8px 10px; } .tour-body { font-size: 12.5px; } }
   /* Mahjong Academy & Quantitative Strategy Lab */
+  :root { --acad-safe: #3ce2ad; --acad-danger: #f07b6e; --acad-subpanel: rgba(0,0,0,0.16); }
+  html[data-skin="ivory"], html[data-skin="ft"] { --acad-safe: #0d6a49; --acad-danger: #a82018; --acad-subpanel: rgba(28,37,33,0.055); }
+  html[data-skin="ivory"] .lab-tabs, html[data-skin="ft"] .lab-tabs, html[data-skin="ivory"] .house-rules-box, html[data-skin="ft"] .house-rules-box, html[data-skin="ivory"] .lab-def-box, html[data-skin="ft"] .lab-def-box { background: var(--acad-subpanel); }
+  html[data-skin="ivory"] .lab-tabs button[aria-selected="true"], html[data-skin="ft"] .lab-tabs button[aria-selected="true"], html[data-skin="ivory"] .acad-active-pill, html[data-skin="ft"] .acad-active-pill, html[data-skin="ivory"] .acad-rank-step.current, html[data-skin="ft"] .acad-rank-step.current { color: #fffdf8; }
   .acad-lead { font-size: 14.5px; line-height: 1.55; color: var(--ivory-dim); margin: 0 0 14px; }
   .acad-sub { font-size: 13px; color: var(--ivory-mute); margin: 2px 0 12px; }
   .acad-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: var(--panel); }
@@ -463,43 +467,43 @@
   .acad-bar-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.4fr) 30px; gap: 8px; align-items: center; font-size: 12.5px; }
   .acad-bar-lbl { color: var(--ivory-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .acad-bar-track { height: 9px; border-radius: 999px; background: rgba(128,128,128,0.22); overflow: hidden; }
-  .acad-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3ce2ad, var(--gold)); }
+  .acad-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--acad-safe), var(--gold)); }
   .acad-bar-val { font-family: var(--mono); font-weight: 700; text-align: right; color: var(--gold); }
   .acad-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .acad-form-grid label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--ivory-mute); }
   .acad-form-grid select { width: 100%; font-size: 16px; min-height: 40px; }
   .acad-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-  .acad-kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: rgba(0,0,0,0.14); }
+  .acad-kpi { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--acad-subpanel); }
   .acad-kpi.accent { border-color: var(--gold); background: rgba(224,190,104,0.1); }
   .acad-kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ivory-mute); font-weight: 700; }
   .acad-kpi .val { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ivory); margin-top: 2px; font-variant-numeric: tabular-nums; }
   .acad-kpi.accent .val { color: var(--gold); }
   .acad-kpi .sub { font-size: 12px; color: var(--ivory-dim); margin-top: 2px; }
-  .acad-formula { font-family: var(--mono); font-size: 12.5px; margin-top: 10px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(0,0,0,0.18); color: var(--ivory-dim); overflow-x: auto; white-space: nowrap; }
+  .acad-formula { font-family: var(--mono); font-size: 12.5px; margin-top: 10px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--acad-subpanel); color: var(--ivory-dim); overflow-x: auto; white-space: nowrap; }
   .acad-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: 10px; margin: 10px 0 6px; border: 1px solid var(--line-strong); }
   .acad-verdict.push { background: rgba(46,184,134,0.16); border-color: rgba(46,184,134,0.55); }
   .acad-verdict.pivot { background: rgba(224,190,104,0.16); border-color: rgba(224,190,104,0.55); }
-  .acad-verdict.fold { background: rgba(212,72,62,0.18); border-color: rgba(212,72,62,0.55); }
+  .acad-verdict.fold { background: rgba(212,72,62,0.16); border-color: rgba(212,72,62,0.55); }
   .acad-verdict-badge { font-weight: 800; font-size: 13.5px; color: var(--ivory); }
   .acad-verdict-note { font-size: 13px; color: var(--ivory-dim); }
   .acad-frontier { margin-top: 10px; }
   .acad-frontier-track { position: relative; height: 10px; border-radius: 999px; background: rgba(128,128,128,0.24); overflow: visible; }
   .acad-frontier-fill { height: 100%; border-radius: 999px; }
-  .acad-frontier-fill.push { background: #3ce2ad; }
+  .acad-frontier-fill.push { background: var(--acad-safe); }
   .acad-frontier-fill.pivot { background: var(--gold); }
-  .acad-frontier-fill.fold { background: #e05a4e; }
+  .acad-frontier-fill.fold { background: var(--acad-danger); }
   .acad-frontier-mark { position: absolute; top: -4px; width: 3px; height: 18px; border-radius: 2px; background: var(--ivory); transform: translateX(-50%); box-shadow: 0 0 6px rgba(0,0,0,0.5); }
   .acad-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .acad-table th, .acad-table td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
   .acad-table th { color: var(--gold); font-size: 12px; font-weight: 700; }
   .acad-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .acad-table tr.tier-safe td:nth-child(3) { color: #3ce2ad; }
+  .acad-table tr.tier-safe td:nth-child(3) { color: var(--acad-safe); }
   .acad-table tr.tier-mid td:nth-child(3) { color: var(--gold); }
-  .acad-table tr.tier-danger td:nth-child(3) { color: #f07b6e; }
+  .acad-table tr.tier-danger td:nth-child(3) { color: var(--acad-danger); }
   .acad-table tr.acad-you-row { background: rgba(224,190,104,0.09); }
   .acad-table tr.acad-ai-row { background: rgba(60,226,173,0.08); }
   .acad-findings { display: grid; gap: 10px; margin-top: 8px; }
-  .acad-finding { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: rgba(0,0,0,0.1); }
+  .acad-finding { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--acad-subpanel); }
   .acad-num { font-family: var(--mono); font-weight: 800; font-size: 13px; color: var(--gold); background: rgba(224,190,104,0.14); border-radius: 7px; padding: 4px 0; text-align: center; }
   .acad-finding b { display: block; font-size: 13.8px; color: var(--ivory); margin-bottom: 3px; }
   .acad-finding p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ivory-dim); }
@@ -513,13 +517,14 @@
   .acad-pb-card ul { margin: 0; padding-left: 17px; font-size: 13px; line-height: 1.5; color: var(--ivory-dim); }
   .acad-pb-card li { margin: 5px 0; }
   .acad-pb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-  .acad-radar-wrap { display: grid; grid-template-columns: minmax(220px, 310px) minmax(0, 1fr); gap: 16px; align-items: center; }
-  .acad-radar-svg { width: 100%; max-width: 310px; height: auto; color: var(--ivory); display: block; margin: 0 auto; }
+  .acad-radar-wrap { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: 16px; align-items: center; }
+  .acad-radar-svg { width: 100%; max-width: 340px; height: auto; color: var(--ivory); display: block; margin: 0 auto; }
   .acad-rank-ladder { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
   .acad-rank-step { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--ivory-mute); }
-  .acad-rank-step.done { border-color: rgba(60,226,173,0.45); color: #3ce2ad; }
+  .acad-rank-step.done { border-color: var(--acad-safe); color: var(--acad-safe); }
   .acad-rank-step.current { background: var(--gold); color: #241b03; border-color: var(--gold); }
   @media (max-width: 780px) { .acad-two-col, .acad-pb-grid, .acad-radar-wrap { grid-template-columns: 1fr; } .acad-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .acad-tl-item { grid-template-columns: 1fr; gap: 4px; } }
+  @media (max-width: 700px) { .lab-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .lab-tabs::-webkit-scrollbar { display: none; } .lab-tabs button { flex: 0 0 auto; white-space: nowrap; padding: 6px 11px; } }
   .seat-you-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; }
   .seat-you-head .meld { display: inline-flex; gap: 2px; align-items: center; }
   .seat-you-head .melds { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -796,6 +801,8 @@
   }
   @media (max-width: 520px) { body { font-size: 15px; } h2 { font-size: 20px; } .readout .val, .stat .val, .game-stats .val { font-size: 20px; } .game { padding: 12px; } }
   @media (max-width: 350px) { .mobile-hud { grid-template-columns: 1fr; } .mhud-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mhud-stat { flex-direction: column; align-items: center; padding: 3px 4px; gap: 1px; } .mhud-stat .v { font-size: 12.5px; } }
+  @media (max-width: 700px) { .sound-btn { min-height: 36px; padding: 5px 9px; font-size: 12px; } }
+  @media (max-width: 360px) { .app-nav a { font-size: 10px; padding: 8px 1px; letter-spacing: -0.02em; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 
@@ -813,8 +820,9 @@
           <button type="button" data-lang="zh-Hant" aria-pressed="false">繁體中文</button>
         </div>
         <div class="toggle" role="group" id="variant-toggle" aria-label="Rules"></div>
-        <select id="region-select" class="region-select" aria-label="All 19 regions"></select>
+        <select id="region-select" class="region-select" aria-label="All 23 regions"></select>
         <button type="button" class="sound-btn" id="sound-toggle" aria-pressed="true"><span id="sound-icon" aria-hidden="true">♪</span><span data-i18n="ui.sound"></span></button>
+        <button type="button" class="sound-btn" id="voice-toggle" aria-pressed="false"><span id="voice-icon" aria-hidden="true">○</span><span data-i18n="ui.voice"></span></button>
       </div>
     </div>
     <div class="hero-grid">
@@ -993,6 +1001,7 @@
         <button type="button" role="tab" id="lab-tab-call" aria-selected="false">Call or Pass</button>
         <button type="button" role="tab" id="lab-tab-pushfold" aria-selected="false">Push-Fold EV</button>
         <button type="button" role="tab" id="lab-tab-blocks" aria-selected="false">Five-Block</button>
+        <button type="button" role="tab" id="lab-tab-mistakes" aria-selected="false">Mistake Bank</button>
       </div>
       <div id="lab-panel-eff">
         <div class="drill-head">
@@ -1020,6 +1029,7 @@
       <div id="lab-panel-call" hidden><div id="lab-call-host"></div></div>
       <div id="lab-panel-pushfold" hidden><div id="lab-pf-host"></div></div>
       <div id="lab-panel-blocks" hidden><div id="lab-blocks-host"></div></div>
+      <div id="lab-panel-mistakes" hidden><div id="lab-mistakes-host"></div></div>
     </div>
   </section>
 
@@ -1053,12 +1063,14 @@
     <h2><span data-i18n="acad.h"></span><small data-i18n="acad.sub"></small></h2>
     <div class="lab-card">
       <div class="lab-tabs" role="tablist">
+        <button type="button" role="tab" id="acad-tab-starter" aria-selected="false"></button>
         <button type="button" role="tab" id="acad-tab-history" aria-selected="true"></button>
         <button type="button" role="tab" id="acad-tab-math" aria-selected="false"></button>
         <button type="button" role="tab" id="acad-tab-ev" aria-selected="false"></button>
         <button type="button" role="tab" id="acad-tab-ai" aria-selected="false"></button>
         <button type="button" role="tab" id="acad-tab-playbooks" aria-selected="false"></button>
       </div>
+      <div id="acad-panel-starter" hidden></div>
       <div id="acad-panel-history"></div>
       <div id="acad-panel-math" hidden></div>
       <div id="acad-panel-ev" hidden></div>
@@ -1514,10 +1526,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </details>
 </section>
 
-<script src="assets/mcr-scorer.js?v=d0c7076239"></script>
-<script src="assets/regional-engine.js?v=d0c7076239"></script>
-<script src="assets/training-labs.js?v=d0c7076239"></script>
-<script src="assets/academy.js?v=d0c7076239"></script>
+<script src="assets/mcr-scorer.js?v=a0aa469dc6"></script>
+<script src="assets/regional-engine.js?v=a0aa469dc6"></script>
+<script src="assets/training-labs.js?v=a0aa469dc6"></script>
+<script src="assets/academy.js?v=a0aa469dc6"></script>
 <script>
 window.addEventListener('error', function (e) { var m = document.getElementById('g-msg'); if (m) { m.textContent = 'Script error: ' + e.message + ' (line ' + e.lineno + ')'; m.className = 'game-msg loss'; } });
 (function () {
@@ -1951,6 +1963,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.choose.tile": "Draw {tile}",
     "brand.name": "MahjongEdge",
     "ui.sound": "Sound",
+    "ui.voice": "Voice",
     "nav.drill": "Drill",
     "nav.scorer": "Scorer",
     "tb.coach": "Coach hints",
@@ -2662,6 +2675,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.choose.tile": "摸入{tile}",
     "brand.name": "雀算 · MahjongEdge",
     "ui.sound": "音效",
+    "ui.voice": "报牌音",
     "nav.drill": "舍牌",
     "nav.scorer": "番型",
     "tb.coach": "教练提示",
@@ -3373,6 +3387,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     "tb.choose.tile": "摸入{tile}",
     "brand.name": "雀算 · MahjongEdge",
     "ui.sound": "音效",
+    "ui.voice": "報牌音",
     "nav.drill": "捨牌",
     "nav.scorer": "番型",
     "tb.coach": "教練提示",
@@ -3724,6 +3739,33 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     try { localStorage.setItem('mahjong-sound', String(soundOn)); } catch (_) {}
     updateSoundBtn();
     if (soundOn) SFX.click();
+  });
+  let voiceOn = false;
+  try { voiceOn = localStorage.getItem('mahjong-voice') === 'true'; } catch (_) {}
+  function updateVoiceBtn() {
+    const b = $('voice-toggle'); if (!b) return;
+    b.setAttribute('aria-pressed', String(voiceOn));
+    const ic = $('voice-icon'); if (ic) ic.textContent = voiceOn ? '●' : '○';
+  }
+  function speakCallout(text) {
+    if (!voiceOn || !text || typeof window === 'undefined' || !window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') return;
+    try {
+      const clean = String(text).replace(/[•!！]/g, '').trim();
+      if (!clean) return;
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = lang === 'zh-Hans' ? 'zh-CN' : lang === 'zh-Hant' ? 'zh-HK' : 'en-US';
+      u.rate = 1.05;
+      u.volume = 0.85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+  updateVoiceBtn();
+  $('voice-toggle')?.addEventListener('click', () => {
+    voiceOn = !voiceOn;
+    try { localStorage.setItem('mahjong-voice', String(voiceOn)); } catch (_) {}
+    updateVoiceBtn();
+    if (voiceOn) speakCallout(lang === 'en' ? 'Voice on' : lang === 'zh-Hant' ? '報牌開啟' : '报牌开启');
   });
   // Unlock Web Audio smoothly inside WeChat / iOS Safari first user gesture.
   let lastTouchTs = 0;
@@ -4884,7 +4926,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     const where = await hallSubmit({ name: who, score: p.score, hand: p.hand, handKey: p.handKey, handTiles: p.handTiles, draws: p.draws, left: p.left, at: new Date().toISOString() });
     setMsg(() => t(where === 'shared' ? 'cash.saved.shared' : 'cash.saved.local') + t('game.msg.won', { hand: p.handTiles?handLabel(p.handTiles):t('game.hand.'+p.handKey), d: p.draws, w: p.left, s: p.score }), 'win');
   }
-  $('clear-local').addEventListener('click', () => { if (!confirm(t('privacy.confirm'))) return; try { for (const key of [HALL_KEY, HALL_KEY + '-name', HALL_KEY + '-mine', TABLE_SAVE_KEY, DRILL_SAVE_KEY]) localStorage.removeItem(key); } catch (_) { $('privacy-status').dataset.key='privacy.clear.error'; $('privacy-status').textContent=t('privacy.clear.error'); return; } $('cash-name').value = ''; hallRender([], 'local'); drillStats = { solved: 0, optimal: 0, streak: 0 }; renderDrillStats(); $('privacy-status').dataset.key='privacy.done'; $('privacy-status').textContent = t('privacy.done'); });
+  $('clear-local').addEventListener('click', () => { if (!confirm(t('privacy.confirm'))) return; try { for (const key of [HALL_KEY, HALL_KEY + '-name', HALL_KEY + '-mine', TABLE_SAVE_KEY, DRILL_SAVE_KEY, 'mahjong-pro-labs-v1', 'mahjong-mistakes-v1', 'mahjong-daily-v1', 'mahjong-flush-v1', 'mahjong-houserules-v1', 'mahjong-tour-seen-v1', 'mahjong-voice']) localStorage.removeItem(key); } catch (_) { $('privacy-status').dataset.key='privacy.clear.error'; $('privacy-status').textContent=t('privacy.clear.error'); return; } $('cash-name').value = ''; drillStats = { solved: 0, optimal: 0, streak: 0 }; renderDrillStats(); hallRender([], 'local'); voiceOn = false; updateVoiceBtn(); if (window.MahjongLabs && window.MahjongLabs.resetAll) window.MahjongLabs.resetAll(); if (window.MahjongAcademy && window.MahjongAcademy.refresh) window.MahjongAcademy.refresh(); $('privacy-status').dataset.key='privacy.done'; $('privacy-status').textContent = t('privacy.done'); });
   $('cash-save').addEventListener('click', () => finishCash($('cash-name').value));
   $('cash-skip').addEventListener('click', () => finishCash(null));
   $('cash-name').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') finishCash($('cash-name').value); });
@@ -5319,7 +5361,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     extraChoices(items);
   }
   let calloutTimer = null;
-  function callout(text, red) { clearTimeout(calloutTimer); const c = $('callout'); c.textContent = text; c.className = 'callout' + (red ? ' red' : ''); c.hidden = false; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; calloutTimer = setTimeout(() => { c.hidden = true; }, 950); }
+  function callout(text, red) { clearTimeout(calloutTimer); const c = $('callout'); c.textContent = text; c.className = 'callout' + (red ? ' red' : ''); c.hidden = false; c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; speakCallout(text); calloutTimer = setTimeout(() => { c.hidden = true; }, 950); }
   function showBanner(html) {
     clearTimeout(calloutTimer); $('callout').hidden = true;
     lastBanner = html; const b = $('banner');
@@ -5751,7 +5793,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     const pf = RegionalMahjong.evaluatePushFold(regionalTable, 0, tile);
     const blocks = RegionalMahjong.countHandBlocks(cAll, open).total;
     const snap = regionalTable.toJSON();
-    HIST.decisions.push({ kind: 'discard', turn: dashTurn, tile, sA: A.s, kA: A.k, best: best.tile, sB: B.s, kB: B.k, danger: dangerOf(tile), safe, safest, pf, blocks, snap, visible: seen[tile], U });
+    HIST.decisions.push({ kind: 'discard', turn: dashTurn, tile, hand: RegionalMahjong.tilesOf(cAll), sA: A.s, kA: A.k, best: best.tile, sB: B.s, kB: B.k, danger: dangerOf(tile), safe, safest, pf, blocks, snap, visible: seen[tile], U });
     if (A.s < HIST.bestShanten) HIST.bestShanten = A.s;
     if (A.s === 0) { if (HIST.readyAt === null) HIST.readyAt = dashTurn; HIST.readyTurns++; HIST.lastWaitOuts = A.w; HIST.lastU = U; }
   }
@@ -5828,6 +5870,19 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
     $('rv-items').querySelectorAll('[data-replay-dec]').forEach((btn) => {
       btn.addEventListener('click', () => replayDecisionFromReview(Number(btn.getAttribute('data-replay-dec'))));
     });
+    // Auto-record top blunders into the persistent Spaced-Repetition Mistake Bank
+    if (window.MahjongLabs && window.MahjongLabs.addMistake) {
+      for (const { d } of pfMisses) {
+        if (d.hand && d.safest) {
+          window.MahjongLabs.addMistake({ kind: 'pf', variant, turn: d.turn, hand: d.hand, chosen: d.tile, best: d.safest.tile, dealProb: d.pf.dealProb, safestProb: d.safest.prob, pfEdge: d.pf.edge, snap: d.snap });
+        }
+      }
+      for (const { d } of slow.slice(0, 2)) {
+        if (d.hand && d.best !== d.tile) {
+          window.MahjongLabs.addMistake({ kind: 'eff', variant, turn: d.turn, hand: d.hand, chosen: d.tile, best: d.best, bestOuts: d.kB, chosenOuts: d.kA, snap: d.snap });
+        }
+      }
+    }
     const disc = HIST.decisions.filter((x) => x.kind === 'discard');
     const bestCount = disc.filter((x) => x.sA === x.sB && x.kA >= x.kB).length, dangerCount = disc.filter((x) => x.danger > 0).length;
     const gradeEl = $('rv-grade');
@@ -6544,13 +6599,24 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
       shantenText,
       wirePlayableTile,
       ALL_VARIANTS,
-      getRuleText: (id) => (RULES[lang] && RULES[lang][id]) || RULES.en[id] || {}
+      getRuleText: (id) => (RULES[lang] && RULES[lang][id]) || RULES.en[id] || {},
+      replaySnapshot: (snap, turnNum) => {
+        if (!snap) return;
+        tableRun++; T.auto = false;
+        $('tb-auto').setAttribute('aria-pressed', 'false'); $('tb-auto').classList.add('quiet');
+        regionalTable = RegionalMahjong.Table.fromJSON(snap);
+        syncRegional(); T.running = true; hideBanner(); $('review').hidden = true; $('tb-deal').disabled = true;
+        setTbMsg(() => t('rv.replay.msg', { n: turnNum || 1 }));
+        $('table-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        playHand(true);
+      }
     });
   }
   if (window.MahjongAcademy) {
     window.MahjongAcademy.init({
       getLang: () => lang,
       getVariant: () => variant,
+      tileEl,
       getSessionStats: () => ({
         hands: T.hands,
         wins: T.stats.wins,
@@ -6582,7 +6648,7 @@ window.addEventListener('error', function (e) { var m = document.getElementById(
   else if (restored === 'idle') { setTbMsg(() => t('tb.resumed')); }
 })();
 </script>
-<script src="assets/focus-skins.js?v=d0c7076239"></script>
+<script src="assets/focus-skins.js?v=a0aa469dc6"></script>
 <script>
 // Native builds already bundle all assets. Browser installs use the same offline shell.
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {

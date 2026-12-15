@@ -13,6 +13,27 @@
       'tab.call': 'Call or Pass',
       'tab.pushfold': 'Push-Fold EV',
       'tab.blocks': 'Five-Block',
+      'tab.mistakes': 'Mistake Bank',
+      'mb.sub': 'Spaced-repetition Mistake Bank: your biggest table blunders are saved here automatically. Solve each spot twice cleanly to master it.',
+      'mb.demo': 'No table blunders saved yet — practicing 3 built-in Classic Parlor Traps. Play hands at the table and your own mistakes will appear here automatically!',
+      'mb.due': 'Active',
+      'mb.mastered': 'Mastered',
+      'mb.clear': 'Clear mastered',
+      'mb.next': 'Next mistake',
+      'mb.replay': 'Replay live at table',
+      'mb.tag.eff': 'Efficiency / Five-Block blunder',
+      'mb.tag.pf': 'Push-Fold EV blunder',
+      'mb.tag.dealin': 'Deal-in blunder',
+      'mb.prompt.eff': 'From {region} (Turn {n}): you previously discarded {chosen}. Tap the faster optimal discard:',
+      'mb.prompt.pf': 'From {region} (Turn {n}): pushing {chosen} carried ~{p}% deal-in risk ({ev} EV). Tap the safest fold tile:',
+      'mb.good': 'Nailed it! {best} was the winning play (streak {st}/2 — {status}).',
+      'mb.status.mastered': 'Mastered!',
+      'mb.status.more': '1 more clean solve to master',
+      'mb.bad': 'Not quite — you tapped {pick}. The stronger play here is {best} ({why}). Streak reset so you will see it again.',
+      'mb.why.eff': '{k} live outs vs. {ck} on your original discard',
+      'mb.why.pf': 'safest Bayesian fold (~{sp}% risk vs. {p}%)',
+      'mb.alldone': 'All saved mistakes mastered! Play more hands at the table or reset traps to keep sharpening.',
+      'mb.reloadtraps': 'Practice Classic Traps',
       'pf.sub': 'Opponent is threatening! Weigh your hand value, wait speed, and Bayesian tile risk — decide whether to Push, Pivot (Mawashi), or Fold (Betaori).',
       'pf.next': 'New Push-Fold spot',
       'pf.btn.push': 'PUSH (Attack)',
@@ -103,6 +124,27 @@
       'tab.call': '吃碰决策',
       'tab.pushfold': '攻守抉择',
       'tab.blocks': '五搭子先切',
+      'tab.mistakes': '错题本',
+      'mb.sub': '间隔重复错题本：你在牌桌上的高代价失误会自动收录于此。连续答对 2 次即标记“已掌握”。',
+      'mb.demo': '暂未收录实战失误——先练习 3 道经典实战陷阱题！在牌桌打牌后，你自己的错牌会自动进入错题本。',
+      'mb.due': '待巩固',
+      'mb.mastered': '已掌握',
+      'mb.clear': '清除已掌握',
+      'mb.next': '下一道错题',
+      'mb.replay': '回到牌桌重演此局',
+      'mb.tag.eff': '牌效 / 五搭子失误',
+      'mb.tag.pf': '攻防 EV 失误',
+      'mb.tag.dealin': '点炮失误',
+      'mb.prompt.eff': '来自 {region}（第 {n} 巡）：此前你打出了 {chosen}。请点选进张更快的最佳舍牌：',
+      'mb.prompt.pf': '来自 {region}（第 {n} 巡）：强打 {chosen} 放铳风险约 {p}%（{ev} EV）。请点选最安全的防守牌：',
+      'mb.good': '纠正成功！{best} 才是正解（连对 {st}/2 — {status}）。',
+      'mb.status.mastered': '已掌握！',
+      'mb.status.more': '再答对 1 次即可掌握',
+      'mb.bad': '还差一点——你选了 {pick}，更优解是 {best}（{why}）。已重置连对以便再次巩固。',
+      'mb.why.eff': '有效进张 {k} 张，高于原舍牌的 {ck} 张',
+      'mb.why.pf': '最安全防守张（风险约 {sp}% vs {p}%）',
+      'mb.alldone': '当前错题本已全部掌握！继续在牌桌实战或重温经典陷阱题保持手感。',
+      'mb.reloadtraps': '练习经典陷阱题',
       'pf.sub': '对手已构成高危威胁！综合己方番值、听口速度与贝叶斯放铳率，决定「强攻」「兜牌」还是「弃胡」。',
       'pf.next': '换一题攻防',
       'pf.btn.push': '果断强攻 (Push)',
@@ -193,6 +235,27 @@
       'tab.call': '吃碰決策',
       'tab.pushfold': '攻守抉擇',
       'tab.blocks': '五搭子先切',
+      'tab.mistakes': '錯題本',
+      'mb.sub': '間隔重複錯題本：你在牌桌上的高代價失誤會自動收錄於此。連續答對 2 次即標記「已掌握」。',
+      'mb.demo': '暫未收錄實戰失誤——先練習 3 道經典實戰陷阱題！在牌桌打牌後，你自己的錯牌會自動進入錯題本。',
+      'mb.due': '待鞏固',
+      'mb.mastered': '已掌握',
+      'mb.clear': '清除已掌握',
+      'mb.next': '下一道錯題',
+      'mb.replay': '回到牌桌重演此局',
+      'mb.tag.eff': '牌效 / 五搭子失誤',
+      'mb.tag.pf': '攻防 EV 失誤',
+      'mb.tag.dealin': '點炮失誤',
+      'mb.prompt.eff': '來自 {region}（第 {n} 巡）：此前你打出了 {chosen}。請點選進張更快的最佳捨牌：',
+      'mb.prompt.pf': '來自 {region}（第 {n} 巡）：強打 {chosen} 放銃風險約 {p}%（{ev} EV）。請點選最安全的防守牌：',
+      'mb.good': '糾正成功！{best} 才是正解（連對 {st}/2 — {status}）。',
+      'mb.status.mastered': '已掌握！',
+      'mb.status.more': '再答對 1 次即可掌握',
+      'mb.bad': '還差一點——你選了 {pick}，更優解是 {best}（{why}）。已重置連對以便再次鞏固。',
+      'mb.why.eff': '有效進張 {k} 張，高於原捨牌的 {ck} 張',
+      'mb.why.pf': '最安全防守張（風險約 {sp}% vs {p}%）',
+      'mb.alldone': '目前錯題本已全部掌握！繼續在牌桌實戰或重溫經典陷阱題保持手感。',
+      'mb.reloadtraps': '練習經典陷阱題',
       'pf.sub': '對手已構成高危威脅！綜合己方番值、聽口速度與貝葉斯放銃率，決定「強攻」「兜牌」還是「棄胡」。',
       'pf.next': '換一題攻防',
       'pf.btn.push': '果斷強攻 (Push)',
@@ -916,7 +979,7 @@
       '<button type="button" class="btn sm" id="pf-next-btn">' + lt('pf.next') + '</button></div></div>' +
       '<div class="lab-def-grid" style="margin-top:10px">' +
       '<div class="lab-def-box"><b>' + lt('pf.card.hand') + '</b><p style="margin:4px 0 0;font-size:13.5px;color:var(--ivory)">+' + pfSpot.spec.val + ' · ' + stName + '</p></div>' +
-      '<div class="lab-def-box"><b>' + lt('pf.card.threat') + '</b><p style="margin:4px 0 0;font-size:13.5px;color:#f07b6e">' + thName + ' · ' + sgName + '</p></div>' +
+      '<div class="lab-def-box"><b>' + lt('pf.card.threat') + '</b><p style="margin:4px 0 0;font-size:13.5px;color:var(--acad-danger, #f07b6e)">' + thName + ' · ' + sgName + '</p></div>' +
       '</div>' +
       '<div class="lab-def-box" style="margin-top:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
       '<div><b>' + lt('pf.card.tile') + ':</b> <span style="color:var(--gold)">' + dtName + '</span></div>' +
@@ -1028,6 +1091,173 @@
     if (nxt) nxt.addEventListener('click', generateBlockSpot);
   }
 
+  // ---------- 4D. Persistent Mistake Bank (Spaced Repetition) ----------
+  const MISTAKE_KEY = 'mahjong-mistakes-v1';
+  const CLASSIC_TRAPS = [
+    {
+      id: 'trap-eff-1', isTrap: true, kind: 'eff', variant: 'cn', turn: 5,
+      hand: [0, 1, 3, 4, 7, 8, 10, 11, 12, 15, 16, 20, 20, 25],
+      chosen: 15, best: 0, bestOuts: 20, chosenOuts: 12, streak: 0, mastered: false, nextDue: 0
+    },
+    {
+      id: 'trap-pf-1', isTrap: true, kind: 'pf', variant: 'sgs', turn: 14,
+      hand: [4, 11, 14, 17, 20, 22, 25, 27, 30, 31, 32, 33, 18, 19],
+      chosen: 4, best: 27, dealProb: 0.21, safestProb: 0.0, pfEdge: -195, streak: 0, mastered: false, nextDue: 0
+    },
+    {
+      id: 'trap-eff-2', isTrap: true, kind: 'eff', variant: 'hb', turn: 6,
+      hand: [1, 2, 3, 5, 6, 11, 12, 13, 19, 21, 22, 24, 24, 29],
+      chosen: 19, best: 29, bestOuts: 18, chosenOuts: 11, streak: 0, mastered: false, nextDue: 0
+    }
+  ];
+
+  let mistakeBank = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(MISTAKE_KEY) || '[]');
+    if (Array.isArray(raw)) mistakeBank = raw;
+  } catch (_) {}
+  let mbIndex = 0;
+  let mbPicked = null;
+  let mbUsingTraps = false;
+
+  function saveMistakes() {
+    try { localStorage.setItem(MISTAKE_KEY, JSON.stringify(mistakeBank.slice(-40))); } catch (_) {}
+  }
+
+  function addMistake(entry) {
+    if (!entry || !Array.isArray(entry.hand) || entry.hand.length < 13) return;
+    const id = entry.id || (entry.kind + '-' + entry.variant + '-' + entry.chosen + '-' + entry.best + '-' + entry.turn);
+    const existing = mistakeBank.find((m) => m.id === id);
+    if (existing) {
+      existing.mastered = false;
+      existing.streak = 0;
+      existing.nextDue = Date.now();
+      if (entry.snap) existing.snap = entry.snap;
+    } else {
+      const clean = Object.assign({ id, streak: 0, mastered: false, nextDue: Date.now() }, entry);
+      mistakeBank.push(clean);
+      const withSnaps = mistakeBank.filter((m) => m.snap);
+      if (withSnaps.length > 8) {
+        for (let i = 0; i < withSnaps.length - 8; i++) delete withSnaps[i].snap;
+      }
+      if (mistakeBank.length > 40) mistakeBank = mistakeBank.slice(-40);
+    }
+    saveMistakes();
+    updateMistakeBadge();
+    if (activeTab === 'mistakes') renderMistakes();
+  }
+
+  function activeMistakePool() {
+    const userDue = mistakeBank.filter((m) => !m.mastered).sort((a, b) => (a.nextDue || 0) - (b.nextDue || 0));
+    if (userDue.length) { mbUsingTraps = false; return userDue; }
+    if (mistakeBank.length === 0) {
+      mbUsingTraps = true;
+      return CLASSIC_TRAPS.filter((m) => !m.mastered);
+    }
+    mbUsingTraps = false;
+    return [];
+  }
+
+  function updateMistakeBadge() {
+    const btn = document.getElementById('lab-tab-mistakes');
+    if (!btn) return;
+    const dueCount = mistakeBank.filter((m) => !m.mastered).length;
+    btn.textContent = lt('tab.mistakes') + (dueCount > 0 ? ' (' + dueCount + ')' : '');
+  }
+
+  function renderMistakes() {
+    const host = document.getElementById('lab-mistakes-host');
+    if (!host || !ctx) return;
+    const pool = activeMistakePool();
+    const dueCount = mbUsingTraps ? pool.length : mistakeBank.filter((m) => !m.mastered).length;
+    const masteredCount = mbUsingTraps ? CLASSIC_TRAPS.filter((m) => m.mastered).length : mistakeBank.filter((m) => m.mastered).length;
+
+    if (!pool.length) {
+      host.innerHTML =
+        '<div class="drill-head"><p class="hand-help" style="margin:0">' + lt('mb.sub') + '</p>' +
+        '<div class="drill-stats"><span>' + lt('mb.due') + ': <b>0</b></span><span>' + lt('mb.mastered') + ': <b>' + masteredCount + '</b></span></div></div>' +
+        '<p class="game-msg win" style="margin-top:12px">' + lt('mb.alldone') + '</p>' +
+        '<div class="game-controls" style="margin-top:10px"><button type="button" class="btn sm" id="mb-reload-traps">' + lt('mb.reloadtraps') + '</button></div>';
+      const rb = document.getElementById('mb-reload-traps');
+      if (rb) rb.addEventListener('click', () => {
+        CLASSIC_TRAPS.forEach((tr) => { tr.mastered = false; tr.streak = 0; });
+        mistakeBank = mistakeBank.filter((m) => !m.mastered);
+        saveMistakes();
+        mbIndex = 0; mbPicked = null;
+        renderMistakes();
+      });
+      return;
+    }
+
+    const spot = pool[mbIndex % pool.length];
+    const regName = ctx.t('v.' + (spot.variant || 'cn'));
+    const isPF = spot.kind === 'pf' || spot.kind === 'dealin';
+    const promptTxt = isPF
+      ? lt('mb.prompt.pf', { region: regName, n: spot.turn || 10, chosen: ctx.tileName(spot.chosen), p: Math.round((spot.dealProb || 0.16) * 100), ev: spot.pfEdge || -120 })
+      : lt('mb.prompt.eff', { region: regName, n: spot.turn || 5, chosen: ctx.tileName(spot.chosen) });
+
+    let fbHTML = '';
+    if (mbPicked !== null) {
+      const ok = mbPicked === spot.best;
+      if (ok) {
+        const statusTxt = spot.mastered ? lt('mb.status.mastered') : lt('mb.status.more');
+        fbHTML = '<p class="game-msg win" style="margin-top:10px">' + lt('mb.good', { best: ctx.tileName(spot.best), st: spot.streak, status: statusTxt }) + '</p>';
+      } else {
+        const whyTxt = isPF
+          ? lt('mb.why.pf', { sp: Math.round((spot.safestProb || 0) * 100), p: Math.round((spot.dealProb || 0.16) * 100) })
+          : lt('mb.why.eff', { k: spot.bestOuts || 16, ck: spot.chosenOuts || 8 });
+        fbHTML = '<p class="game-msg loss" style="margin-top:10px">' + lt('mb.bad', { pick: ctx.tileName(mbPicked), best: ctx.tileName(spot.best), why: whyTxt }) + '</p>';
+      }
+    }
+
+    const demoBanner = mbUsingTraps ? '<p class="hand-help" style="color:var(--gold);margin:6px 0 8px">' + lt('mb.demo') + '</p>' : '';
+    const replayBtn = spot.snap && ctx.replaySnapshot ? '<button type="button" class="btn quiet sm" id="mb-replay-btn">' + lt('mb.replay') + '</button>' : '';
+    const clearBtn = masteredCount > 0 && !mbUsingTraps ? '<button type="button" class="btn quiet sm" id="mb-clear-btn">' + lt('mb.clear') + '</button>' : '';
+
+    host.innerHTML =
+      '<div class="drill-head"><p class="hand-help" style="margin:0">' + lt('mb.sub') + '</p>' +
+      '<div class="drill-stats"><span>' + lt('mb.due') + ': <b>' + dueCount + '</b></span><span>' + lt('mb.mastered') + ': <b>' + masteredCount + '</b></span>' +
+      clearBtn + '<button type="button" class="btn sm" id="mb-next-btn">' + lt('mb.next') + '</button></div></div>' +
+      demoBanner +
+      '<div class="lab-def-box" style="margin-top:8px"><span class="tag ' + (isPF ? 'cost' : 'eff') + '" style="margin-right:8px">' + lt('mb.tag.' + (spot.kind || 'eff')) + '</span>' +
+      '<span style="font-size:13.5px;color:var(--ivory)">' + promptTxt + '</span></div>' +
+      '<div class="hand" id="mb-hand" style="margin-top:10px"></div>' + fbHTML +
+      (replayBtn ? '<div class="game-controls" style="margin-top:10px">' + replayBtn + '</div>' : '');
+
+    const handHost = document.getElementById('mb-hand');
+    spot.hand.forEach((tid) => {
+      const el = ctx.tileEl(tid);
+      if (mbPicked !== null) {
+        if (tid === spot.best) el.classList.add('best');
+        if (tid === mbPicked && tid !== spot.best) el.classList.add('danger');
+      } else {
+        if (tid === spot.chosen) el.classList.add('danger');
+        ctx.wirePlayableTile(el, () => {
+          mbPicked = tid;
+          if (tid === spot.best) {
+            spot.streak = (spot.streak || 0) + 1;
+            if (spot.streak >= 2) spot.mastered = true;
+            else spot.nextDue = Date.now() + 60000;
+          } else {
+            spot.streak = 0;
+            spot.nextDue = Date.now();
+          }
+          if (!spot.isTrap) saveMistakes();
+          updateMistakeBadge();
+          renderMistakes();
+        });
+      }
+      handHost.appendChild(el);
+    });
+
+    const nb = document.getElementById('mb-next-btn');
+    if (nb) nb.addEventListener('click', () => { mbIndex++; mbPicked = null; renderMistakes(); });
+    const cb = document.getElementById('mb-clear-btn');
+    if (cb) cb.addEventListener('click', () => { mistakeBank = mistakeBank.filter((m) => !m.mastered); saveMistakes(); mbIndex = 0; mbPicked = null; updateMistakeBadge(); renderMistakes(); });
+    const rpb = document.getElementById('mb-replay-btn');
+    if (rpb) rpb.addEventListener('click', () => { if (ctx.replaySnapshot) ctx.replaySnapshot(spot.snap, spot.turn || 1); });
+  }
+
   function getLabStats() {
     let flushS = 0, flushP = 0;
     try {
@@ -1100,7 +1330,7 @@
   // ---------- Drill Tabs Wiring ----------
   function setTab(tab) {
     activeTab = tab;
-    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks'];
+    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks', 'mistakes'];
     tabs.forEach((id) => {
       const btn = document.getElementById('lab-tab-' + id);
       const panel = document.getElementById('lab-panel-' + id);
@@ -1113,26 +1343,29 @@
     else if (tab === 'call') renderCall();
     else if (tab === 'pushfold') renderPushFold();
     else if (tab === 'blocks') renderBlocks();
+    else if (tab === 'mistakes') renderMistakes();
   }
 
   function refreshAll() {
-    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks'];
+    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks', 'mistakes'];
     tabs.forEach((id) => {
       const btn = document.getElementById('lab-tab-' + id);
       if (btn) btn.textContent = lt('tab.' + id);
     });
+    updateMistakeBadge();
     if (activeTab === 'daily') renderDaily();
     else if (activeTab === 'flush') renderFlush();
     else if (activeTab === 'defense') renderDefense();
     else if (activeTab === 'call') renderCall();
     else if (activeTab === 'pushfold') renderPushFold();
     else if (activeTab === 'blocks') renderBlocks();
+    else if (activeTab === 'mistakes') renderMistakes();
     renderComparator();
   }
 
   function init(bridge) {
     ctx = bridge;
-    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks'];
+    const tabs = ['eff', 'daily', 'flush', 'defense', 'call', 'pushfold', 'blocks', 'mistakes'];
     tabs.forEach((id) => {
       const btn = document.getElementById('lab-tab-' + id);
       if (btn) btn.addEventListener('click', () => setTab(id));
@@ -1140,5 +1373,14 @@
     refreshAll();
   }
 
-  window.MahjongLabs = { init, refreshAll, setTab, downloadShareCard, getLabStats, LAB_I18N };
+  function resetAll() {
+    proStats = { defS: 0, defC: 0, callS: 0, callC: 0, pfS: 0, pfC: 0, blkS: 0, blkC: 0 };
+    mistakeBank = [];
+    CLASSIC_TRAPS.forEach((tr) => { tr.mastered = false; tr.streak = 0; });
+    mbIndex = 0; mbPicked = null;
+    updateMistakeBadge();
+    refreshAll();
+  }
+
+  window.MahjongLabs = { init, refreshAll, resetAll, setTab, downloadShareCard, getLabStats, addMistake, LAB_I18N };
 })();

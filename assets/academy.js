@@ -7,11 +7,37 @@
 
   const I18N = {
     en: {
+      'tab.starter': 'First Win Tutorial',
       'tab.history': 'History & Lineage',
       'tab.math': 'Tile Math & Efficiency',
       'tab.ev': 'Push-Fold EV & Defense',
       'tab.ai': 'AI Benchmarks',
       'tab.playbooks': 'Regional Playbooks',
+      'st.lead': 'Brand new to Mahjong? Complete 5 quick hands-on steps with real tiles to build your first legal winning hand (4 sets + 1 pair).',
+      'st.step': 'Step {i} of 5',
+      'st.restart': 'Restart Tutorial',
+      'st.play': 'Play Your First Full Hand →',
+      'st.try': 'Not that tile — look at the hint above and tap the highlighted target!',
+      'st.ok': 'Spot on! ',
+      'st.next': 'Next Step →',
+      'st.winbtn': 'Claim First Win (Hu!)',
+      'st.done.h': 'Congratulations — You Just Won Your First Mahjong Hand!',
+      'st.done.p': 'Your winning hand has 4 sets (1-2-3 Wan, 7-8-9 Dot, Red Dragon triplet, 4-5-6 Bamboo) + 1 pair (5-5 Dot). You are ready for the live table!',
+      'st.s1.h': '1. Complete a Chow (3 consecutive tiles in one suit)',
+      'st.s1.p': 'You hold 1-Wan and 2-Wan. Tap the tile below that completes the 1-2-3 Wan sequence:',
+      'st.s1.ok': '1-2-3 Wan is a Chow (顺子) — 1 of your 4 required sets is done!',
+      'st.s2.h': '2. Complete a Pung (3 identical tiles)',
+      'st.s2.p': 'You hold two Red Dragons (中). Tap the matching tile to form a Dragon Pung:',
+      'st.s2.ok': 'Three Red Dragons (中中中) is a Pung (刻子) — and earns bonus fan in almost every rule set!',
+      'st.s3.h': '3. Cut the lone tile to reach Tenpai (1 tile away from winning)',
+      'st.s3.p': 'You now have 3 sets, a 5-5 Dot pair (eyes), a 4-5 Bamboo wait, and 1 useless lone East Wind. Tap the tile to discard:',
+      'st.s3.ok': 'Discarding East Wind puts you in Tenpai! Only 1 more tile completes your winning hand.',
+      'st.s4.h': '4. Spot why Two-Sided Waits (两面听) win twice as often',
+      'st.s4.p': 'You hold 4-5 Bamboo plus an extra 1-Bamboo. Which tile gives you an 8-out two-sided wait (3 or 6 Bamboo) if you discard it?',
+      'st.s4.ok': 'Cutting the lone 1-Bamboo keeps 4-5 Bamboo — both 3-Bamboo and 6-Bamboo win (8 unseen copies)!',
+      'st.s5.h': '5. You just drew 6-Bamboo — claim your first Win!',
+      'st.s5.p': '6-Bamboo completes your 4th set (4-5-6 Bamboo) alongside your 5-5 Dot pair. Tap the glowing Win button below:',
+      'radar.save': 'Save Rank Card (PNG)',
 
       'hist.lead': 'Modern scholarship traces mahjong not to ancient antiquity, but to a 19th-century synthesis along China’s lower Yangtze and Zhejiang coast—evolving from Ming–Qing leaf-card games into carved bone-and-bamboo tiles, global 1920s clubs, 23+ living regional ecosystems, and modern reinforcement-learning AI.',
       'hist.myth.h': 'Scholarship vs. Popular Myth',
@@ -111,11 +137,37 @@
       'pb.drill': 'Train Discard EV'
     },
     'zh-Hans': {
+      'tab.starter': '零基础首胡',
       'tab.history': '历史渊源',
       'tab.math': '牌理与数学',
       'tab.ev': '攻防期望(EV)',
       'tab.ai': 'AI数据基准',
       'tab.playbooks': '地区制胜策',
+      'st.lead': '第一次接触麻将？用真实牌面完成 5 步互动引导，亲手凑出人生第一副标准胡牌（四组面子 + 一对将牌）。',
+      'st.step': '第 {i} / 5 步',
+      'st.restart': '重新体验教学',
+      'st.play': '去牌桌打第一局实战 →',
+      'st.try': '不是这张哦——看看上方提示，点选能凑成牌型的目标牌！',
+      'st.ok': '太棒了！',
+      'st.next': '下一步 →',
+      'st.winbtn': '自摸胡牌！',
+      'st.done.h': '恭喜——你刚刚胡出了第一副麻将！',
+      'st.done.p': '你的胡牌结构完整包含 4 组面子（一二三万、七八九筒、三张红中、四五六条）+ 1 对将牌（五筒对）。现在可以去牌桌实战啦！',
+      'st.s1.h': '1. 凑成第一组“顺子”（同花色三张连续数字）',
+      'st.s1.p': '你手里已有「一万」和「二万」。请点选下方能凑成「一二三万」顺子的牌：',
+      'st.s1.ok': '一二三万就是一组顺子（吃）——4 组面子已完成第 1 组！',
+      'st.s2.h': '2. 凑成一组“刻子”（三张完全相同的牌）',
+      'st.s2.p': '你手里有一对「红中」。请点选相同的一张，凑成三张红中刻子：',
+      'st.s2.ok': '三张红中是刻子（碰）——在绝大多数地区规则里都能额外加番！',
+      'st.s3.h': '3. 打出无用孤张，进入“听牌”（只差最后 1 张即胡）',
+      'st.s3.p': '你已有 3 组面子、一对五筒（将牌）、四五条两面搭，外加 1 张孤立的「东风」。请点选要打出的牌：',
+      'st.s3.ok': '切掉东风后正式听牌！现在只需再摸 1 张牌即可胡牌。',
+      'st.s4.h': '4. 理解“两面听”为何比单钓快一倍',
+      'st.s4.p': '保留四五条可以同时听三、六条（共 8 张活牌）。面对多余的「一条」，应该切掉哪一张？',
+      'st.s4.ok': '果断切掉孤立一条，留住四五条两面听口——摸到三条或六条都能胡！',
+      'st.s5.h': '5. 你刚刚摸到「六条」——立即自摸胡牌！',
+      'st.s5.p': '六条与四五条完美凑成第 4 组顺子，加上五筒一对将牌。点击下方高亮按钮完成首胡：',
+      'radar.save': '保存五维段位卡 (PNG)',
 
       'hist.lead': '现代史学考证表明，麻将并非诞生于远古，而是19世纪中叶成型于中国江南与宁波一带：从明清纸牌“马吊”“默和”“碰和”演化为骨竹麻雀牌，经20世纪20年代上海走向世界，并分化出今日23种以上活态地方体系与深度强化学习AI时代。',
       'hist.myth.h': '史实考证 vs 常见误传',
@@ -215,11 +267,37 @@
       'pb.drill': '专项效率训练'
     },
     'zh-Hant': {
+      'tab.starter': '零基礎首胡',
       'tab.history': '歷史淵源',
       'tab.math': '牌理與數學',
       'tab.ev': '攻防期望(EV)',
       'tab.ai': 'AI數據基準',
       'tab.playbooks': '地區制勝策',
+      'st.lead': '第一次接觸麻將？用真實牌面完成 5 步互動引導，親手湊出人生第一副標準胡牌（四組面子 + 一對將牌）。',
+      'st.step': '第 {i} / 5 步',
+      'st.restart': '重新體驗教學',
+      'st.play': '去牌桌打第一局實戰 →',
+      'st.try': '不是這張哦——看看上方提示，點選能湊成牌型的目標牌！',
+      'st.ok': '太棒了！',
+      'st.next': '下一步 →',
+      'st.winbtn': '自摸胡牌！',
+      'st.done.h': '恭喜——你剛剛胡出了第一副麻將！',
+      'st.done.p': '你的胡牌結構完整包含 4 組面子（一二三萬、七八九筒、三張紅中、四五六條）+ 1 對將牌（五筒對）。現在可以去牌桌實戰啦！',
+      'st.s1.h': '1. 湊成第一組「順子」（同花色三張連續數字）',
+      'st.s1.p': '你手裡已有「一萬」和「二萬」。請點選下方能湊成「一二三萬」順子的牌：',
+      'st.s1.ok': '一二三萬就是一組順子（吃）——4 組面子已完成第 1 組！',
+      'st.s2.h': '2. 湊成一組「刻子」（三張完全相同的牌）',
+      'st.s2.p': '你手裡有一對「紅中」。請點選相同的一張，湊成三張紅中刻子：',
+      'st.s2.ok': '三張紅中是刻子（碰）——在絕大多數地區規則裡都能額外加番！',
+      'st.s3.h': '3. 打出無用孤張，進入「聽牌」（只差最後 1 張即胡）',
+      'st.s3.p': '你已有 3 組面子、一對五筒（將牌）、四五條兩面搭，外加 1 張孤立的「東風」。請點選要打出的牌：',
+      'st.s3.ok': '切掉東風後正式聽牌！現在只需再摸 1 張牌即可胡牌。',
+      'st.s4.h': '4. 理解「兩面聽」為何比單釣快一倍',
+      'st.s4.p': '保留四五條可以同時聽三、六條（共 8 張活牌）。面對多餘的「一條」，應該切掉哪一張？',
+      'st.s4.ok': '果斷切掉孤立一條，留住四五條兩面聽口——摸到三條或六條都能胡！',
+      'st.s5.h': '5. 你剛剛摸到「六條」——立即自摸胡牌！',
+      'st.s5.p': '六條與四五條完美湊成第 4 組順子，加上五筒一對將牌。點擊下方高亮按鈕完成首胡：',
+      'radar.save': '儲存五維段位卡 (PNG)',
 
       'hist.lead': '現代史學考證表明，麻將並非誕生於遠古，而是19世紀中葉成型於中國江南與寧波一帶：從明清紙牌「馬吊」「默和」「碰和」演化為骨竹麻雀牌，經20世紀20年代上海走向世界，並分化出今日23種以上活態地方體系與深度強化學習AI時代。',
       'hist.myth.h': '史實考證 vs 常見誤傳',
@@ -757,7 +835,7 @@
   }
 
   function buildRadarSVG(axes) {
-    const cx = 160, cy = 128, rMax = 84;
+    const cx = 195, cy = 134, rMax = 76;
     const pt = (idx, frac) => {
       const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
       return [cx + Math.cos(ang) * rMax * frac, cy + Math.sin(ang) * rMax * frac];
@@ -767,31 +845,125 @@
       return p[0].toFixed(1) + ',' + p[1].toFixed(1);
     }).join(' ');
     const rings = [0.25, 0.5, 0.75, 1.0].map((f) =>
-      `<polygon points="${poly([f, f, f, f, f])}" fill="none" stroke="rgba(224,190,104,0.22)" stroke-width="1"/>`
+      `<polygon points="${poly([f, f, f, f, f])}" fill="none" stroke="rgba(160,140,90,0.3)" stroke-width="1"/>`
     ).join('');
     const spokes = axes.map((_, i) => {
       const p = pt(i, 1);
-      return `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="rgba(224,190,104,0.18)" stroke-width="1"/>`;
+      return `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="rgba(160,140,90,0.24)" stroke-width="1"/>`;
     }).join('');
-    const elitePoly = `<polygon points="${poly([0.84, 0.82, 0.80, 0.82, 0.78])}" fill="rgba(60,226,173,0.08)" stroke="#3ce2ad" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    const elitePoly = `<polygon points="${poly([0.84, 0.82, 0.80, 0.82, 0.78])}" fill="rgba(46,184,134,0.1)" stroke="var(--acad-safe, #3ce2ad)" stroke-width="1.6" stroke-dasharray="4 3"/>`;
     const userFracs = axes.map((a) => a.score / 100);
-    const userPoly = `<polygon points="${poly(userFracs)}" fill="rgba(224,190,104,0.28)" stroke="#e0be68" stroke-width="2.2"/>`;
+    const userPoly = `<polygon points="${poly(userFracs)}" fill="rgba(224,190,104,0.28)" stroke="var(--gold, #e0be68)" stroke-width="2.2"/>`;
     const dots = userFracs.map((f, i) => {
       const p = pt(i, f);
-      return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#fff4cc" stroke="#e0be68" stroke-width="1.5"/>`;
+      return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="var(--panel-solid, #fff4cc)" stroke="var(--gold, #e0be68)" stroke-width="1.8"/>`;
     }).join('');
     const labels = axes.map((a, i) => {
       const p = pt(i, 1.24);
       const anchor = Math.abs(p[0] - cx) < 10 ? 'middle' : (p[0] > cx ? 'start' : 'end');
-      const lx = p[0] + (anchor === 'start' ? 2 : anchor === 'end' ? -2 : 0);
-      return `<text x="${lx.toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" fill="currentColor" font-size="11.5" font-weight="700">${esc(t('radar.axis.' + a.key))} ${a.score}</text>`;
+      const lx = p[0] + (anchor === 'start' ? 3 : anchor === 'end' ? -3 : 0);
+      return `<text x="${lx.toFixed(1)}" y="${p[1].toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central" fill="currentColor" font-size="11.2" font-weight="700">${esc(t('radar.axis.' + a.key))} ${a.score}</text>`;
     }).join('');
-    return `<svg class="acad-radar-svg" viewBox="0 0 320 256" role="img" aria-label="${esc(t('radar.h'))}">${rings}${spokes}${elitePoly}${userPoly}${dots}${labels}</svg>`;
+    return `<svg class="acad-radar-svg" viewBox="0 0 390 266" role="img" aria-label="${esc(t('radar.h'))}">${rings}${spokes}${elitePoly}${userPoly}${dots}${labels}</svg>`;
+  }
+
+  function downloadRadarCard(radar, st) {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 840; c.height = 480;
+      const g = c.getContext('2d');
+      const bg = g.createLinearGradient(0, 0, 840, 480);
+      bg.addColorStop(0, '#0f362e'); bg.addColorStop(1, '#061916');
+      g.fillStyle = bg; g.fillRect(0, 0, 840, 480);
+      g.strokeStyle = '#e0be68'; g.lineWidth = 4; g.strokeRect(16, 16, 808, 448);
+      g.strokeStyle = 'rgba(224,190,104,0.28)'; g.lineWidth = 1.5; g.strokeRect(26, 26, 788, 428);
+
+      // Header
+      g.fillStyle = '#e0be68'; g.font = 'bold 28px Georgia, serif';
+      g.fillText('MahjongEdge · 雀算', 46, 72);
+      g.fillStyle = '#9ec4b8'; g.font = '600 16px system-ui, sans-serif';
+      g.fillText(t('radar.h'), 46, 100);
+
+      // Draw Pentagon Radar on right half
+      const cx = 615, cy = 248, rMax = 128;
+      const pt = (idx, frac) => {
+        const ang = -Math.PI / 2 + (idx * 2 * Math.PI) / 5;
+        return [cx + Math.cos(ang) * rMax * frac, cy + Math.sin(ang) * rMax * frac];
+      };
+      [0.25, 0.5, 0.75, 1].forEach((f) => {
+        g.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const p = pt(i, f);
+          if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+        }
+        g.closePath();
+        g.strokeStyle = 'rgba(224,190,104,0.25)'; g.lineWidth = 1.2; g.stroke();
+      });
+      for (let i = 0; i < 5; i++) {
+        const p = pt(i, 1);
+        g.beginPath(); g.moveTo(cx, cy); g.lineTo(p[0], p[1]);
+        g.strokeStyle = 'rgba(224,190,104,0.2)'; g.stroke();
+      }
+      // Phoenix Elite dashed polygon
+      const eliteFracs = [0.84, 0.82, 0.80, 0.82, 0.78];
+      g.save();
+      g.setLineDash([6, 4]);
+      g.beginPath();
+      eliteFracs.forEach((f, i) => { const p = pt(i, f); if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); });
+      g.closePath();
+      g.fillStyle = 'rgba(60,226,173,0.09)'; g.fill();
+      g.strokeStyle = '#3ce2ad'; g.lineWidth = 2; g.stroke();
+      g.restore();
+
+      // User polygon
+      g.beginPath();
+      radar.axes.forEach((a, i) => { const p = pt(i, a.score / 100); if (i === 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]); });
+      g.closePath();
+      g.fillStyle = 'rgba(224,190,104,0.32)'; g.fill();
+      g.strokeStyle = '#e0be68'; g.lineWidth = 3; g.stroke();
+      radar.axes.forEach((a, i) => {
+        const p = pt(i, a.score / 100);
+        g.beginPath(); g.arc(p[0], p[1], 5, 0, Math.PI * 2);
+        g.fillStyle = '#fff5d4'; g.fill(); g.strokeStyle = '#e0be68'; g.lineWidth = 2; g.stroke();
+        const lp = pt(i, 1.22);
+        g.fillStyle = '#f4ecd8'; g.font = 'bold 14px system-ui, sans-serif';
+        g.textAlign = Math.abs(lp[0] - cx) < 14 ? 'center' : (lp[0] > cx ? 'left' : 'right');
+        g.textBaseline = 'middle';
+        g.fillText(t('radar.axis.' + a.key) + ' ' + a.score, lp[0], lp[1]);
+      });
+
+      // Left stats summary
+      g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+      g.fillStyle = '#f4ecd8'; g.font = 'bold 46px Georgia, serif';
+      g.fillText(radar.overall + ' / 100', 46, 192);
+      g.fillStyle = '#3ce2ad'; g.font = 'bold 24px system-ui, sans-serif';
+      g.fillText(t('radar.rank.' + radar.rankIdx), 46, 232);
+
+      const hands = st.hands || 0;
+      const winTxt = hands > 0 ? ((st.wins / hands) * 100).toFixed(1) + '%' : '—';
+      const dealTxt = hands > 0 ? ((st.dealIns / hands) * 100).toFixed(1) + '%' : '—';
+      const effTxt = st.effTotal > 0 ? ((st.effHits / st.effTotal) * 100).toFixed(0) + '%' : '—';
+      g.fillStyle = '#d6e5df'; g.font = '600 17px system-ui, sans-serif';
+      g.fillText(t('ai.m.win') + ': ' + winTxt + '   ·   ' + t('ai.m.dealin') + ': ' + dealTxt, 46, 290);
+      g.fillText(t('ai.m.eff') + ': ' + effTxt + '   ·   Hands: ' + hands, 46, 322);
+      g.fillStyle = '#e0be68'; g.font = '600 15px system-ui, sans-serif';
+      g.fillText('Suphx Benchmark: 22.8% Win · 10.1% Deal-In', 46, 368);
+      g.fillStyle = '#89b0a4'; g.font = '500 14px system-ui, sans-serif';
+      g.fillText('https://mjqsk.github.io/mahjongedge/  ·  100% Offline · 23 Regional Rules', 46, 426);
+
+      const url = c.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = url; a.download = 'mahjongedge-rank-card.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    } catch (_) {}
   }
 
   // ---------- UI Controller ----------
   let ctx = null;
   let activeTab = 'history';
+  let starterStep = 1;
+  let starterSolved = false;
+  let starterWrong = false;
   const mathState = { N: 70, k: 8, d: 6, wilds: 0 };
   const evState = { val: 400, state: 'good_tenpai', threat: 400, tile: 'musuji_456', stage: 'mid' };
 
@@ -811,7 +983,7 @@
   }
 
   function renderTabs() {
-    const tabs = ['history', 'math', 'ev', 'ai', 'playbooks'];
+    const tabs = ['starter', 'history', 'math', 'ev', 'ai', 'playbooks'];
     tabs.forEach(id => {
       const btn = document.getElementById('acad-tab-' + id);
       const panel = document.getElementById('acad-panel-' + id);
@@ -821,6 +993,108 @@
       }
       if (panel) panel.hidden = activeTab !== id;
     });
+  }
+
+  const STARTER_STEPS = [
+    { step: 1, show: [0, 1], choices: [2, 5, 13, 27], answer: 2 },          // 1-2 Wan -> pick 3 Wan (2)
+    { step: 2, show: [31, 31], choices: [31, 32, 33, 8], answer: 31 },      // Red Dragon pair -> pick Red Dragon (31)
+    { step: 3, show: [0, 1, 2, 15, 16, 17, 31, 31, 31, 13, 13, 21, 22, 27], choices: null, answer: 27 }, // Cut East Wind (27)
+    { step: 4, show: [0, 1, 2, 15, 16, 17, 31, 31, 31, 13, 13, 18, 21, 22], choices: null, answer: 18 }, // Cut lone 1-Bam (18) to keep 4-5 Bam
+    { step: 5, show: [0, 1, 2, 15, 16, 17, 31, 31, 31, 13, 13, 21, 22, 23], choices: null, answer: -1 }  // Winning hand! Tap Win
+  ];
+
+  function renderStarter() {
+    const host = document.getElementById('acad-panel-starter');
+    if (!host) return;
+    const makeTile = (tid) => (ctx && ctx.tileEl) ? ctx.tileEl(tid) : (() => { const s = document.createElement('span'); s.className = 'tile'; s.textContent = String(tid); return s; })();
+
+    if (starterStep > 5) {
+      host.innerHTML = `
+        <p class="acad-lead">${esc(t('st.lead'))}</p>
+        <div class="acad-card">
+          <h4>${esc(t('st.done.h'))}</h4>
+          <p style="margin:6px 0 12px">${esc(t('st.done.p'))}</p>
+          <div class="hand" id="st-win-hand"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+            <button type="button" class="btn sm" id="st-play-btn">${esc(t('st.play'))}</button>
+            <button type="button" class="btn quiet sm" id="st-restart-btn">${esc(t('st.restart'))}</button>
+          </div>
+        </div>`;
+      const wh = document.getElementById('st-win-hand');
+      if (wh) STARTER_STEPS[4].show.forEach((tid) => wh.appendChild(makeTile(tid)));
+      const pb = document.getElementById('st-play-btn');
+      if (pb) pb.addEventListener('click', () => { if (ctx && ctx.setVariantAndJump) ctx.setVariantAndJump(ctx.getVariant(), 'table-section'); });
+      const rb = document.getElementById('st-restart-btn');
+      if (rb) rb.addEventListener('click', () => { starterStep = 1; starterSolved = false; starterWrong = false; renderStarter(); });
+      return;
+    }
+
+    const cfg = STARTER_STEPS[starterStep - 1];
+    const progressDots = [1, 2, 3, 4, 5].map((n) =>
+      `<span class="acad-rank-step${n === starterStep ? ' current' : n < starterStep ? ' done' : ''}">${n}</span>`
+    ).join('');
+
+    let fb = '';
+    if (starterSolved) fb = `<p class="game-msg win" style="margin-top:10px">${esc(t('st.ok') + t('st.s' + starterStep + '.ok'))}</p>`;
+    else if (starterWrong) fb = `<p class="game-msg loss" style="margin-top:10px">${esc(t('st.try'))}</p>`;
+
+    host.innerHTML = `
+      <p class="acad-lead">${esc(t('st.lead'))}</p>
+      <div class="acad-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <span class="acad-active-pill">${esc(t('st.step', { i: starterStep }))}</span>
+          <div class="acad-rank-ladder" style="margin:0">${progressDots}</div>
+        </div>
+        <h4>${esc(t('st.s' + starterStep + '.h'))}</h4>
+        <p style="margin:4px 0 10px">${esc(t('st.s' + starterStep + '.p'))}</p>
+        <div class="hand" id="st-show-hand"></div>
+        ${cfg.choices ? '<div class="hand" id="st-choice-hand" style="margin-top:12px"></div>' : ''}
+        ${fb}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          ${starterStep === 5 ? `<button type="button" class="btn sm" id="st-win-btn">${esc(t('st.winbtn'))}</button>` : ''}
+          ${starterSolved ? `<button type="button" class="btn sm" id="st-next-btn">${esc(t('st.next'))}</button>` : ''}
+        </div>
+      </div>`;
+
+    const showEl = document.getElementById('st-show-hand');
+    cfg.show.forEach((tid, idx) => {
+      const el = makeTile(tid);
+      if (starterStep === 5 && idx === cfg.show.length - 1) el.classList.add('drawn', 'best');
+      if (!cfg.choices && cfg.answer >= 0) {
+        if (starterSolved && tid === cfg.answer) el.classList.add('best');
+        if (!starterSolved) {
+          el.setAttribute('role', 'button'); el.tabIndex = 0;
+          el.addEventListener('click', () => {
+            if (tid === cfg.answer) { starterSolved = true; starterWrong = false; }
+            else { starterWrong = true; }
+            renderStarter();
+          });
+        }
+      }
+      showEl.appendChild(el);
+    });
+
+    if (cfg.choices) {
+      const chEl = document.getElementById('st-choice-hand');
+      cfg.choices.forEach((tid) => {
+        const el = makeTile(tid);
+        if (starterSolved && tid === cfg.answer) el.classList.add('best');
+        if (!starterSolved) {
+          el.setAttribute('role', 'button'); el.tabIndex = 0;
+          el.addEventListener('click', () => {
+            if (tid === cfg.answer) { starterSolved = true; starterWrong = false; }
+            else { starterWrong = true; }
+            renderStarter();
+          });
+        }
+        chEl.appendChild(el);
+      });
+    }
+
+    const nb = document.getElementById('st-next-btn');
+    if (nb) nb.addEventListener('click', () => { starterStep++; starterSolved = false; starterWrong = false; renderStarter(); });
+    const wb = document.getElementById('st-win-btn');
+    if (wb) wb.addEventListener('click', () => { starterStep = 6; starterSolved = false; starterWrong = false; renderStarter(); });
   }
 
   function renderHistory() {
@@ -1050,6 +1324,7 @@
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn sm" id="acad-go-pf">${esc(t('ai.btn.pushfold'))}</button>
               <button type="button" class="btn quiet sm" id="acad-go-blk">${esc(t('ai.btn.blocks'))}</button>
+              <button type="button" class="btn quiet sm" id="acad-save-radar">${esc(t('radar.save'))}</button>
             </div>
           </div>
         </div>
@@ -1089,6 +1364,8 @@
     if (bPf) bPf.addEventListener('click', () => { if (ctx && ctx.jumpToLab) ctx.jumpToLab('pushfold'); });
     const bBlk = document.getElementById('acad-go-blk');
     if (bBlk) bBlk.addEventListener('click', () => { if (ctx && ctx.jumpToLab) ctx.jumpToLab('blocks'); });
+    const bSaveR = document.getElementById('acad-save-radar');
+    if (bSaveR) bSaveR.addEventListener('click', () => downloadRadarCard(radar, st));
   }
 
   function renderPlaybooks() {
@@ -1140,6 +1417,7 @@
 
   function renderAll() {
     renderTabs();
+    renderStarter();
     renderHistory();
     renderMath();
     renderEV();
@@ -1149,7 +1427,7 @@
 
   function init(context) {
     ctx = context || {};
-    ['history', 'math', 'ev', 'ai', 'playbooks'].forEach(id => {
+    ['starter', 'history', 'math', 'ev', 'ai', 'playbooks'].forEach(id => {
       const btn = document.getElementById('acad-tab-' + id);
       if (btn) {
         btn.addEventListener('click', () => {
@@ -1167,10 +1445,13 @@
     DANGER_TIERS,
     AI_FINDINGS,
     PLAYBOOKS,
+    STARTER_STEPS,
     calcHypergeom,
     calcPushFoldEV,
     calcSkillRadar,
+    downloadRadarCard,
     init,
+    setTab: (id) => { activeTab = id; renderTabs(); },
     refresh: renderAll
   };
 
